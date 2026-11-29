@@ -422,9 +422,9 @@ function open(){gate.hidden=true;site.hidden=false;startHero(false);loadLeft();}
 var Q=new URLSearchParams(location.search);
 var SRC=(Q.get('s')||'').replace(/[^a-z0-9-]/gi,'').slice(0,30).toLowerCase();
 try{if(SRC)sessionStorage.setItem('pu-src',SRC);else SRC=sessionStorage.getItem('pu-src')||'';}catch(e){}
-var unlocked=false;try{unlocked=sessionStorage.getItem('pu-cf')==='1';}catch(e){}
-if(unlocked)open();
-else if((Q.get('k')||'').toLowerCase()==='mo'){var pw=document.getElementById('pw');pw.value='mo';form.querySelector('button').textContent='Open it';form.querySelector('p').textContent='Made for you. Tap to open.';}
+var unlocked=false;try{unlocked=sessionStorage.getItem('pup-cf')==='1';}catch(e){}
+if(unlocked)setTimeout(open,0);
+else if((Q.get('k')||'').toLowerCase()==='mo'){var pw=document.getElementById('pw');pw.value='mo';form.querySelector('button').textContent='Open it';form.querySelector('p').textContent=SRC==='mo'?'Made for you. Tap to open.':'One Saturday only: Dec 5. Tap to open.';}
 
 form.addEventListener('submit',function(e){
 e.preventDefault();
