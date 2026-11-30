@@ -2351,7 +2351,7 @@ const PHOTO_REWARDS=[["Pastry","Fresh pastry"],["Hot sauce","Small-batch hot sau
   else if(q.get("mode")==="pick")setMode("pick");
   /* ?add=meatbox|lakehaul (Oct 31): protein boxes are Meat-tab items, so personal pages add them this way.
      Nov 13: also a comma list of any menu item ids (?add=chevre,maple), one of each; the Easy Two page sends extras this way. */
-  const ads=(q.get("add")||"").toLowerCase().split(",").map(x=>x.replace(/[^a-z]/g,"")).filter(Boolean);let addOk=false;
+  const ads=(q.get("add")||"").toLowerCase().split(",").map(x=>x.replace(/[^a-z0-9]/g,"")).filter(Boolean);let addOk=false;
   for(const ad of ads)if(PROTEIN_BOXES.includes(ad)||ALL.some(i=>i.id===ad&&itemLive(i))){state.qty[ad]=1;addOk=true}
   if(addOk&&window.puCart)puCart();
 })();
