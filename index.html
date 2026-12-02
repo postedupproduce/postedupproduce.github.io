@@ -99,6 +99,52 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
 <style>/* Nov 9: one tab bar on every page (same 4 tabs, same size). */nav.tabs[aria-label="Site pages"] a{font-size:15px!important;padding:8px 10px!important;min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}@media(min-width:700px){nav.tabs[aria-label="Site pages"] a{padding:9px 12px!important}}/* Nov 24: 5 tabs (À la carte added). Tighter on phones; slides sideways on very narrow ones instead of wrapping. */@media(max-width:440px){nav.tabs[aria-label="Site pages"]{overflow-x:auto;scrollbar-width:none;gap:0!important}nav.tabs[aria-label="Site pages"]::-webkit-scrollbar{display:none}nav.tabs[aria-label="Site pages"] a{font-size:14px!important;padding:8px 6px!important}}@media(max-width:374px){nav.tabs[aria-label="Site pages"] a{font-size:13px!important;padding:8px 5px!important}}</style>
 </head>
 <body>
+<!-- Welcome gate (Dec 2, 2026): every visitor sees this once per browser session (sessionStorage pu-gate, shared by / and /core-four/) and taps "Come on in" to enter. Until Sat Dec 5 ends it says Dec 5 is Core Four only and the full menu is back Dec 12; after that it says both run every Saturday through Mar 20. Turn off: GATE_ON=false. -->
+<style>
+#pu-gate{position:fixed;inset:0;z-index:10050;background:#24392C;color:#F8F2E6;display:grid;place-items:center;overflow:auto;padding:max(28px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));font-family:Figtree,system-ui,-apple-system,sans-serif;transition:opacity .35s ease}
+#pu-gate[hidden]{display:none}
+#pu-gate.out{opacity:0}
+#pu-gate .g-in{width:min(100%,420px);display:grid;gap:16px;justify-items:center;text-align:center}
+#pu-gate img{width:132px;height:132px;border-radius:50%}
+#pu-gate .g-k{display:inline-block;background:#E8B23A;color:#1F2A22;font:800 13px/1 system-ui,sans-serif;letter-spacing:.12em;padding:8px 12px;border-radius:999px}
+#pu-gate h2{margin:0;font:400 clamp(30px,8.5vw,40px)/1.08 'Alfa Slab One',Georgia,serif;color:#F8F2E6}
+#pu-gate .g-4{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#pu-gate .g-4 span{background:#F8F2E6;color:#24392C;font:700 14px system-ui,sans-serif;padding:7px 11px;border-radius:999px}
+#pu-gate p{margin:0;font-size:17px;line-height:1.45;color:#E6DFCC}
+#pu-gate .g-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:14px;background:#C4432B;color:#fff;font:800 19px system-ui,sans-serif;cursor:pointer;margin-top:4px}
+#pu-gate .g-go:focus-visible{outline:3px solid #E8B23A;outline-offset:3px}
+#pu-gate .g-s{font-size:13px;color:#B9C2B5}
+@media (prefers-reduced-motion:reduce){#pu-gate{transition:none}}
+</style>
+<div id="pu-gate" role="dialog" aria-modal="true" aria-labelledby="puGateH" hidden>
+  <div class="g-in">
+    <img src="/logos/harvest-stamp.png" width="132" height="132" alt="Posted Up Produce: picked for you">
+    <span class="g-k" id="puGateK">SAT DEC 5 · CORE FOUR ONLY</span>
+    <h2 id="puGateH">We shop the farmers market for you.</h2>
+    <div class="g-4" aria-label="Protein, fat, fiber and color in every Core Four Box"><span>Protein</span><span>Fat</span><span>Fiber</span><span>Color</span></div>
+    <p id="puGateP">This Saturday, Dec 5, it's the Core Four Box only. From Sat Dec 12, our full menu is back, with Core Four right next to it.</p>
+    <button type="button" class="g-go" id="puGateGo">Come on in <span aria-hidden="true">&rarr;</span></button>
+    <p class="g-s">Pickup or delivery · Chicago · Beta</p>
+  </div>
+</div>
+<script>
+(function(){var GATE_ON=true;try{
+  if(!GATE_ON)return;
+  try{if(sessionStorage.getItem("pu-gate"))return}catch(e){}
+  var g=document.getElementById("pu-gate");if(!g)return;
+  if(Date.now()>=Date.parse("2026-12-06T00:00:00-06:00")){
+    document.getElementById("puGateK").textContent="EVERY SATURDAY THIS WINTER";
+    document.getElementById("puGateP").textContent="The Core Four Box and our full menu, every Saturday through Mar 20. Order by Friday 9 PM.";
+  }
+  var de=document.documentElement,prev=de.style.overflow;
+  g.hidden=false;de.style.overflow="hidden";
+  var b=document.getElementById("puGateGo");setTimeout(function(){try{b.focus({preventScroll:true})}catch(e){b.focus()}},60);
+  function enter(){try{sessionStorage.setItem("pu-gate","1")}catch(e){}
+    g.classList.add("out");setTimeout(function(){g.hidden=true;de.style.overflow=de.classList.contains("cf-only")?"":prev;},matchMedia("(prefers-reduced-motion: reduce)").matches?0:350);}
+  b.addEventListener("click",enter);
+  g.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Tab"){if(e.key==="Escape")enter();else{e.preventDefault();b.focus()}}});
+}catch(e){}})();
+</script>
 <!-- Core Four only (Dec 1, 2026): for the Dec 5 week the Core Four Box (/core-four/) is the only thing on sale and the rest of the menu sits behind a team password. Dec 2: this screen turns itself off Fri Dec 4 at 9 PM Chicago time; from then the full menu is back for Sat Dec 12 on, next to Core Four (bar at the top of #shop). Dec 5 stays dropped from the main menu's dates (pickupDates). -->
 <style>html.cf-only,html.cf-only body{overflow:hidden}html.cf-only #pu-dsplash,html.cf-only #pu-splash{display:none!important}
 #cf-only{position:fixed;inset:0;z-index:10000;background:#EFE6D4;color:#24392C;overflow:auto;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));font-family:system-ui,-apple-system,sans-serif}
