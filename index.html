@@ -99,7 +99,7 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
 <style>/* Nov 9: one tab bar on every page (same 4 tabs, same size). */nav.tabs[aria-label="Site pages"] a{font-size:15px!important;padding:8px 10px!important;min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}@media(min-width:700px){nav.tabs[aria-label="Site pages"] a{padding:9px 12px!important}}/* Nov 24: 5 tabs (À la carte added). Tighter on phones; slides sideways on very narrow ones instead of wrapping. */@media(max-width:440px){nav.tabs[aria-label="Site pages"]{overflow-x:auto;scrollbar-width:none;gap:0!important}nav.tabs[aria-label="Site pages"]::-webkit-scrollbar{display:none}nav.tabs[aria-label="Site pages"] a{font-size:14px!important;padding:8px 6px!important}}@media(max-width:374px){nav.tabs[aria-label="Site pages"] a{font-size:13px!important;padding:8px 5px!important}}</style>
 </head>
 <body>
-<!-- Core Four only (Dec 1, 2026): this week the only thing on sale is the Core Four Box (/core-four/). The rest of the site sits behind a team password and reads "under construction". Turn off: set CF_ONLY_ON=false. Dec 5 is also dropped from the main menu's dates (pickupDates). -->
+<!-- Core Four only (Dec 1, 2026): the Core Four Box (/core-four/, open, no password) is the only thing on sale. Everything previously on the menu sits behind a team password and reads "under construction". Turn off: set CF_ONLY_ON=false. Dec 5 is also dropped from the main menu's dates (pickupDates). -->
 <style>html.cf-only,html.cf-only body{overflow:hidden}html.cf-only #pu-dsplash,html.cf-only #pu-splash{display:none!important}
 #cf-only{position:fixed;inset:0;z-index:10000;background:#EFE6D4;color:#24392C;overflow:auto;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));font-family:system-ui,-apple-system,sans-serif}
 #cf-only .cf-in{width:min(100%,440px);display:grid;gap:14px;text-align:center;justify-items:center}
@@ -119,7 +119,7 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
     <h1 id="cfH">This week, it's the Core Four Box.</h1>
     <div class="cf-4" aria-label="Every box has protein, fat, fiber and color"><span>Protein</span><span>Fat</span><span>Fiber</span><span>Color</span></div>
     <p id="cfP">We shop the farmers market Saturday morning and pack every box with all four. Five boxes, $36 to $84. Pickup or delivery.</p>
-    <a class="cf-go" id="cfGo" href="/core-four/?k=mo&amp;s=site"><span id="cfGoT">See the Core Four boxes</span><span aria-hidden="true">&rarr;</span></a>
+    <a class="cf-go" id="cfGo" href="/core-four/?s=site"><span id="cfGoT">See the Core Four boxes</span><span aria-hidden="true">&rarr;</span></a>
     <p class="cf-small" id="cfS">Order by Fri Dec 4, 9 PM. Just 5 boxes. Built on Revel &amp; Well's Core Four.</p>
     <div class="cf-uc">🚧 The rest of our menu is under construction for winter. Back soon.</div>
     <p class="cf-links"><a href="/faq/">Questions</a> · <a href="#talk" id="cfTalk">Contact us</a></p>
@@ -143,7 +143,7 @@ const CF_ONLY_ON=true;
     document.getElementById("cfGoT").textContent="Get first pick";
     go.href="/join/?s="+encodeURIComponent(t);
     document.getElementById("cfS").hidden=true;
-  }else go.href="/core-four/?k=mo&s="+encodeURIComponent(t);
+  }else go.href="/core-four/?s="+encodeURIComponent(t);
   document.documentElement.classList.add("cf-only");el.hidden=false;
   function off(){el.hidden=true;document.documentElement.classList.remove("cf-only")}
   document.getElementById("cfTalk").addEventListener("click",off);

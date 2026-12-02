@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Core Four Box</title>
-<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +66,7 @@ html,body{background:var(--cream)}
 </style>
 </head>
 <body style="margin:0">
-<div id="gate">
+<div id="gate" hidden>
 <form id="gateForm" novalidate>
 <h1>Core Four Box</h1>
 <p>Preview for Posted Up Produce. Enter the password to view.</p>
@@ -77,7 +76,7 @@ html,body{background:var(--cream)}
 <button type="submit">View page</button>
 </form>
 </div>
-<div id="site" hidden>
+<div id="site">
 <div style="background: #EFE6D4; color: #1F2A22; font-family: Figtree, system-ui, sans-serif; font-size: 17px; line-height: 1.55; min-height: 100%;">
 
 <header style="background: #24392C; color: #F4ECD9;">
@@ -451,8 +450,9 @@ function open(){gate.hidden=true;site.hidden=false;startHero(false);loadLeft();}
 var Q=new URLSearchParams(location.search);
 var SRC=(Q.get('s')||'').replace(/[^a-z0-9-]/gi,'').slice(0,30).toLowerCase();
 try{if(SRC)sessionStorage.setItem('pu-src',SRC);else SRC=sessionStorage.getItem('pu-src')||'';}catch(e){}
-var unlocked=false;try{unlocked=sessionStorage.getItem('pup-cf')==='1';}catch(e){}
-if(unlocked)setTimeout(open,0);
+/* Dec 1, 2026: Core Four is open to everyone, no password. The gate markup stays (hidden) in case a drop needs one again. */
+setTimeout(open,0);
+if(false){}
 else if((Q.get('k')||'').toLowerCase()==='mo'){var pw=document.getElementById('pw');pw.value='mo';form.querySelector('button').textContent='Open it';form.querySelector('p').textContent=SRC==='mo'?'Made for you. Tap to open.':'Sat Dec 5 only. Tap to open.';}
 
 form.addEventListener('submit',function(e){
