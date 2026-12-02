@@ -145,7 +145,7 @@ html,body{background:var(--cream)}
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px;">
 <h2 style="margin: 0; font-family: 'Alfa Slab One', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1;">Five boxes. The same four in every one.</h2>
 <p style="margin: 0;">Every box is guaranteed protein, healthy fat, fiber and colorful vegetables. Pick a size, or go no-cook.</p>
-<p style="margin: 0; font-weight: 700;">Want meat? Swap the eggs for local ground meat or sausage when you order: +$8 (Family +$16).</p>
+<p style="margin: 0; font-weight: 700;">Want meat or tofu? When you order, swap the eggs for local ground meat or sausage (+$8, Family +$16) or for local tofu (no charge).</p>
 <p style="margin: 0;">Need more of one? Add extra protein, healthy fat, fiber or color to any box when you order, from $10.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; align-items: stretch;">
@@ -313,7 +313,7 @@ html,body{background:var(--cream)}
 <details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">What if the farmers market is out of something?</summary><p style="margin: 10px 0 0; font-size: 15px;">We swap within the same group. You always get all four.</p></details>
 <details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">How do I know what's in my box?</summary><p style="margin: 10px 0 0; font-size: 15px;">We text you the exact list and a link to your recipe Saturday morning, before pickup.</p></details>
 <details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">What's a "plate"?</summary><p style="margin: 10px 0 0; font-size: 15px;">A dinner-size serving, made from the box plus pantry basics like oil, salt and a grain. Plates per box are our estimate and depend on how you cook.</p></details>
-<details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">Plant-based or vegetarian?</summary><p style="margin: 10px 0 0; font-size: 15px;">Every box is vegetarian. Plant-based? Add a note when you order: we swap tofu for eggs and pick a plant-based fat when the farmers market has one.</p></details>
+<details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">Plant-based or vegetarian?</summary><p style="margin: 10px 0 0; font-size: 15px;">Pick "Make it tofu" when you order and we swap the eggs for local tofu, no charge. Fully plant-based? Add a note too: we skip the goat cheese and pick a plant-based fat when the farmers market has one.</p></details>
 <details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">Allergies or things I won't eat?</summary><p style="margin: 10px 0 0; font-size: 15px;">Add a note when you order. We skip them and pick something else from the same group.</p></details>
 <details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">How long does it keep?</summary><p style="margin: 10px 0 0; font-size: 15px;">Squash, roots and apples keep for weeks somewhere cool. Eat greens first, within about 5 days. Your Saturday text says what to cook first.</p></details>
 <details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">What if something's not right?</summary><p style="margin: 10px 0 0; font-size: 15px;">Hand-picked, or it's on us. Not happy with an item? Credit or refund, your choice.</p></details>
@@ -454,11 +454,13 @@ var DEL=[['del-goose','Near Goose Island','after 1'],['del-hyde','Near Hyde Park
 var MEAT={solo:8,pair:8,family:16};
 /* Dec 2: Core Four add-ons, one of each group, built from vendors at the indoor market every week. */
 var ADD={protein:{t:'+ Protein',s:'eggs or tofu',p:10,nm:'Add-on: Core Four Extra Protein'},fat:{t:'+ Healthy fat',s:'butter or goat cheese',p:14,nm:'Add-on: Core Four Extra Fat'},fiber:{t:'+ Fiber',s:'a sourdough loaf',p:13,nm:'Add-on: Core Four Extra Fiber'},color:{t:'+ Color',s:'mushrooms + microgreens',p:12,nm:'Add-on: Core Four Extra Color'}};
-var o={box:'',where:'',busy:false,meat:false,add:{}};var CAP=5,LEFT=null;
+var o={box:'',where:'',busy:false,meat:false,tofu:false,add:{}};var CAP=5,LEFT=null;
 var ord=document.getElementById('ord'),$=function(id){return document.getElementById(id);};
 function closed(){return Date.now()>=CUTOFF;}
 function isDel(){return o.where.indexOf('del-')===0;}
 function meatOn(){return o.meat&&!!MEAT[o.box];}
+/* Dec 2: tofu swap for the cooking boxes, no charge: 1 block per dozen eggs. */
+function tofuOn(){return o.tofu&&!!MEAT[o.box];}
 function addTotal(){return Object.keys(ADD).reduce(function(s,k){return s+(o.add[k]?ADD[k].p:0);},0);}
 function total(){return o.box?BOX[o.box].price+(meatOn()?MEAT[o.box]:0)+addTotal()+(isDel()?FEE:0):0;}
 function full(){return LEFT!==null&&LEFT<=0;}
@@ -469,13 +471,14 @@ if(closed())document.querySelectorAll('[data-order]').forEach(function(b){b.disa
 function chip(val,title,sub,on,fn){var b=document.createElement('button');b.type='button';b.className='obtn chip';b.setAttribute('aria-pressed',on?'true':'false');b.appendChild(document.createTextNode(title));var s=document.createElement('small');s.textContent=sub;b.appendChild(s);b.addEventListener('click',function(){fn(val);});return b;}
 function render(){if(ord.hidden)return;
 var cb=$('cBox');cb.innerHTML='';Object.keys(BOX).forEach(function(k){cb.appendChild(chip(k,BOX[k].name,'$'+BOX[k].price,o.box===k,function(v){o.box=v;render();}));});
-var mr=$('meatRow'),cm=$('cMeat');mr.hidden=!MEAT[o.box];cm.innerHTML='';if(MEAT[o.box]){var lb=MEAT[o.box]/8;cm.appendChild(chip(false,'Eggs','as listed',!o.meat,function(v){o.meat=v;render();}));cm.appendChild(chip(true,'Make it meat','+$'+MEAT[o.box]+' · '+lb+' lb ground or sausage',o.meat,function(v){o.meat=v;render();}));}
+var mr=$('meatRow'),cm=$('cMeat');mr.hidden=!MEAT[o.box];cm.innerHTML='';if(MEAT[o.box]){var lb=MEAT[o.box]/8;cm.appendChild(chip('eggs','Eggs','as listed',!o.meat&&!o.tofu,setProt));cm.appendChild(chip('meat','Make it meat','+$'+MEAT[o.box]+' · '+lb+' lb ground or sausage',o.meat,setProt));cm.appendChild(chip('tofu','Make it tofu','no charge · '+lb+(lb>1?' blocks':' block'),o.tofu,setProt));}
 var ca=$('cAdd');ca.innerHTML='';Object.keys(ADD).forEach(function(k){ca.appendChild(chip(k,ADD[k].t,'+$'+ADD[k].p+' · '+ADD[k].s,!!o.add[k],function(v){o.add[v]=!o.add[v];render();}));});
 var cp=$('cPick');cp.innerHTML='';PICK.forEach(function(p){cp.appendChild(chip(p[0],p[1],p[2],o.where===p[0],setWhere));});
 var cd=$('cDel');cd.innerHTML='';DEL.forEach(function(p){cd.appendChild(chip(p[0],p[1],p[2],o.where===p[0],setWhere));});
 $('addrRow').hidden=!isDel();
 var g=$('oGo');g.disabled=o.busy||closed();
 g.textContent=closed()?'Orders closed':full()?'Join the waitlist':o.busy?'Placing your order…':('Place order & pay $'+total()+(isDel()?' (incl. $8 delivery)':''));}
+function setProt(v){o.meat=v==='meat';o.tofu=v==='tofu';render();}
 function setWhere(v){o.where=v;$('whyWhere').hidden=true;try{localStorage.setItem('pu-stop',v);}catch(e){}render();if(isDel())$('oAddr').focus();}
 function openOrder(k){if(closed())return;o.box=k;$('ordForm').hidden=false;$('ordDone').hidden=true;ord.hidden=false;document.body.style.overflow='hidden';render();
 setTimeout(function(){var f=ord.querySelector('.chip[aria-pressed="true"]');if(f)f.focus();},50);}
@@ -494,11 +497,11 @@ if(isDel()&&$('oAddr').value.trim().length<6)return bad('oAddr','whyWhere','Add 
 if($('oName').value.trim().length<1)return bad('oName','whyWho','Add your first name.');
 if($('oPhone').value.replace(/\D/g,'').length<10)return bad('oPhone','whyWho','Add a mobile number so we can text your list.');
 return true;}
-function payload(id){var items={};items[BOX[o.box].nm]=1;if(meatOn())items['Add-on: Core Four Meat Swap (lb)']=MEAT[o.box]/8;Object.keys(ADD).forEach(function(k){if(o.add[k])items[ADD[k].nm]=1;});var where=isDel()?DEL:PICK,p=where.filter(function(x){return x[0]===o.where;})[0];
+function payload(id){var items={};items[BOX[o.box].nm]=1;if(meatOn())items['Add-on: Core Four Meat Swap (lb)']=MEAT[o.box]/8;if(tofuOn())items['Add-on: Core Four Tofu Swap (blocks)']=MEAT[o.box]/8;Object.keys(ADD).forEach(function(k){if(o.add[k])items[ADD[k].nm]=1;});var where=isDel()?DEL:PICK,p=where.filter(function(x){return x[0]===o.where;})[0];
 var area=isDel()?p[1].replace('Near ',''):p[1];
 return {orderNo:id,received:new Date().toISOString(),pickupDate:DATE,name:$('oName').value.trim(),phone:$('oPhone').value.trim(),email:'',
 fulfillment:(isDel()?'Delivery from ':'Meet-up: ')+area,address:isDel()?$('oAddr').value.trim():'',style:"Shopper's Choice",ifUnavailable:'Swap OK',
-notes:['[Core Four Dec 5 exclusive]',meatOn()?'[MEAT: swap eggs for '+(MEAT[o.box]/8)+' lb ground meat or sausage]':'',addTotal()?'[ADD: '+Object.keys(ADD).filter(function(k){return o.add[k];}).map(function(k){return 'extra '+k;}).join(', ')+']':'',$('oNote').value.trim(),SRC?'[via '+SRC+']':''].filter(Boolean).join(' '),items:items,deliveryFee:isDel()?FEE:0,total:total(),
+notes:['[Core Four Dec 5 exclusive]',meatOn()?'[MEAT: swap eggs for '+(MEAT[o.box]/8)+' lb ground meat or sausage]':'',tofuOn()?'[TOFU: swap eggs for '+(MEAT[o.box]/8)+' block(s) tofu]':'',addTotal()?'[ADD: '+Object.keys(ADD).filter(function(k){return o.add[k];}).map(function(k){return 'extra '+k;}).join(', ')+']':'',$('oNote').value.trim(),SRC?'[via '+SRC+']':''].filter(Boolean).join(' '),items:items,deliveryFee:isDel()?FEE:0,total:total(),
 logoVote:'',voteReward:'',voteComment:'',voteDiscount:0,founder:'',founderDiscount:0,earlyDrop:'',waitlist:full()?'Yes':''};}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
 async function payLink(no){for(var i=0;i<4;i++){try{var r=await fetch(ENDPOINT+'?q=pay&o='+encodeURIComponent(no));var j=await r.json();if(j.ok&&j.url)return j.url;}catch(e){}await wait(1500);}return '';}
