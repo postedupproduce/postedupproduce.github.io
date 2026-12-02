@@ -48,6 +48,7 @@ html,body{background:var(--cream)}
 #ord .lbl{font-weight:700;font-size:14px;margin:0 0 6px}
 #ord .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #ord .chip{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 6px;min-height:56px;font-size:14px;font-weight:700;line-height:1.2;color:var(--ink);text-align:center}
+#ord .chips.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
 #ord .chip small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
 #ord .chip[aria-pressed="true"]{border-color:var(--forest);background:var(--forest);color:var(--forest-ink)}
 #ord .chip[aria-pressed="true"] small{color:#C9CFC4}
@@ -117,22 +118,22 @@ html,body{background:var(--cream)}
 <div style="background: #F8F2E6; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; min-height: 130px;">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C4432B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c-4 0-7 6-7 10a7 7 0 0 0 14 0c0-4-3-10-7-10z"/></svg>
 <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.03em;">PROTEIN</span>
-<span style="font-size: 15px; color: #5A6156;">Eggs or tofu</span>
+<span style="font-size: 15px; color: #5A6156;">Eggs, tofu or local meat</span>
 </div>
 <div style="background: #F3D58A; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; min-height: 130px;">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F2A22" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l9-11 9 11z"/><circle cx="10" cy="14" r="1.2"/><circle cx="14.5" cy="12.5" r="1"/></svg>
 <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.03em;">HEALTHY FAT</span>
-<span style="font-size: 15px; color: #1F2A22;">Farmstead goat cheese</span>
+<span style="font-size: 15px; color: #1F2A22;">Goat cheese or farm butter</span>
 </div>
 <div style="background: #F3D58A; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; min-height: 130px;">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F2A22" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 21c-1-6 2-12 10-14-1 8-5 12-10 14z"/><path d="M14 4l3 3"/></svg>
 <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.03em;">FIBER</span>
-<span style="font-size: 15px; color: #1F2A22;">Squash, roots, apples</span>
+<span style="font-size: 15px; color: #1F2A22;">Squash, sweet potatoes, apples</span>
 </div>
 <div style="background: #F8F2E6; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; min-height: 130px;">
 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2F6B3F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19l9-9"/></svg>
 <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.03em;">COLORFUL VEG</span>
-<span style="font-size: 15px; color: #5A6156;">Kale, beets, greens</span>
+<span style="font-size: 15px; color: #5A6156;">Greens, cabbage, mushrooms</span>
 </div>
 </div>
 </div>
@@ -145,6 +146,7 @@ html,body{background:var(--cream)}
 <h2 style="margin: 0; font-family: 'Alfa Slab One', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1;">Five boxes. The same four in every one.</h2>
 <p style="margin: 0;">Every box is guaranteed protein, healthy fat, fiber and colorful vegetables. Pick a size, or go no-cook.</p>
 <p style="margin: 0; font-weight: 700;">Want meat? Swap the eggs for local ground meat or sausage when you order: +$8 (Family +$16).</p>
+<p style="margin: 0;">Need more of one? Add extra protein, healthy fat, fiber or color to any box when you order, from $10.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; align-items: stretch;">
 
@@ -156,7 +158,7 @@ html,body{background:var(--cream)}
 <span style="font-weight: 700;">About 4 plates · $9 a plate</span>
 </div>
 <p style="margin: 0; font-weight: 600; font-size: 15px;">Sample box:</p>
-<p style="margin: 0; font-size: 15px;">A dozen eggs · a wedge of fresh goat cheese · a winter squash · a bunch of kale</p>
+<p style="margin: 0; font-size: 15px;">A dozen eggs · a wedge of fresh goat cheese · a winter squash · a bunch of kale or spinach</p>
 <p style="margin: 0; font-size: 15px; color: #5A6156;">Recipe from Revel &amp; Well, texted Sat morning</p>
 <button type="button" class="obtn" data-order="solo" style="margin-top: auto; align-self: flex-start; background: #24392C; color: #F4ECD9; font-weight: 700; padding: 13px 20px; border-radius: 10px; min-height: 44px;">Order Solo · $36</button>
 </div>
@@ -169,7 +171,7 @@ html,body{background:var(--cream)}
 <span style="font-weight: 700;">About 7 plates · $7.29 a plate</span>
 </div>
 <p style="margin: 0; font-weight: 600; font-size: 15px;">Sample box:</p>
-<p style="margin: 0; font-size: 15px;">A dozen eggs · a wedge of fresh goat cheese · a winter squash and 2 lb sweet potatoes · kale and 2 lb beets</p>
+<p style="margin: 0; font-size: 15px;">A dozen eggs · a wedge of fresh goat cheese · a winter squash and 2 lb sweet potatoes · kale or spinach and a head of cabbage</p>
 <p style="margin: 0; font-size: 15px; color: #C9CFC4;">Recipe from Revel &amp; Well, texted Sat morning</p>
 <button type="button" class="obtn" data-order="pair" style="margin-top: auto; align-self: flex-start; background: #C4432B; color: #FFFFFF; font-weight: 700; padding: 13px 20px; border-radius: 10px; min-height: 44px;">Order Pair · $51</button>
 </div>
@@ -185,7 +187,7 @@ html,body{background:var(--cream)}
 <span style="font-weight: 700;">About 12 plates · $7 a plate</span>
 </div>
 <p style="margin: 0; font-weight: 600; font-size: 15px;">Sample box:</p>
-<p style="margin: 0; font-size: 15px;">2 dozen eggs · a wedge of fresh goat cheese · 2 winter squash, 2 lb sweet potatoes, 2 lb beets and 2 lb apples · kale and a head of cabbage</p>
+<p style="margin: 0; font-size: 15px;">2 dozen eggs · a wedge of fresh goat cheese · 2 winter squash, 2 lb sweet potatoes, 2 lb potatoes and 2 lb apples · kale or spinach, a head of cabbage and a box of mushrooms</p>
 <p style="margin: 0; font-size: 15px; color: #5A6156;">Recipe from Revel &amp; Well, texted Sat morning</p>
 <button type="button" class="obtn" data-order="family" style="margin-top: auto; align-self: flex-start; background: #24392C; color: #F4ECD9; font-weight: 700; padding: 13px 20px; border-radius: 10px; min-height: 44px;">Order Family · $84</button>
 </div>
@@ -198,7 +200,7 @@ html,body{background:var(--cream)}
 <span style="font-weight: 700;">About 4 plates · $9.75 a plate</span>
 </div>
 <p style="margin: 0; font-weight: 600; font-size: 15px;">Sample box, for 1–2:</p>
-<p style="margin: 0; font-size: 15px;">Seasoned tofu · a wedge of fresh goat cheese · 2 lb apples · salad greens and microgreens</p>
+<p style="margin: 0; font-size: 15px;">Seasoned tofu · a wedge of fresh goat cheese · 2 lb apples · spinach or salad greens and microgreens</p>
 <p style="margin: 0; font-size: 15px; color: #5A6156;">Slice, stack, eat. Plate ideas texted Sat morning</p>
 <button type="button" class="obtn" data-order="nocook" style="margin-top: auto; align-self: flex-start; background: #24392C; color: #F4ECD9; font-weight: 700; padding: 13px 20px; border-radius: 10px; min-height: 44px;">Order No-Cook · $39</button>
 </div>
@@ -211,13 +213,13 @@ html,body{background:var(--cream)}
 <span style="font-weight: 700;">About 8 plates · $9 a plate</span>
 </div>
 <p style="margin: 0; font-weight: 600; font-size: 15px;">Sample box:</p>
-<p style="margin: 0; font-size: 15px;">2 blocks of seasoned tofu · a wedge of fresh goat cheese · a sourdough loaf, 2 lb apples and 2 lb pears · salad greens and microgreens</p>
+<p style="margin: 0; font-size: 15px;">2 blocks of seasoned tofu · a wedge of fresh goat cheese · a sourdough loaf, 2 lb apples and a bag of dried blueberries · spinach or salad greens and microgreens</p>
 <p style="margin: 0; font-size: 15px; color: #5A6156;">Slice, stack, eat. Plate ideas texted Sat morning</p>
 <button type="button" class="obtn" data-order="nocookpair" style="margin-top: auto; align-self: flex-start; background: #24392C; color: #F4ECD9; font-weight: 700; padding: 13px 20px; border-radius: 10px; min-height: 44px;">Order No-Cook Pair · $72</button>
 </div>
 
 </div>
-<p style="margin: 0; font-size: 15px; color: #5A6156;">A plate is a dinner-size serving, made with the box plus pantry basics like oil, salt and a grain. Sample boxes show what Dec 5 could hold; yours depends on the farmers market, and we text you the exact list Saturday morning.</p>
+<p style="margin: 0; font-size: 15px; color: #5A6156;">A plate is a dinner-size serving, made with the box plus pantry basics like oil, salt and a grain. Every item in the sample boxes comes from a farm or maker that plans to be at the indoor farmers market every Saturday this winter. Yours depends on what they bring, and we text you the exact list Saturday morning.</p>
 </div>
 </section>
 
@@ -307,7 +309,7 @@ html,body{background:var(--cream)}
 <h2 style="margin: 0; font-family: 'Alfa Slab One', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1;">Questions.</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px;">
 <details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">Why just Dec 5?</summary><p style="margin: 10px 0 0; font-size: 15px;">Dec 5 is the first indoor farmers market of the winter. We're starting small, 5 boxes, to get it right. If you love it, tell us and it comes back.</p></details>
-<details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">Why don't I pick the items?</summary><p style="margin: 10px 0 0; font-size: 15px;">In winter, nobody knows which farms will be at the farmers market until the doors open. So we promise the four groups and pick the best of each that morning.</p></details>
+<details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">Why don't I pick the items?</summary><p style="margin: 10px 0 0; font-size: 15px;">In winter, what each farm brings changes week to week. So we promise the four groups and pick the best of each that morning.</p></details>
 <details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">What if the farmers market is out of something?</summary><p style="margin: 10px 0 0; font-size: 15px;">We swap within the same group. You always get all four.</p></details>
 <details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">How do I know what's in my box?</summary><p style="margin: 10px 0 0; font-size: 15px;">We text you the exact list and a link to your recipe Saturday morning, before pickup.</p></details>
 <details style="background: #F8F2E6; border: 1px solid #D6C9AE; border-radius: 12px; padding: 18px 20px;"><summary style="font-weight: 700;">What's a "plate"?</summary><p style="margin: 10px 0 0; font-size: 15px;">A dinner-size serving, made from the box plus pantry basics like oil, salt and a grain. Plates per box are our estimate and depend on how you cook.</p></details>
@@ -369,6 +371,7 @@ html,body{background:var(--cream)}
 <div id="ordForm">
 <div><p class="lbl">Box</p><div class="chips" id="cBox"></div></div>
 <div id="meatRow" style="margin-top:14px" hidden><p class="lbl">Protein</p><div class="chips" id="cMeat"></div></div>
+<div id="addRow" style="margin-top:14px"><p class="lbl">Add more of one (optional)</p><div class="chips two-up" id="cAdd"></div></div>
 <div style="margin-top:14px"><p class="lbl">Pick up Saturday</p><div class="chips" id="cPick"></div></div>
 <div style="margin-top:10px"><p class="lbl">Or we deliver (+$8)</p><div class="chips" id="cDel"></div><p class="why" id="whyWhere" hidden></p></div>
 <div id="addrRow" style="margin-top:10px" hidden><input id="oAddr" autocomplete="street-address" placeholder="Delivery address" aria-label="Delivery address"><p class="fine" style="text-align:left;margin-top:4px">$8 within 3 miles of the stop. Farther out, we text the mileage ($1.50 a mile) before we shop.</p></div>
@@ -449,12 +452,15 @@ var PICK=[['goose','Goose Island','12–1'],['hyde','Hyde Park','2–3'],['roger
 var DEL=[['del-goose','Near Goose Island','after 1'],['del-hyde','Near Hyde Park','after 3'],['del-rogers','Near Rogers Park','after 5']];
 /* Dec 1: meat option for the cooking boxes: eggs swapped for local ground meat or sausage, 1 lb per dozen. */
 var MEAT={solo:8,pair:8,family:16};
-var o={box:'',where:'',busy:false,meat:false};var CAP=5,LEFT=null;
+/* Dec 2: Core Four add-ons, one of each group, built from vendors at the indoor market every week. */
+var ADD={protein:{t:'+ Protein',s:'eggs or tofu',p:10,nm:'Add-on: Core Four Extra Protein'},fat:{t:'+ Healthy fat',s:'butter or goat cheese',p:14,nm:'Add-on: Core Four Extra Fat'},fiber:{t:'+ Fiber',s:'a sourdough loaf',p:13,nm:'Add-on: Core Four Extra Fiber'},color:{t:'+ Color',s:'mushrooms + microgreens',p:12,nm:'Add-on: Core Four Extra Color'}};
+var o={box:'',where:'',busy:false,meat:false,add:{}};var CAP=5,LEFT=null;
 var ord=document.getElementById('ord'),$=function(id){return document.getElementById(id);};
 function closed(){return Date.now()>=CUTOFF;}
 function isDel(){return o.where.indexOf('del-')===0;}
 function meatOn(){return o.meat&&!!MEAT[o.box];}
-function total(){return o.box?BOX[o.box].price+(meatOn()?MEAT[o.box]:0)+(isDel()?FEE:0):0;}
+function addTotal(){return Object.keys(ADD).reduce(function(s,k){return s+(o.add[k]?ADD[k].p:0);},0);}
+function total(){return o.box?BOX[o.box].price+(meatOn()?MEAT[o.box]:0)+addTotal()+(isDel()?FEE:0):0;}
 function full(){return LEFT!==null&&LEFT<=0;}
 function leftText(){if(closed())return 'Orders are closed.';if(LEFT===null)return '';return full()?'All 5 are spoken for: join the waitlist.':LEFT+' of '+CAP+' left.';}
 function loadLeft(){fetch(ENDPOINT+'?q=counts').then(function(r){return r.json();}).then(function(j){if(typeof j.cap!=='number')return;CAP=j.cap;LEFT=Math.max(0,CAP-((j.counts||{})[DATE]||0));paintLeft();}).catch(function(){});paintLeft();}
@@ -464,6 +470,7 @@ function chip(val,title,sub,on,fn){var b=document.createElement('button');b.type
 function render(){if(ord.hidden)return;
 var cb=$('cBox');cb.innerHTML='';Object.keys(BOX).forEach(function(k){cb.appendChild(chip(k,BOX[k].name,'$'+BOX[k].price,o.box===k,function(v){o.box=v;render();}));});
 var mr=$('meatRow'),cm=$('cMeat');mr.hidden=!MEAT[o.box];cm.innerHTML='';if(MEAT[o.box]){var lb=MEAT[o.box]/8;cm.appendChild(chip(false,'Eggs','as listed',!o.meat,function(v){o.meat=v;render();}));cm.appendChild(chip(true,'Make it meat','+$'+MEAT[o.box]+' · '+lb+' lb ground or sausage',o.meat,function(v){o.meat=v;render();}));}
+var ca=$('cAdd');ca.innerHTML='';Object.keys(ADD).forEach(function(k){ca.appendChild(chip(k,ADD[k].t,'+$'+ADD[k].p+' · '+ADD[k].s,!!o.add[k],function(v){o.add[v]=!o.add[v];render();}));});
 var cp=$('cPick');cp.innerHTML='';PICK.forEach(function(p){cp.appendChild(chip(p[0],p[1],p[2],o.where===p[0],setWhere));});
 var cd=$('cDel');cd.innerHTML='';DEL.forEach(function(p){cd.appendChild(chip(p[0],p[1],p[2],o.where===p[0],setWhere));});
 $('addrRow').hidden=!isDel();
@@ -487,11 +494,11 @@ if(isDel()&&$('oAddr').value.trim().length<6)return bad('oAddr','whyWhere','Add 
 if($('oName').value.trim().length<1)return bad('oName','whyWho','Add your first name.');
 if($('oPhone').value.replace(/\D/g,'').length<10)return bad('oPhone','whyWho','Add a mobile number so we can text your list.');
 return true;}
-function payload(id){var items={};items[BOX[o.box].nm]=1;if(meatOn())items['Add-on: Core Four Meat Swap (lb)']=MEAT[o.box]/8;var where=isDel()?DEL:PICK,p=where.filter(function(x){return x[0]===o.where;})[0];
+function payload(id){var items={};items[BOX[o.box].nm]=1;if(meatOn())items['Add-on: Core Four Meat Swap (lb)']=MEAT[o.box]/8;Object.keys(ADD).forEach(function(k){if(o.add[k])items[ADD[k].nm]=1;});var where=isDel()?DEL:PICK,p=where.filter(function(x){return x[0]===o.where;})[0];
 var area=isDel()?p[1].replace('Near ',''):p[1];
 return {orderNo:id,received:new Date().toISOString(),pickupDate:DATE,name:$('oName').value.trim(),phone:$('oPhone').value.trim(),email:'',
 fulfillment:(isDel()?'Delivery from ':'Meet-up: ')+area,address:isDel()?$('oAddr').value.trim():'',style:"Shopper's Choice",ifUnavailable:'Swap OK',
-notes:['[Core Four Dec 5 exclusive]',meatOn()?'[MEAT: swap eggs for '+(MEAT[o.box]/8)+' lb ground meat or sausage]':'',$('oNote').value.trim(),SRC?'[via '+SRC+']':''].filter(Boolean).join(' '),items:items,deliveryFee:isDel()?FEE:0,total:total(),
+notes:['[Core Four Dec 5 exclusive]',meatOn()?'[MEAT: swap eggs for '+(MEAT[o.box]/8)+' lb ground meat or sausage]':'',addTotal()?'[ADD: '+Object.keys(ADD).filter(function(k){return o.add[k];}).map(function(k){return 'extra '+k;}).join(', ')+']':'',$('oNote').value.trim(),SRC?'[via '+SRC+']':''].filter(Boolean).join(' '),items:items,deliveryFee:isDel()?FEE:0,total:total(),
 logoVote:'',voteReward:'',voteComment:'',voteDiscount:0,founder:'',founderDiscount:0,earlyDrop:'',waitlist:full()?'Yes':''};}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
 async function payLink(no){for(var i=0;i<4;i++){try{var r=await fetch(ENDPOINT+'?q=pay&o='+encodeURIComponent(no));var j=await r.json();if(j.ok&&j.url)return j.url;}catch(e){}await wait(1500);}return '';}
