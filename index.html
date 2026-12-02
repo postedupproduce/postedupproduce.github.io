@@ -99,7 +99,7 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
 <style>/* Nov 9: one tab bar on every page (same 4 tabs, same size). */nav.tabs[aria-label="Site pages"] a{font-size:15px!important;padding:8px 10px!important;min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}@media(min-width:700px){nav.tabs[aria-label="Site pages"] a{padding:9px 12px!important}}/* Nov 24: 5 tabs (À la carte added). Tighter on phones; slides sideways on very narrow ones instead of wrapping. */@media(max-width:440px){nav.tabs[aria-label="Site pages"]{overflow-x:auto;scrollbar-width:none;gap:0!important}nav.tabs[aria-label="Site pages"]::-webkit-scrollbar{display:none}nav.tabs[aria-label="Site pages"] a{font-size:14px!important;padding:8px 6px!important}}@media(max-width:374px){nav.tabs[aria-label="Site pages"] a{font-size:13px!important;padding:8px 5px!important}}</style>
 </head>
 <body>
-<!-- Core Four only (Dec 1, 2026): the Core Four Box (/core-four/, open, no password) is the only thing on sale. Everything previously on the menu sits behind a team password and reads "under construction". Turn off: set CF_ONLY_ON=false. Dec 5 is also dropped from the main menu's dates (pickupDates). -->
+<!-- Core Four only (Dec 1, 2026): for the Dec 5 week the Core Four Box (/core-four/) is the only thing on sale and the rest of the menu sits behind a team password. Dec 2: this screen turns itself off Fri Dec 4 at 9 PM Chicago time; from then the full menu is back for Sat Dec 12 on, next to Core Four (bar at the top of #shop). Dec 5 stays dropped from the main menu's dates (pickupDates). -->
 <style>html.cf-only,html.cf-only body{overflow:hidden}html.cf-only #pu-dsplash,html.cf-only #pu-splash{display:none!important}
 #cf-only{position:fixed;inset:0;z-index:10000;background:#EFE6D4;color:#24392C;overflow:auto;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));font-family:system-ui,-apple-system,sans-serif}
 #cf-only .cf-in{width:min(100%,440px);display:grid;gap:14px;text-align:center;justify-items:center}
@@ -115,13 +115,13 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
 #cf-only .cf-err{color:#B3261E;min-height:18px;margin-top:6px}#cf-only .cf-links{font-size:14px}#cf-only .cf-links a{color:#24392C}</style>
 <div id="cf-only" role="dialog" aria-modal="true" aria-labelledby="cfH" hidden>
   <div class="cf-in">
-    <span class="cf-k" id="cfK">SAT DEC 5 ONLY</span>
+    <span class="cf-k" id="cfK">THIS WEEK</span>
     <h1 id="cfH">This week, it's the Core Four Box.</h1>
     <div class="cf-4" aria-label="Every box has protein, fat, fiber and color"><span>Protein</span><span>Fat</span><span>Fiber</span><span>Color</span></div>
     <p id="cfP">We shop the farmers market Saturday morning and pack every box with all four. Five boxes, $36 to $84. Pickup or delivery.</p>
     <a class="cf-go" id="cfGo" href="/core-four/?s=site"><span id="cfGoT">See the Core Four boxes</span><span aria-hidden="true">&rarr;</span></a>
-    <p class="cf-small" id="cfS">Order by Fri Dec 4, 9 PM. Just 5 boxes. Built on Revel &amp; Well's Core Four.</p>
-    <div class="cf-uc">🚧 The rest of our menu is under construction until next week. It's back for Sat Dec 12.</div>
+    <p class="cf-small" id="cfS">Order by Friday 9 PM for Saturday. Just 5 boxes a Saturday. Built on Revel &amp; Well's Core Four.</p>
+    <div class="cf-uc">🚧 The rest of our menu is under construction. It's back for Sat Dec 12.</div>
     <p class="cf-links"><a href="/faq/">Questions</a> · <a href="#talk" id="cfTalk">Contact us</a></p>
     <details><summary>Team? Enter the password</summary><form id="cfF" autocomplete="off"><input id="cfPw" type="password" aria-label="Team password" placeholder="Password"><button type="submit">Open</button></form><div class="cf-err" id="cfE" aria-live="polite"></div></details>
   </div>
@@ -135,15 +135,8 @@ const CF_ONLY_ON=true;
   var el=document.getElementById("cf-only");if(!el)return;
   var t=(new URLSearchParams(location.search).get("s")||"").replace(/[^a-z0-9-]/gi,"").slice(0,30).toLowerCase()||"site";
   var now=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Chicago"})),closed=now>new Date(2026,11,4,21,0);
-  var go=document.getElementById("cfGo");
-  if(closed){
-    document.getElementById("cfK").textContent="SAT DEC 5";
-    document.getElementById("cfH").textContent="Core Four orders are closed.";
-    document.getElementById("cfP").textContent="Orders for Sat Dec 5 closed Fri at 9 PM. The rest of our menu is under construction until next week. It's back for Sat Dec 12.";
-    document.getElementById("cfGoT").textContent="Get first pick";
-    go.href="/join/?s="+encodeURIComponent(t);
-    document.getElementById("cfS").hidden=true;
-  }else go.href="/core-four/?s="+encodeURIComponent(t);
+  if(closed)return; /* Dec 2: after the Dec 4 cutoff the full menu is back (Dec 12 on) with Core Four beside it. */
+  var go=document.getElementById("cfGo");go.href="/core-four/?s="+encodeURIComponent(t);
   document.documentElement.classList.add("cf-only");el.hidden=false;
   function off(){el.hidden=true;document.documentElement.classList.remove("cf-only")}
   document.getElementById("cfTalk").addEventListener("click",off);
@@ -894,6 +887,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
 
   <section class="post" data-view="shop" id="shop" aria-labelledby="shopH">
     <h1 id="shopH" class="vh1">What are you craving?</h1>
+    <div class="hwbar" id="cfShop" style="border-color:#24392C"><span><b>Core Four Box · $36 to $84</b>Protein, healthy fat, fiber and colorful veg in every box · every Saturday this winter</span><a class="go" id="cfShopGo" href="/core-four/?s=site" style="background:#24392C;color:#F4ECD9;text-decoration:none;border-radius:10px;font-weight:700;display:inline-flex;align-items:center">See the boxes</a></div>
     <div class="hwbar asb" id="asShop"><span><b>🧘 Special: Asana Pair · $55</b>Asana Box + a few days of fruit, save $5 · through Nov 21</span><button type="button" class="go" data-asanapair>Add it</button></div>
     <div class="hwbar dwb" id="dwShop" hidden><span><b>🪔 Diwali Kit · $30</b>Carrots, spinach, potatoes, onions &amp; garlic + recipe card · Sat 11/7 only</span><button type="button" class="go" data-dw>Add it</button></div>
     <div class="hwbar tgb" id="tgShop" hidden><span><b>🦃 Thanksgiving Sides Box · $95</b>Sides for 6–8, ≈ $13 a guest · Sat 11/21, the last one before Thanksgiving</span><button type="button" class="go" data-tg>Add it</button></div>
@@ -924,7 +918,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       </section>
       <section class="bsec" id="sec-meat" aria-labelledby="hMeat"><h2 class="bsec-h" id="hMeat">Meat</h2><div class="blist" id="meatList"></div><a class="hop" href="#inventory">Just want one thing? Ground meat, sausage and eggs à la carte <span aria-hidden="true">&rarr;</span></a></section>
       <section class="bsec" id="sec-fish" aria-labelledby="hFish"><h2 class="bsec-h" id="hFish">Fish</h2><div class="blist" id="fishList"></div><a class="hop" href="#inventory">Just one fillet? Buy it à la carte <span aria-hidden="true">&rarr;</span></a></section>
-      <p class="seg-note">Pair any produce box with meat or fish: one handoff, 10% off boxes at pickup. Meat and fish come frozen.</p>
+      <p class="seg-note">Pair any produce box with meat: one handoff, 10% off boxes at pickup. Meat and fish come frozen.</p>
     </div>
     <a class="hop" href="#inventory">À la carte: meat, fish, eggs, bread, cider and more <span aria-hidden="true">&rarr;</span></a>
   </section>
@@ -944,7 +938,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
     </nav>
     <div class="bin" id="meat">
       <h3>Meat, fish &amp; eggs</h3>
-      <p class="sub">Grass-fed and pasture-raised meat and wild Great Lakes fish from a nearby family farm. Frozen packs, so bring a cooler bag if you have one.</p>
+      <p class="sub">Grass-fed and pasture-raised meat and eggs from nearby family farms. Great Lakes fish is paused for the winter. Frozen packs, so bring a cooler bag if you have one.</p>
       <div class="items" data-cat="meat"></div>
     </div>
     <div class="bin" id="bread">
@@ -1135,13 +1129,13 @@ const BOXES=[
   /* Quarter Peck (Nov 19): small Market Box size so the picker has three. Contents and cost are a first estimate; confirm at market. */
   {id:"quarter",name:"Quarter Peck",price:32,wt:"~5–6 lb",desc:"A few nights of sides for one or two.",pick:"New · Small size",
    makes:"Makes about 2–3 meals' worth of veg for two · ≈ $6.40 a plate",
-   has:["1 lb orchard apples (about 3 apples)","1 lb sweet potatoes (about 2 medium)","1 bunch kale (2–3 sides)","Onions (about 2)","1 delicata squash (2 sides), or 1 lb roots"]},
+   has:["1 lb orchard apples (about 3 apples)","1 lb sweet potatoes (about 2 medium)","1 bunch kale or spinach (2–3 sides)","Onions (about 2)","1 winter squash (2 sides), or 1 lb potatoes"]},
   {id:"halfpeck",name:"Half Peck",price:50,wt:"~9–10 lb",desc:"A week of sides and a couple of mains for two.",pick:"Most popular",
    makes:"Makes about 4–5 meals' worth of veg for two · ≈ $5.50 a plate",
-   has:["2 lb orchard apples (about 6 apples)","2 lb sweet potatoes (about 4 medium)","2 lb beets (about 6–8 beets)","Onions (about 3)","1 bunch kale (2–3 sides)","1 delicata squash (2 sides)"]},
+   has:["2 lb orchard apples (about 6 apples)","2 lb sweet potatoes (about 4 medium)","2 lb potatoes (about 4–6)","Onions (about 3)","1 bunch kale or spinach (2–3 sides)","1 winter squash (2 sides)"]},
   {id:"crate",name:"Full Crate",price:72,wt:"~14–15 lb",desc:"A full week of cooking for a household.",pick:"",
    makes:"Makes about 7 meals' worth of veg for two · ≈ $5 a plate",
-   has:["4 lb orchard apples (about 12 apples)","2 lb sweet potatoes (about 4 medium)","2 lb beets (about 6–8 beets)","Onions (about 3)","1 butternut squash (about 4 sides)","Brussels sprouts (about 1 lb, 3–4 sides)","Kale + collards (2 bunches, 4–6 sides)"]},
+   has:["4 lb orchard apples (about 12 apples)","2 lb sweet potatoes (about 4 medium)","2 lb potatoes (about 4–6)","Onions (about 3)","1 large winter squash (about 4 sides)","1 cabbage (3–4 sides)","Kale or spinach (2 bunches, 4–6 sides)"]},
   {id:"forever",name:"The Vegan Box",price:68,wt:"~9 lb",desc:"Fully vegan and all local. No dairy, egg, honey or fish sauce; swaps stay vegan and local.",pick:"New · Vegan",
    makes:"Makes about 5 plant-based meals for two · ≈ $7 a plate",
    has:["½ lb local mushrooms, 2–3 sides (or another local mushroom)","1 block local tofu, 2 mains (or local beans/grains)","2 lb sweet potatoes, about 4 medium (or potatoes)","1 winter squash, 2–4 sides (or pie pumpkin)","Kale or collards, 2–3 sides (or chard, cabbage)","Onions + garlic (or leeks, shallots)","2 lb orchard apples, about 6 (or pears)","Microgreens, tops a week of meals (or salad greens)"]},
@@ -1231,6 +1225,7 @@ const BREADBOXES=[
   {id:"bread1",name:"Bread Bag",price:23,wt:"1 loaf + 1 pastry",desc:"The best sourdough of the week, plus a treat.",pick:"",makes:"About 12–14 slices (6–7 servings of toast) plus a treat · ≈ $2.90 a serving",has:["1 sourdough boule (about 12–14 slices)","1 croissant or scone"]},
   {id:"bread2",name:"Bakery Bundle",price:42,wt:"2 loaves + 2 pastries",desc:"Enough for the week, with something for the freezer.",pick:"",makes:"About 24–28 slices (12–14 servings of toast) plus 2 treats · ≈ $2.60 a serving",has:["2 sourdough loaves (about 12–14 slices each)","2 pastries"]}
 ];
+/* Winter vendor pass (Dec 2): items whose usual stand is not at the indoor market (fish, pears, cheddar and its kit, hot sauce, jams) carry a past until so they stay off the menu while it runs indoors. Remove the until to bring one back. */
 const ITEMS={
   /* Diwali Kit (Nov 2): add-on for Sat Nov 7 only (Diwali is Sun Nov 8). Hidden after the Fri Nov 6 9 PM cutoff via "until"; date-locked via DIWALI_DATE. */
   special:[
@@ -1242,7 +1237,7 @@ const ITEMS={
   produce:[
     {id:"apples",nm:"Apples, 2 lb",ds:"e.g. Honeycrisp, Gala, EverCrisp, Pink Lady",p:13,sv:"About 6 snacks, or one crisp for 6 · ≈ $2.20 an apple"},
     {id:"apples4",nm:"Apples, 4 lb",ds:"A mix of sweet and tart",p:20,sv:"About 12 snacks, or two crisps · ≈ $1.65 an apple"},
-    {id:"pears",nm:"Pears & Asian pears, 2 lb",ds:"End of season, while they last",p:12,sv:"About 5 snacks · ≈ $2.40 a pear"},
+    {id:"pears",nm:"Pears & Asian pears, 2 lb",ds:"End of season, while they last",p:12,sv:"About 5 snacks · ≈ $2.40 a pear",until:"2026-12-01T00:00:00-06:00"},
     {id:"dryfruit",nm:"Local blueberries, frozen or dried",ds:"Pint frozen or a snack bag dried · fresh season is over",p:10,sv:"About 4–6 servings on oatmeal or yogurt · ≈ $2 a serving"},
     {id:"squash",nm:"Winter squash",ds:"One squash · e.g. delicata, acorn, butternut, kabocha",p:7,sv:"2–4 sides · ≈ $2.30 a side"},
     {id:"potatoes",nm:"Potatoes & sweet potatoes, 2 lb",ds:"About 4–6 potatoes · e.g. Japanese sweet, fingerlings, Yukon Gold",p:10,sv:"About 4–6 sides · ≈ $2 a side"},
@@ -1255,13 +1250,13 @@ const ITEMS={
   ],
   meat:[
     {id:"meatbox",nm:"Meat Lovers Box",ds:"Steak night, an everyday cut, 1 lb ground, 1 lb sausage",p:89,sv:"About 14 portions: 7 meals for two · ≈ $6.40 a plate"},
-    {id:"lakehaul",nm:"Lake Haul",ds:"2 wild fish fillets plus smoked fish",p:70,sv:"About 4 portions: 2 meals for two · ≈ $17.50 a plate"},
+    {id:"lakehaul",nm:"Lake Haul",ds:"2 wild fish fillets plus smoked fish",p:70,sv:"About 4 portions: 2 meals for two · ≈ $17.50 a plate",until:"2026-12-01T00:00:00-06:00"},
     {id:"eggs",nm:"Farm eggs",ds:"One dozen · free-range or pasture-raised",p:10,sv:"12 eggs: about 6 breakfasts of 2 eggs · ≈ $1.65 a plate"},
     {id:"ground",nm:"Ground meat, 1 lb",ds:"e.g. grass-fed beef or pastured pork",p:17,sv:"About 4 portions (4 burgers) · ≈ $4.25 a portion"},
     /* Chicken (Nov 9): link-only for now (only:"p-joey"); draft price from pasture-raised direct prices ($7.50–12.50/lb thighs, ~$10.50–17/lb breasts). Confirm cost at the meat stand before it goes on the public menu. */
     {id:"chicken",nm:"Pasture-raised chicken, about 1.5 lb",ds:"e.g. thighs, breasts or drumsticks, whatever the stand has",p:20,only:"p-joey",sv:"About 4 portions of 6 oz · ≈ $5 a portion"},
     {id:"sausage",nm:"Sausage, about 1 lb",ds:"About 4–5 links · e.g. andouille, bratwurst, breakfast links",p:20,sv:"About 4–5 portions, a link each · ≈ $4.50 a portion"},
-    {id:"fish",nm:"Great Lakes fish fillet",ds:"One fillet, 8–16 oz · e.g. walleye, whitefish, lake trout",p:30,sv:"2–4 portions · ≈ $10 a portion"},
+    {id:"fish",nm:"Great Lakes fish fillet",ds:"One fillet, 8–16 oz · e.g. walleye, whitefish, lake trout",p:30,sv:"2–4 portions · ≈ $10 a portion",until:"2026-12-01T00:00:00-06:00"},
   ],
   bread:[
     {id:"sour",nm:"Sourdough loaf",ds:"e.g. miche, black rye, polenta, classic",p:14,sv:"About 12–14 slices: 6–7 servings of 2 slices · ≈ $2 a serving"},
@@ -1270,14 +1265,14 @@ const ITEMS={
   cheese:[
     /* Meal kits (Oct 28). Costs are estimates (tortilla and salsa stand prices aren't published); confirm on the next Saturday run. */
     {id:"quesokit",nm:"Quesadilla Kit",ds:"Heirloom corn tortillas from a SW Michigan tortilleria, a farmstead melting cheese, sweet potatoes, onions and last peppers to fill, and a jar of fresh salsa",p:55,sv:"About 8 quesadillas: 4 meals for two · ≈ $6.90 a quesadilla"},
-    {id:"gcheesekit",nm:"Grilled Cheese Kit",ds:"A sourdough loaf, a wedge of cave-aged cheddar, and crisp apples or pears to slice inside · save about $4 vs. buying separately · add butter below for the pan",p:38,sv:"About 6 sandwiches: 3 lunches for two · ≈ $6.35 a sandwich"},
+    {id:"gcheesekit",nm:"Grilled Cheese Kit",ds:"A sourdough loaf, a wedge of cave-aged cheddar, and crisp apples or pears to slice inside · save about $4 vs. buying separately · add butter below for the pan",p:38,sv:"About 6 sandwiches: 3 lunches for two · ≈ $6.35 a sandwich",until:"2026-12-01T00:00:00-06:00"},
     {id:"chevre",nm:"Fresh goat cheese",ds:"e.g. herbed chèvre, or feta with herbs in oil",p:14,sv:"About 4–8 servings of 1 oz on toast, salads or eggs · ≈ $2–3.50 a serving"},
-    {id:"cheddar",nm:"Cave-aged cheddar",ds:"Wedge · from an Illinois dairy farm",p:22,sv:"About 8 snack servings of 1 oz · ≈ $2.75 a serving"},
+    {id:"cheddar",nm:"Cave-aged cheddar",ds:"Wedge · from an Illinois dairy farm",p:22,sv:"About 8 snack servings of 1 oz · ≈ $2.75 a serving",until:"2026-12-01T00:00:00-06:00"},
   ],
   specialty:[
-    {id:"hsmild",nm:"Hot sauce: mild & green",ds:"Bottle · bright, tangy heat, e.g. jalapeño lime or tomatillo",p:10,sv:"Seasons 20+ plates · under 50¢ a plate"},
-    {id:"hsfruit",nm:"Hot sauce: fruity & hot",ds:"Bottle · sweet-hot, e.g. mango habanero or Jamaican jerk",p:10,sv:"Seasons 20+ plates · under 50¢ a plate"},
-    {id:"hsxhot",nm:"Hot sauce: extra hot",ds:"Bottle · for heat seekers, ghost pepper and friends",p:10,sv:"Seasons 30+ plates (a little goes far) · about 30¢ a plate"},
+    {id:"hsmild",nm:"Hot sauce: mild & green",ds:"Bottle · bright, tangy heat, e.g. jalapeño lime or tomatillo",p:10,sv:"Seasons 20+ plates · under 50¢ a plate",until:"2026-12-01T00:00:00-06:00"},
+    {id:"hsfruit",nm:"Hot sauce: fruity & hot",ds:"Bottle · sweet-hot, e.g. mango habanero or Jamaican jerk",p:10,sv:"Seasons 20+ plates · under 50¢ a plate",until:"2026-12-01T00:00:00-06:00"},
+    {id:"hsxhot",nm:"Hot sauce: extra hot",ds:"Bottle · for heat seekers, ghost pepper and friends",p:10,sv:"Seasons 30+ plates (a little goes far) · about 30¢ a plate",until:"2026-12-01T00:00:00-06:00"},
   ],
   pantry:[
     {id:"cider",nm:"Fresh-pressed apple cider",ds:"Jug, while in season",p:9,sv:"About 8 cups from a half-gallon jug · ≈ $1.15 a cup"},
@@ -1287,7 +1282,7 @@ const ITEMS={
     {id:"oats2",nm:"Rolled oats, 2 lb",ds:"Stone-ground from a family grain farm · milled alongside wheat, not gluten-free",p:10,sv:"About 20 bowls · 50¢ a bowl"},
     {id:"mix",nm:"Pancake or cornbread mix",ds:"Bag · e.g. oat pancake, heirloom cornbread · just add egg and milk",p:8,sv:"One batch: about 4 pancake breakfasts for two, or 8 cornbread squares · ≈ $1 a serving"},
     {id:"butter",nm:"Grass-fed butter",ds:"1 lb (4 sticks)",p:13,sv:"1 lb = about 32 tablespoons: weeks of toast and pans · ≈ 40¢ a tablespoon"},
-    {id:"preserves",nm:"Jams & pickles",ds:"Jar · e.g. cherry lavender or peach jalapeño jam, apple butter, dilly beans, giardiniera",p:13,sv:"About 15–20 spoonfuls a jar · ≈ 75¢ a serving"},
+    {id:"preserves",nm:"Jams & pickles",ds:"Jar · e.g. cherry lavender or peach jalapeño jam, apple butter, dilly beans, giardiniera",p:13,sv:"About 15–20 spoonfuls a jar · ≈ 75¢ a serving",until:"2026-12-01T00:00:00-06:00"},
   ]
 };
 const ALL=Object.values(ITEMS).flat();
@@ -1328,6 +1323,7 @@ const PICK_ONLY=["produce","bread"];
 /* Order attribution (Oct 26): the link tag (?s=p-name etc.) rides along on the order's Notes as "[via tag]", kept for the browser session. */
 const SRC_TAG=(()=>{let t=(new URLSearchParams(location.search).get("s")||"").replace(/[^a-z0-9-]/gi,"").slice(0,30).toLowerCase();try{if(t)sessionStorage.setItem("pu-src",t);else t=sessionStorage.getItem("pu-src")||""}catch(e){}return t})();
 if(/^luna/.test(SRC_TAG))state.fulfill="rogers";
+{const a=document.getElementById("cfShopGo");if(a)a.href="/core-four/?s="+(SRC_TAG||"site")}
 
 /* Pickup dates follow the market: Saturdays only (no Wednesday markets) through Nov 21; indoor market Dec 5–Mar 20. */
 /* Chicago wall-clock time, whatever the visitor's device time zone is. */
@@ -1443,7 +1439,7 @@ function dietFit(b){
 }
 function dietAddons(){
   const D=state.diet,out=[];if(!D.includes("protein")||D.includes("vegan"))return out;
-  const ok=id=>!itemBlocked(id);
+  const ok=id=>!itemBlocked(id)&&itemLive(ITEMS.meat.find(i=>i.id===id)||{});
   for(const id of ["lakehaul","meatbox","eggs","fish"])if(ok(id)&&out.length<2&&!(id==="fish"&&out.includes("lakehaul")))out.push(id);
   return out.map(id=>ITEMS.meat.find(i=>i.id===id)).filter(Boolean);
 }
@@ -1563,7 +1559,7 @@ function boxList(){
     if(MORE_BX||rest.some(x=>x.card.classList.contains("on")||(h&&x.card.id===h)))d.open=true;
     d.addEventListener("toggle",()=>{MORE_BX=d.open});w.append(d)}
   for(const [wid,id] of [["meatList","meatbox"],["fishList","lakehaul"]]){
-    const it=ITEMS.meat.find(x=>x.id===id),box=document.getElementById(wid);if(!it||!box)continue;box.textContent="";
+    const it=ITEMS.meat.find(x=>x.id===id),box=document.getElementById(wid);if(!it||!box)continue;if(!itemLive(it)){const sc=box.closest(".bsec");if(sc)sc.style.display="none";const jb=document.querySelector('[data-jump="'+(id==="lakehaul"?"fish":"meat")+'"]');if(jb)jb.style.display="none";continue}box.textContent="";
     box.append(bCard({diet:id,name:it.nm,price:it.p,what:PROTEIN_INFO[id].what,makes:PROTEIN_INFO[id].makes,tag:PROTEIN_INFO[id].tag,has:PROTEIN_HAS[id],on:!!state.qty[id],
       toggle:()=>{if(state.qty[id])delete state.qty[id];else{state.qty[id]=1;if(window.puCart)puCart()}renderBoxes();renderItems();renderTicket()}}));
   }
