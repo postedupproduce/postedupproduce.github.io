@@ -121,7 +121,7 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
     <p id="cfP">We shop the farmers market Saturday morning and pack every box with all four. Five boxes, $36 to $84. Pickup or delivery.</p>
     <a class="cf-go" id="cfGo" href="/core-four/?s=site"><span id="cfGoT">See the Core Four boxes</span><span aria-hidden="true">&rarr;</span></a>
     <p class="cf-small" id="cfS">Order by Fri Dec 4, 9 PM. Just 5 boxes. Built on Revel &amp; Well's Core Four.</p>
-    <div class="cf-uc">🚧 The rest of our menu is under construction for winter. Back soon.</div>
+    <div class="cf-uc">🚧 The rest of our menu is under construction until next week. It's back for Sat Dec 12.</div>
     <p class="cf-links"><a href="/faq/">Questions</a> · <a href="#talk" id="cfTalk">Contact us</a></p>
     <details><summary>Team? Enter the password</summary><form id="cfF" autocomplete="off"><input id="cfPw" type="password" aria-label="Team password" placeholder="Password"><button type="submit">Open</button></form><div class="cf-err" id="cfE" aria-live="polite"></div></details>
   </div>
@@ -139,7 +139,7 @@ const CF_ONLY_ON=true;
   if(closed){
     document.getElementById("cfK").textContent="SAT DEC 5";
     document.getElementById("cfH").textContent="Core Four orders are closed.";
-    document.getElementById("cfP").textContent="Orders for Sat Dec 5 closed Fri at 9 PM. Our winter menu is under construction. Get first pick when the next drop opens.";
+    document.getElementById("cfP").textContent="Orders for Sat Dec 5 closed Fri at 9 PM. The rest of our menu is under construction until next week. It's back for Sat Dec 12.";
     document.getElementById("cfGoT").textContent="Get first pick";
     go.href="/join/?s="+encodeURIComponent(t);
     document.getElementById("cfS").hidden=true;
