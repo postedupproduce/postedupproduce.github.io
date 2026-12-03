@@ -168,6 +168,7 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
     <a class="cf-go" id="cfGo" href="/core-four/?s=site"><span id="cfGoT">See the Core Four boxes</span><span aria-hidden="true">&rarr;</span></a>
     <p class="cf-small" id="cfS">Order by Friday 9 PM for Saturday. Just 5 boxes a Saturday. Built on Revel &amp; Well's Core Four.</p>
     <div class="cf-uc">🚧 Our full menu is back Sat Dec 12, with Core Four right next to it.</div>
+    <p class="cf-small" style="font-weight:700"><a href="/gift/?s=site" style="color:#24392C">🎁 Giving it? Send a Core Four Box as a gift card</a></p>
     <p class="cf-links"><a href="/faq/">Questions</a> · <a href="#talk" id="cfTalk">Contact us</a></p>
     <details><summary>Team? Enter the password</summary><form id="cfF" autocomplete="off"><input id="cfPw" type="password" aria-label="Team password" placeholder="Password"><button type="submit">Open</button></form><div class="cf-err" id="cfE" aria-live="polite"></div></details>
   </div>
@@ -934,6 +935,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
   <section class="post" data-view="shop" id="shop" aria-labelledby="shopH">
     <h1 id="shopH" class="vh1">What are you craving?</h1>
     <div class="hwbar" id="cfShop" style="border-color:#24392C"><span><b>Core Four Box · $36 to $84</b>Protein, healthy fat, fiber and colorful veg in every box · every Saturday this winter</span><a class="go" id="cfShopGo" href="/core-four/?s=site" style="background:#24392C;color:#F4ECD9;text-decoration:none;border-radius:10px;font-weight:700;display:inline-flex;align-items:center">See the boxes</a></div>
+    <div class="hwbar" id="gfShop" style="border-color:#E8B23A;background:color-mix(in srgb,#E8B23A 12%,var(--panel))"><span><b>🎁 Gift card · a Core Four Box</b>They pick the Saturday, pickup or delivery · never expires · $36 to $84</span><a class="go" id="gfShopGo" href="/gift/?s=site" style="background:#24392C;color:#F4ECD9;text-decoration:none;border-radius:10px;font-weight:700;display:inline-flex;align-items:center">Give one</a></div>
     <div class="hwbar asb" id="asShop"><span><b>🧘 Special: Asana Pair · $55</b>Asana Box + a few days of fruit, save $5 · through Nov 21</span><button type="button" class="go" data-asanapair>Add it</button></div>
     <div class="hwbar dwb" id="dwShop" hidden><span><b>🪔 Diwali Kit · $30</b>Carrots, spinach, potatoes, onions &amp; garlic + recipe card · Sat 11/7 only</span><button type="button" class="go" data-dw>Add it</button></div>
     <div class="hwbar tgb" id="tgShop" hidden><span><b>🦃 Thanksgiving Sides Box · $95</b>Sides for 6–8, ≈ $13 a guest · Sat 11/21, the last one before Thanksgiving</span><button type="button" class="go" data-tg>Add it</button></div>
@@ -1370,6 +1372,7 @@ const PICK_ONLY=["produce","bread"];
 const SRC_TAG=(()=>{let t=(new URLSearchParams(location.search).get("s")||"").replace(/[^a-z0-9-]/gi,"").slice(0,30).toLowerCase();try{if(t)sessionStorage.setItem("pu-src",t);else t=sessionStorage.getItem("pu-src")||""}catch(e){}return t})();
 if(/^luna/.test(SRC_TAG))state.fulfill="rogers";
 {const a=document.getElementById("cfShopGo");if(a)a.href="/core-four/?s="+(SRC_TAG||"site")}
+{const a=document.getElementById("gfShopGo");if(a)a.href="/gift/?s="+(SRC_TAG||"site")} /* Dec 3: gift card menu item (/gift/). */
 
 /* Pickup dates follow the market: Saturdays only (no Wednesday markets) through Nov 21; indoor market Dec 5–Mar 20. */
 /* Chicago wall-clock time, whatever the visitor's device time zone is. */

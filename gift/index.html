@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Posted Up Produce · Gift a Core Four Box</title>
+<meta name="description" content="Give someone a box hand-picked at the farmers market. They pick the Saturday, pickup or delivery in Chicagoland. Never expires.">
+<meta property="og:title" content="Gift the farmers market">
+<meta property="og:description" content="A Core Four Box, hand-picked at the farmers market on a Saturday they choose. Never expires.">
+<meta property="og:image" content="https://postedupproduce.org/logos/harvest-stamp.png">
+<meta property="og:url" content="https://postedupproduce.org/gift/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<!-- Gift card (Dec 3, 2026). A gift is a prepaid Core Four Box. It posts to the Order Receiver as a normal order with a blank pickup date
+     (so it never counts toward a Saturday's 5 or lands on a shopping list), item "Gift Card: Core Four <size>" (+ "Gift Card: Delivery"),
+     and Notes starting [GIFT CARD]. Pay link comes from ?q=pay like every order. The giver gets a card link (/gift/card/#...) to text, email or print.
+     Code = BOX[-D]-<order #>-<2 letters>, e.g. PAIR-48213-KX; D = delivery covered. Redeemed on /core-four/?gift=CODE. Gifts made on this phone are kept in localStorage pu-gifts. -->
+<style>
+:root{--ink:#1F2A22;--green:#24392C;--cream:#F8F2E6;--bg:#EFE6D4;--red:#C4432B;--gold:#E8B23A;--line:#D6C9AE;--muted:#5A6156}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Figtree,system-ui,-apple-system,sans-serif}
+a{color:#A9361F}
+main{max-width:520px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.top a{color:var(--green);font-weight:700;text-decoration:none}
+.k{display:inline-block;background:var(--gold);color:var(--ink);font:800 12px/1 system-ui,sans-serif;letter-spacing:.12em;padding:7px 11px;border-radius:999px;margin-top:18px}
+h1{margin:12px 0 8px;font:400 clamp(32px,9vw,42px)/1.05 'Alfa Slab One',Georgia,serif;color:var(--green)}
+.lede{margin:0 0 18px;color:#3a4438}
+.card{position:relative;background:var(--green);color:var(--cream);border-radius:18px;padding:20px 20px 18px;box-shadow:0 10px 24px rgba(31,42,34,.18);overflow:hidden}
+.card:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(232,178,58,.16)}
+.card .ck{font:800 12px/1 system-ui,sans-serif;letter-spacing:.14em;color:var(--gold)}
+.card .cto{margin:10px 0 2px;font:400 26px/1.1 'Alfa Slab One',Georgia,serif}
+.card .cbox{font-weight:700;font-size:18px}
+.card .cnote{margin:10px 0 0;font-style:italic;color:#E6DFCC;min-height:1.4em;overflow-wrap:anywhere}
+.card .cfrom{margin-top:10px;font-size:15px;color:#E6DFCC}
+.card .c4{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.card .c4 span{background:var(--cream);color:var(--green);font:700 12px system-ui,sans-serif;padding:5px 9px;border-radius:999px}
+h2{margin:26px 0 10px;font:800 15px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:64px;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;font:700 16px Figtree,system-ui,sans-serif;cursor:pointer}
+.chip small{font-weight:500;font-size:13px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--green);background:var(--green);color:var(--cream)}
+.chip[aria-pressed="true"] small{color:#D9D2BF}
+.chip:focus-visible,.go:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 4px}
+label.f span{font-weight:500;color:var(--muted)}
+input,textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font:16px Figtree,system-ui,sans-serif;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.bad{border-color:#B3261E!important}
+.why{color:#B3261E;font-size:14px;margin:6px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--red);color:#fff;font:800 18px system-ui,sans-serif;cursor:pointer;margin-top:18px;text-decoration:none;text-align:center;padding:10px 16px}
+.go[disabled]{opacity:.6;cursor:default}
+.go.alt{background:var(--green);color:var(--cream)}
+.go.ghost{background:#fff;color:var(--green);border:2px solid var(--green);margin-top:10px}
+.fine{font-size:14px;color:var(--muted);margin:10px 0 0}
+.how{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:26px}
+.how ol{margin:12px 0;padding-left:20px}.how li{margin:6px 0}
+.done{background:#fff;border:2px solid var(--green);border-radius:16px;padding:18px;margin-top:18px}
+.done h3{margin:0 0 6px;font:400 24px/1.15 'Alfa Slab One',Georgia,serif;color:var(--green)}
+.done p{margin:6px 0}
+.code{font:700 18px ui-monospace,Menlo,monospace;letter-spacing:.04em;background:var(--cream);border-radius:8px;padding:6px 10px;display:inline-block}
+.mine{margin-top:26px}.mine a{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--green);font-weight:700;text-decoration:none}
+footer{margin-top:34px;font-size:13px;color:var(--muted);text-align:center}
+@media (prefers-color-scheme:dark){
+:root{--ink:#F3EEDF;--bg:#16231B;--cream:#F8F2E6;--line:#2E4A3B;--muted:#B9C2B6}
+h1,h2,.done h3{color:#F3EEDF}.lede{color:#DCD5C3}
+.chip,input,textarea,.done{background:#1F3B2D;color:#F3EEDF}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1F2A22}.chip[aria-pressed="true"] small{color:#3a4438}
+.how{background:#1F3B2D}.code{background:#24392C;color:#F3EEDF}
+.top a,.mine a{color:#F3EEDF}.go.ghost{background:transparent;color:#F3EEDF;border-color:#F3EEDF}
+.card{border:1px solid #2E4A3B}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="/" id="home">&larr; Posted Up Produce</a><span>Beta · Chicagoland</span></div>
+<span class="k">GIFT CARD · NEVER EXPIRES</span>
+<h1>Gift the farmers market.</h1>
+<p class="lede">A Core Four Box, hand-picked at the farmers market on a Saturday <b>they</b> choose. Pickup or delivery. You get a gift card link to text, email or print.</p>
+
+<div class="card" id="prev" aria-live="polite">
+  <div class="ck">POSTED UP PRODUCE · GIFT</div>
+  <div class="cto" id="pTo">For someone good</div>
+  <div class="cbox" id="pBox">Core Four Pair · for two</div>
+  <p class="cnote" id="pNote"></p>
+  <div class="cfrom" id="pFrom"></div>
+  <div class="c4" aria-hidden="true"><span>Protein</span><span>Fat</span><span>Fiber</span><span>Color</span></div>
+</div>
+
+<div id="form">
+<h2>1 · Pick the box</h2>
+<div class="chips" id="cBox" role="group" aria-label="Box"></div>
+<h2>2 · Pickup or delivery</h2>
+<div class="chips" id="cDel" role="group" aria-label="Pickup or delivery"></div>
+<h2>3 · Who's it for</h2>
+<div class="two">
+  <div><label class="f" for="gTo">Their first name</label><input id="gTo" maxlength="30" autocomplete="off" placeholder="e.g. Jordan"></div>
+  <div><label class="f" for="gFrom">From</label><input id="gFrom" maxlength="30" autocomplete="given-name" placeholder="Your first name"></div>
+</div>
+<label class="f" for="gNote">A note on the card <span>(optional)</span></label>
+<textarea id="gNote" maxlength="140" placeholder="Happy holidays. Eat your colors."></textarea>
+<p class="why" id="whyTo" hidden></p>
+<h2>4 · Your receipt</h2>
+<div class="two">
+  <div><label class="f" for="gPhone">Your mobile</label><input id="gPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(312) 555-0100"></div>
+  <div><label class="f" for="gEmail">Email <span>(optional)</span></label><input id="gEmail" type="email" autocomplete="email" placeholder="For the receipt"></div>
+</div>
+<p class="why" id="whyMe" hidden></p>
+<button type="button" class="go" id="gGo">Pay &amp; get the gift card</button>
+<p class="fine">Card or Apple Pay through Square. Good for one Core Four Box any Saturday we're shopping, and it never expires. If the box changes by then, it's worth what you paid toward anything on our menu.</p>
+</div>
+
+<div id="done" hidden></div>
+
+<div class="how">
+<ol>
+  <li><b>You pay</b> and get their gift card link right here.</li>
+  <li><b>Send it</b> by text or email, or print it and tuck it in a card.</li>
+  <li><b>They pick a Saturday</b> and how they get it. We shop the farmers market that morning and bring it to them.</li>
+</ol>
+</div>
+
+<div class="mine" id="mine" hidden><h2>Gift cards from this phone</h2></div>
+
+<footer>Local farms and makers within about 150 miles. Operated by 123 Footprint, LLC. Questions: <a href="mailto:info@postedupproduce.org">info@postedupproduce.org</a></footer>
+</main>
+<script>
+(function(){
+var ENDPOINT='https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTkIhhopX4wNvm7paZhqg4fpmlYm4zsMj11yKGvInZTD/exec';
+var CARD_LINK='https://square.link/u/HHv7KJyK';
+var FEE=8;
+/* Prices match /core-four/ BOX (Dec 2026). Keep in step with that page and with GIFT_VAL there. */
+var BOX={solo:{name:'Solo',for:'for one',price:36},pair:{name:'Pair',for:'for two',price:51},family:{name:'Family',for:'for four',price:84},nocook:{name:'No-Cook',for:'no cooking needed',price:39}};
+var $=function(id){return document.getElementById(id);};
+var Q=new URLSearchParams(location.search);
+var SRC=(Q.get('s')||'').replace(/[^a-z0-9-]/gi,'').slice(0,30).toLowerCase();
+try{if(SRC)sessionStorage.setItem('pu-src',SRC);else SRC=sessionStorage.getItem('pu-src')||'';}catch(e){}
+if(SRC)$('home').href='/?s='+encodeURIComponent(SRC);
+var g={box:BOX[Q.get('b')]?Q.get('b'):'pair',del:false,busy:false};
+function total(){return BOX[g.box].price+(g.del?FEE:0);}
+function chip(on,title,sub,fn){var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',on?'true':'false');b.appendChild(document.createTextNode(title));var s=document.createElement('small');s.textContent=sub;b.appendChild(s);b.addEventListener('click',fn);return b;}
+function render(){
+  var cb=$('cBox');cb.innerHTML='';Object.keys(BOX).forEach(function(k){cb.appendChild(chip(g.box===k,BOX[k].name+' · $'+BOX[k].price,BOX[k].for,function(){g.box=k;render();}));});
+  var cd=$('cDel');cd.innerHTML='';
+  cd.appendChild(chip(!g.del,'They pick it up','Goose Island, Hyde Park or Rogers Park',function(){g.del=false;render();}));
+  cd.appendChild(chip(g.del,'Cover delivery · +$'+FEE,'to their door, within 3 miles of a stop',function(){g.del=true;render();}));
+  var to=$('gTo').value.trim(),fr=$('gFrom').value.trim(),nt=$('gNote').value.trim();
+  $('pTo').textContent=to?'For '+to:'For someone good';
+  $('pBox').textContent='Core Four '+BOX[g.box].name+' · '+BOX[g.box].for+(g.del?' · delivered':'');
+  $('pNote').textContent=nt?'“'+nt+'”':'';
+  $('pFrom').textContent=fr?'From '+fr:'';
+  var b=$('gGo');b.disabled=g.busy;b.textContent=g.busy?'Saving your gift…':'Pay $'+total()+' & get the gift card';
+}
+['gTo','gFrom','gNote'].forEach(function(id){$(id).addEventListener('input',render);});
+try{var c=JSON.parse(localStorage.getItem('pu-cart')||'null');if(c){if(c.name)$('gFrom').value=c.name;if(c.phone)$('gPhone').value=c.phone;}}catch(e){}
+
+function bad(id,whyId,msg){var el=$(id);el.classList.add('bad');el.focus();el.scrollIntoView({block:'center'});el.addEventListener('input',function(){el.classList.remove('bad');$(whyId).hidden=true;},{once:true});var w=$(whyId);w.textContent=msg;w.hidden=false;return false;}
+function check(){
+  if(!$('gTo').value.trim())return bad('gTo','whyTo','Add their first name so the card says who it’s for.');
+  if(!$('gFrom').value.trim())return bad('gFrom','whyTo','Add your first name for the card.');
+  if($('gPhone').value.replace(/\D/g,'').length<10)return bad('gPhone','whyMe','Add your mobile in case we need to reach you about the gift.');
+  var em=$('gEmail').value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return bad('gEmail','whyMe','That email looks off. Fix it or leave it blank.');
+  return true;}
+function letters(){var a='ABCDEFGHJKMNPQRSTUVWXYZ',s='';for(var i=0;i<2;i++)s+=a.charAt(Math.floor(Math.random()*a.length));return s;}
+function cardUrl(x){var j=JSON.stringify({c:x.code,b:x.box,t:x.to,f:x.from,m:x.note,d:x.del?1:0});
+  var b64=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.origin+'/gift/card/#'+b64;}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function payLink(no){for(var i=0;i<4;i++){try{var r=await fetch(ENDPOINT+'?q=pay&o='+encodeURIComponent(no));var j=await r.json();if(j.ok&&j.url)return j.url;}catch(e){}await wait(1500);}return '';}
+
+$('gGo').addEventListener('click',async function(){
+  if(g.busy||!check())return;
+  var id=(Date.now()%100000).toString().padStart(5,'0');
+  var x={code:BOX[g.box].name.toUpperCase().replace(/[^A-Z]/g,'')+(g.del?'-D':'')+'-'+id+'-'+letters(),box:g.box,del:g.del,to:$('gTo').value.trim(),from:$('gFrom').value.trim(),note:$('gNote').value.trim(),amt:total(),no:id,at:Date.now()};
+  var items={};items['Gift Card: Core Four '+BOX[g.box].name]=1;if(g.del)items['Gift Card: Delivery']=1;
+  var body={orderNo:id,received:new Date().toISOString(),pickupDate:'',name:x.from,phone:$('gPhone').value.trim(),email:$('gEmail').value.trim(),
+    fulfillment:'Gift card',address:'',style:"Shopper's Choice",ifUnavailable:'Swap OK',
+    notes:['[GIFT CARD] code '+x.code,'for '+x.to,x.note?'note: '+x.note:'',SRC?'[via '+SRC+']':''].filter(Boolean).join(' · '),
+    items:items,deliveryFee:0,total:x.amt,logoVote:'',voteReward:'',voteComment:'',voteDiscount:0,founder:'',founderDiscount:0,earlyDrop:'',waitlist:''};
+  try{localStorage.setItem('pu-cart',JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('pu-cart')||'{}'),{name:x.from,phone:body.phone,at:Date.now()})));}catch(e){}
+  g.busy=true;render();
+  try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});}
+  catch(e){g.busy=false;render();var w=$('whyMe');w.textContent='That didn’t go through. Check your signal and tap again, or email info@postedupproduce.org.';w.hidden=false;return;}
+  x.url=cardUrl(x);
+  try{var L=JSON.parse(localStorage.getItem('pu-gifts')||'[]');L.unshift(x);localStorage.setItem('pu-gifts',JSON.stringify(L.slice(0,20)));}catch(e){}
+  var url=await payLink(id);g.busy=false;render();done(x,url);
+});
+
+function share(x){var msg='A little something from '+x.from+': a farmers market box, picked for you. Open your gift card: '+x.url;
+  if(navigator.share){navigator.share({title:'A gift for '+x.to,text:msg}).catch(function(){});return;}
+  location.href='sms:&body='+encodeURIComponent(msg);}
+function done(x,url){
+  $('form').hidden=true;var d=$('done');d.hidden=false;d.innerHTML='';
+  function add(tag,txt,attrs,parent){var e=document.createElement(tag);if(txt)e.textContent=txt;if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);(parent||d).appendChild(e);return e;}
+  add('h3','Gift for '+x.to+' is saved.');
+  var p=add('p','Gift card code ');add('span',x.code,{class:'code'},p);
+  add('p','Step 1: pay $'+x.amt+'. The gift is good once it’s paid.');
+  add('a','Pay $'+x.amt+' by card or Apple Pay',{class:'go',href:url||CARD_LINK});
+  add('p','Step 2: send it. Your gift card link stays on this phone, so you can pay first and come back to /gift/ to send it.',{class:'fine'});
+  var s=add('button','Send their gift card',{type:'button',class:'go alt'});s.addEventListener('click',function(){share(x);});
+  add('a','Open the card (print it from there)',{class:'go ghost',href:x.url,target:'_blank',rel:'noopener'});
+  scrollTo({top:0,behavior:'smooth'});paintMine();}
+function paintMine(){var L=[];try{L=JSON.parse(localStorage.getItem('pu-gifts')||'[]');}catch(e){}
+  var m=$('mine');if(!L.length){m.hidden=true;return;}m.hidden=false;
+  m.querySelectorAll('a').forEach(function(a){a.remove();});
+  L.forEach(function(x){var a=document.createElement('a');a.href=x.url;a.textContent='🎁 '+x.to+' · Core Four '+BOX[x.box].name+(x.del?' + delivery':'')+' · '+x.code;m.appendChild(a);});}
+render();paintMine();
+})();
+</script>
+</body>
+</html>

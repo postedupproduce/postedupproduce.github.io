@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>A farmers market gift for you · Posted Up Produce</title>
+<meta name="description" content="Someone sent you a box hand-picked at the farmers market. Pick your Saturday.">
+<meta property="og:title" content="You've got a farmers market gift">
+<meta property="og:description" content="A Core Four Box, hand-picked at the farmers market. Pick your Saturday, pickup or delivery.">
+<meta property="og:image" content="https://postedupproduce.org/logos/harvest-stamp.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<!-- Gift card for the recipient (Dec 3, 2026). Everything is in the link's #hash (base64url JSON {c code, b box, t to, f from, m note, d delivery}); nothing is looked up.
+     The gift is checked by hand against the paid [GIFT CARD] row in All Orders when it's redeemed on /core-four/?gift=CODE. -->
+<style>
+:root{--ink:#1F2A22;--green:#24392C;--cream:#F8F2E6;--bg:#EFE6D4;--red:#C4432B;--gold:#E8B23A;--line:#D6C9AE;--muted:#5A6156}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Figtree,system-ui,-apple-system,sans-serif}
+main{max-width:520px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 16px 40px}
+.card{position:relative;background:var(--green);color:var(--cream);border-radius:20px;padding:24px 22px 22px;box-shadow:0 12px 28px rgba(31,42,34,.22);overflow:hidden;animation:up .6s ease both}
+.card:after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;background:rgba(232,178,58,.18)}
+.ck{font:800 12px/1 system-ui,sans-serif;letter-spacing:.14em;color:var(--gold)}
+.big{margin:14px 0 4px;font:400 clamp(30px,8.5vw,38px)/1.08 'Alfa Slab One',Georgia,serif}
+.box{font-weight:700;font-size:19px}
+.note{margin:14px 0 0;font-style:italic;font-size:19px;color:#EFE8D6;overflow-wrap:anywhere}
+.from{margin-top:10px;color:#E6DFCC}
+.c4{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.c4 span{background:var(--cream);color:var(--green);font:700 12px system-ui,sans-serif;padding:5px 9px;border-radius:999px}
+.code{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(248,242,230,.35);font-size:13px;color:#D9D2BF}
+.code b{display:block;font:700 18px ui-monospace,Menlo,monospace;letter-spacing:.05em;color:var(--cream)}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:0;border-radius:14px;background:var(--red);color:#fff;font:800 19px system-ui,sans-serif;text-decoration:none;margin-top:18px;padding:10px 16px;text-align:center}
+.go.ghost{background:transparent;color:var(--green);border:2px solid var(--green);min-height:50px;font-size:16px;margin-top:10px;cursor:pointer}
+.go:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.how{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:22px}
+.how ol{margin:12px 0;padding-left:20px}.how li{margin:6px 0}
+.fine{font-size:14px;color:var(--muted);margin:12px 0 0}
+.miss h1{font:400 30px/1.1 'Alfa Slab One',Georgia,serif;color:var(--green);margin:18px 0 8px}
+.miss form{display:flex;gap:8px;margin-top:10px}.miss input{flex:1;min-width:0;min-height:50px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font:16px ui-monospace,Menlo,monospace;text-transform:uppercase}
+.miss button{min-height:50px;border:0;border-radius:10px;background:var(--green);color:var(--cream);font:700 16px system-ui,sans-serif;padding:0 16px}
+footer{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}
+footer a{color:var(--muted)}
+@keyframes up{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+@media (prefers-color-scheme:dark){:root{--ink:#F3EEDF;--bg:#16231B;--line:#2E4A3B;--muted:#B9C2B6}.how{background:#1F3B2D}.go.ghost{color:#F3EEDF;border-color:#F3EEDF}.miss h1{color:#F3EEDF}.miss input{background:#1F3B2D;color:#F3EEDF}.card{border:1px solid #2E4A3B}}
+@media print{body{background:#fff}.go,.how,footer,.noprint{display:none!important}.card{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{padding-top:0}}
+</style>
+</head>
+<body>
+<main>
+<div id="gift" hidden>
+  <div class="card">
+    <div class="ck">POSTED UP PRODUCE · A GIFT FOR YOU</div>
+    <div class="big" id="to"></div>
+    <div class="box" id="box"></div>
+    <p class="note" id="note" hidden></p>
+    <div class="from" id="from"></div>
+    <div class="c4" aria-label="Protein, healthy fat, fiber and color in every box"><span>Protein</span><span>Fat</span><span>Fiber</span><span>Color</span></div>
+    <div class="code">Gift card code<b id="code"></b></div>
+  </div>
+  <a class="go" id="use" href="/core-four/">Pick my Saturday &rarr;</a>
+  <button type="button" class="go ghost noprint" id="print">Print this card</button>
+  <div class="how">
+    <ol>
+      <li><b>Pick a Saturday</b> and how you want it: meet us at Goose Island, Hyde Park or Rogers Park, or we deliver<span id="dl"></span>.</li>
+      <li><b>We shop the farmers market</b> that morning, by hand, for your box: protein, healthy fat, fiber and color.</li>
+      <li><b>You eat well.</b> We text you that morning with what's in it.</li>
+    </ol>
+  </div>
+  <p class="fine">Order by Friday 9 PM for that Saturday. Your gift covers the box, so there's nothing to pay unless you add extras. It never expires.</p>
+</div>
+<div class="miss" id="miss" hidden>
+  <h1>Got a gift code?</h1>
+  <p>This link looks cut off. Type the code from your card and we'll take it from there.</p>
+  <form id="mf"><input id="mc" placeholder="PAIR-12345-AB" aria-label="Gift card code" autocomplete="off" autocapitalize="characters"><button type="submit">Use it</button></form>
+</div>
+<footer>Local farms and makers within about 150 miles. Operated by 123 Footprint, LLC. <a href="mailto:info@postedupproduce.org">info@postedupproduce.org</a></footer>
+</main>
+<script>
+(function(){
+var BOX={solo:['Solo','for one'],pair:['Pair','for two'],family:['Family','for four'],nocook:['No-Cook','no cooking needed']};
+var $=function(id){return document.getElementById(id);};
+function use(code){return '/core-four/?gift='+encodeURIComponent(code)+'&s=gift';}
+var x=null;
+try{var h=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';x=JSON.parse(decodeURIComponent(escape(atob(h))));}catch(e){x=null;}
+if(!x||!x.c||!BOX[x.b]){$('miss').hidden=false;
+  $('mf').addEventListener('submit',function(e){e.preventDefault();var c=$('mc').value.trim().toUpperCase().replace(/\s+/g,'');if(c)location.href=use(c);});return;}
+$('gift').hidden=false;
+$('to').textContent='For '+(x.t||'you');
+$('box').textContent='A Core Four '+BOX[x.b][0]+' Box, '+BOX[x.b][1]+(x.d?', delivered':'');
+if(x.m){$('note').hidden=false;$('note').textContent='“'+x.m+'”';}
+$('from').textContent=x.f?'From '+x.f:'';
+$('code').textContent=x.c;
+$('dl').textContent=x.d?' (delivery is covered)':' (+$8)';
+$('use').href=use(x.c);
+document.title='A farmers market gift for '+(x.t||'you')+' · Posted Up Produce';
+$('print').addEventListener('click',function(){print();});
+})();
+</script>
+</body>
+</html>
