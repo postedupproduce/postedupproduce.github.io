@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The whole cow · Posted Up Produce</title>
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="description" content="Steaks, roasts, bones, organs, tallow, jerky. Tap what you'd buy from a local cattle farm and we'll bring the list to the farmer.">
+<meta property="og:title" content="the whole cow 🐄">
+<meta property="og:description" content="Tap the beef you'd actually buy. Steaks to tallow, fresh to shelf-stable. No prices yet, nothing to pay.">
+<meta property="og:image" content="https://postedupproduce.org/beef/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://postedupproduce.org/beef/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3E9D8">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* /beef/ (Dec 3, 2026): "The whole cow" demand page. Customers tap every beef product they'd buy (fresh, frozen,
+   shelf-stable, bones, organs, tallow, pet, freezer shares) so we can bring a tally to a local cattle farm before carrying beef.
+   No prices, nothing to pay. Sends type "feedback" (lands in the Feedback tab; message starts "BEEF INTEREST").
+   Tag default "beef". A farmer preview link uses ?s=ranch-<name>&from=<Name>: shows a note to the farmer; the name lives
+   only in the link, never in this file (no vendor names public). No health claims (tallow body care is listed, not promised). */
+:root{--bg:#F3E9D8;--panel:#FFFBF3;--ink:#231A14;--muted:#6A5B4E;--line:#E2D3BA;--ox:#7A1F1A;--ox2:#A4362C;--sage:#2F6A48;--leaf:#E6F0E4;
+  --pick:#FBE3DC;--body:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --slab:"Rockwell","Roboto Slab","Clarendon","Georgia",serif}
+@media (prefers-color-scheme:dark){:root{--bg:#1B1512;--panel:#26201B;--ink:#F3E9D8;--muted:#C2B3A2;--line:#3E342C;--ox:#E07A6A;--ox2:#F09A8A;--sage:#8CC79F;--leaf:#22332A;--pick:#4A2620}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body)}
+a{color:var(--sage)}
+:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+main{max-width:480px;margin:0 auto;padding:14px 18px 120px;display:flex;flex-direction:column;gap:14px}
+.eb{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;letter-spacing:.04em;min-height:32px}
+.eb a{color:var(--ink);text-decoration:none}
+.eb .beta{border:1.5px solid currentColor;border-radius:999px;padding:0 8px;margin-left:4px}
+.k{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ox);margin:0}
+h1{font-family:var(--slab);font-weight:800;font-size:clamp(40px,12vw,56px);line-height:1;margin:4px 0 0;letter-spacing:-.01em}
+.lede{margin:10px 0 0;font-size:18px}
+.note{margin:8px 0 0;color:var(--muted);font-size:15px}
+.ranch{background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;font-size:16px}
+.ranch b{font-family:var(--slab);font-size:20px;display:block;margin-bottom:4px}
+.ranch ol{margin:8px 0 0;padding-left:20px}
+.key{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;font-size:14px}
+.key li{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:2px 10px}
+.grp{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.grp h2{font-family:var(--slab);font-size:24px;line-height:1.1;margin:0}
+.grp .why{margin:-4px 0 0;color:var(--muted);font-size:15px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t{position:relative;display:flex;flex-direction:column;gap:2px;min-height:76px;padding:10px 12px 10px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}
+.t input{position:absolute;opacity:0;pointer-events:none}
+.t b{font-size:16px;line-height:1.2;padding-right:22px}
+.t span{font-size:13px;color:var(--muted);line-height:1.3}
+.t i{font-style:normal;font-size:12px;margin-top:auto;padding-top:4px}
+.t::after{content:"";position:absolute;top:10px;right:10px;width:18px;height:18px;border:2px solid var(--line);border-radius:50%}
+.t:has(input:checked){background:var(--pick);border-color:var(--ox)}
+.t:has(input:checked)::after{background:var(--ox);border-color:var(--ox);box-shadow:inset 0 0 0 3px var(--pick)}
+.t:has(input:focus-visible){outline:3px solid var(--ox);outline-offset:2px}
+form.grp label.q{font-weight:700;font-size:16px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px;min-height:40px;cursor:pointer}
+.chips input:checked+span{background:var(--ox);border-color:var(--ox);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--ox);outline-offset:2px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.cta{display:block;width:100%;text-align:center;font:inherit;font-weight:800;font-size:18px;padding:15px;border:0;border-radius:14px;background:var(--ox);color:#fff;text-decoration:none;cursor:pointer}
+.cta:disabled{opacity:.6}
+.cta.alt{background:transparent;color:var(--ox);border:2px solid var(--ox)}
+.err{color:#B3261E;font-weight:700;margin:0;min-height:1em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);display:flex;justify-content:center;pointer-events:none}
+.bar a{pointer-events:auto;max-width:444px;width:100%;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.bar[hidden]{display:none}
+.done h2{font-family:var(--slab);font-size:28px;margin:0}
+.small{font-size:14px;color:var(--muted);margin:0}
+footer{font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <p class="eb"><a href="/?s=beef" id="home">Posted Up Produce <span class="beta">Beta</span></a><span>Chicago</span></p>
+
+  <section>
+    <p class="k">Nose to tail · interest list</p>
+    <h1>The whole cow.</h1>
+    <p class="lede">We're talking with a local cattle farm about carrying beef. Tap everything you'd actually buy from us, and we'll take the list to the farmer.</p>
+    <p class="note">No prices yet and nothing to pay. Your taps decide what we carry first.</p>
+  </section>
+
+  <section class="ranch" id="ranch" hidden>
+    <b id="rHi">Hi there,</b>
+    This is the page our customers see. Every list they send lands in our order sheet, and we'll bring the count to our call.
+    <ol>
+      <li>Customers tap what they'd buy.</li>
+      <li>We start with the cuts and products people ask for most.</li>
+      <li>We shop or pick up from you, pack it, and get it to them: pickup or delivery.</li>
+    </ol>
+  </section>
+
+  <ul class="key" aria-label="How each item keeps">
+    <li>🧊 Fresh, keep cold</li><li>❄️ Frozen</li><li>🥫 Shelf-stable</li>
+  </ul>
+
+  <div id="groups"></div>
+
+  <form class="grp" id="sv" novalidate>
+    <p class="k">Last step</p>
+    <h2>Send us your list</h2>
+    <p class="small" id="cnt" aria-live="polite">Nothing picked yet. Tap the items above.</p>
+
+    <label class="q" id="lOft">How often would you buy beef from us?</label>
+    <div class="chips" role="radiogroup" aria-labelledby="lOft">
+      <label><input type="radio" name="oft" value="Just to try"><span>Just to try</span></label>
+      <label><input type="radio" name="oft" value="Monthly"><span>Monthly</span></label>
+      <label><input type="radio" name="oft" value="Every other week"><span>Every other week</span></label>
+      <label><input type="radio" name="oft" value="Weekly"><span>Weekly</span></label>
+    </div>
+
+    <label class="q" id="lSp">About how much a month?</label>
+    <div class="chips" role="radiogroup" aria-labelledby="lSp">
+      <label><input type="radio" name="sp" value="Under $25"><span>Under $25</span></label>
+      <label><input type="radio" name="sp" value="$25-50"><span>$25–50</span></label>
+      <label><input type="radio" name="sp" value="$50-100"><span>$50–100</span></label>
+      <label><input type="radio" name="sp" value="$100+"><span>$100+</span></label>
+    </div>
+
+    <label class="q" id="lFz">Freezer room at home?</label>
+    <div class="chips" role="radiogroup" aria-labelledby="lFz">
+      <label><input type="radio" name="fz" value="Barely"><span>Barely</span></label>
+      <label><input type="radio" name="fz" value="Fridge freezer"><span>Fridge freezer</span></label>
+      <label><input type="radio" name="fz" value="Extra or chest freezer"><span>Extra or chest freezer</span></label>
+    </div>
+
+    <label class="q" for="nt">Anything we missed? <span class="small">(optional)</span></label>
+    <textarea id="nt" maxlength="400" placeholder="A cut you can't find, how you cook it, a price you'd pay…"></textarea>
+
+    <label class="q" for="nm">First name</label>
+    <input type="text" id="nm" autocomplete="given-name" maxlength="40">
+    <label class="q" for="ct">Mobile or email <span class="small">(optional, to hear first when it's in)</span></label>
+    <input type="text" id="ct" autocomplete="tel" inputmode="email" maxlength="80">
+    <label class="hp" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
+
+    <p class="err" id="err" role="alert"></p>
+    <button class="cta" type="submit">Send my list</button>
+    <p class="small">We only use this to plan what to carry and to tell you when it's in.</p>
+  </form>
+
+  <footer>Posted Up Produce · Beta · © 123 Footprint, LLC · <a href="mailto:info@postedupproduce.org">info@postedupproduce.org</a></footer>
+</main>
+
+<div class="bar" id="bar" hidden><a class="cta" href="#sv" id="barBtn">Send my list</a></div>
+
+<script>
+/* Items: [name, short use, storage]. Storage: f=fresh, z=frozen, s=shelf-stable (can be more than one). */
+var GROUPS=[
+ {id:"every",h:"Everyday beef",why:"Weeknight staples.",items:[
+  ["Ground beef","Tacos, sauce, burgers","fz"],["Burger patties","Pressed and ready","fz"],["Stew meat","Cubed for chili and stew","fz"],
+  ["Stir-fry strips","Thin-sliced, fast","fz"],["Beef sausage","Links or bulk","fz"],["Beef hot dogs","Grill and lunchbox","fz"]]},
+ {id:"steak",h:"Steaks",why:"For the grill or a hot pan.",items:[
+  ["Ribeye","Rich, marbled","fz"],["NY strip","Lean-ish, beefy","fz"],["Filet / tenderloin","Most tender","fz"],["Sirloin","Everyday steak","fz"],
+  ["Flank","Fajitas, marinate it","fz"],["Skirt","Carne asada","fz"],["Hanger","Butcher's favorite","fz"],["T-bone / porterhouse","Strip and filet in one","fz"]]},
+ {id:"slow",h:"Slow and low",why:"Braise, smoke, roast.",items:[
+  ["Chuck roast","Pot roast, shredded beef","fz"],["Brisket","Smoke it or braise it","fz"],["Short ribs","Braised or Korean-style","fz"],["Oxtail","Stew, soup, rice and peas","fz"],
+  ["Shank","Osso buco, pho","fz"],["Tri-tip","Roast or grill whole","fz"],["Round roast","Roast beef, sandwiches","fz"],["Beef cheeks","Barbacoa","fz"]]},
+ {id:"bone",h:"Bones and broth",why:"The base of good soup.",items:[
+  ["Marrow bones","Roast and spread","z"],["Soup bones","Knuckles, neck, for stock","z"],["Bone broth, frozen","Ready to heat","z"],["Bone broth, jarred","Pantry shelf","s"]]},
+ {id:"organ",h:"Nose to tail",why:"The parts most stores skip.",items:[
+  ["Liver","With onions, or pâté","fz"],["Heart","Grill it like steak","fz"],["Tongue","Tacos de lengua","fz"],["Kidney","Steak and kidney pie","fz"],
+  ["Tripe","Menudo, pho","fz"],["Ground blend with organ","Ground beef mixed with organ","z"]]},
+ {id:"fat",h:"Fat and tallow",why:"Rendered beef fat, for the pan and beyond.",items:[
+  ["Cooking tallow","Fry, roast, sear","s"],["Suet","Raw fat for baking, rendering","z"],["Tallow body balm","Body care, not food","s"],["Tallow soap or candles","Around the house","s"]]},
+ {id:"snack",h:"Shelf-stable snacks",why:"No fridge needed.",items:[
+  ["Beef jerky","Bag for the road","s"],["Beef sticks","Snack-size","s"],["Pemmican / trail bar","Dried beef and fat","s"],["Bouillon or broth powder","Soup starter","s"]]},
+ {id:"pet",h:"For the dog",why:"Nothing goes to waste.",items:[
+  ["Dog bones","Raw or smoked","zs"],["Chews","Dried, long-lasting","s"],["Organ treats","Dried bites","s"]]},
+ {id:"share",h:"Fill the freezer",why:"A mix of cuts from one animal, split with friends or not.",items:[
+  ["1/8 cow","About 50 lb of mixed cuts","z"],["1/4 cow","About 100 lb","z"],["1/2 cow","About 200 lb","z"],["Monthly beef bundle","A smaller mix, every month","z"]]}
+];
+var ICON={f:"🧊",z:"❄️",s:"🥫"},WORD={f:"Fresh",z:"Frozen",s:"Shelf-stable"};
+(function(){
+  var g=document.getElementById("groups"),html="";
+  GROUPS.forEach(function(gr){
+    html+='<section class="grp" aria-labelledby="h-'+gr.id+'"><h2 id="h-'+gr.id+'">'+gr.h+'</h2><p class="why">'+gr.why+'</p><div class="tiles">';
+    gr.items.forEach(function(it){
+      var st=it[2].split("").map(function(c){return ICON[c]+" "+WORD[c]}).join(" · ");
+      html+='<label class="t"><input type="checkbox" name="pick" value="'+it[0]+'" data-g="'+gr.h+'"><b>'+it[0]+'</b><span>'+it[1]+'</span><i>'+st+'</i></label>';
+    });
+    html+='</div></section>';
+  });
+  g.innerHTML=html;
+})();
+
+var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"beef";
+/* Farmer preview: ?s=ranch-...&from=Name. Name comes only from the link. */
+(function(){
+  if(!/^ranch/.test(src))return;
+  var who=(new URLSearchParams(location.search).get("from")||"").replace(/[^A-Za-z .'-]/g,"").trim().slice(0,30);
+  document.getElementById("rHi").textContent=who?"Hi "+who+",":"Hi there,";
+  document.getElementById("ranch").hidden=false;
+})();
+/* Carry the tag onto links back to the main site. */
+document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(src));
+
+var f=document.getElementById("sv"),err=document.getElementById("err"),cnt=document.getElementById("cnt"),bar=document.getElementById("bar"),barBtn=document.getElementById("barBtn");
+function picks(){return [].slice.call(document.querySelectorAll('input[name="pick"]:checked')).map(function(i){return i.value})}
+function one(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:""}
+var formSeen=false;
+function refresh(){
+  var n=picks().length;
+  cnt.textContent=n?n+" picked. Change anything above, then send.":"Nothing picked yet. Tap the items above.";
+  barBtn.textContent=n?"Send my list ("+n+")":"Send my list";
+  bar.hidden=!n||formSeen;
+}
+document.getElementById("groups").addEventListener("change",refresh);
+try{new IntersectionObserver(function(es){formSeen=es[0].isIntersecting;refresh()},{threshold:.15}).observe(f)}catch(e){}
+refresh();
+
+var ENDPOINT="https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTkIhhopX4wNvm7paZhqg4fpmlYm4zsMj11yKGvInZTD/exec";
+/* Goes to the Feedback tab as type "feedback" with Contact blank (contact goes in the message, like /join).
+   A new type would land in All Orders as a fake order: don't change it without an Apps Script update. */
+f.addEventListener("submit",function(e){
+  e.preventDefault();err.textContent="";
+  var p=picks(),name=document.getElementById("nm").value.trim(),ct=document.getElementById("ct").value.trim(),nt=document.getElementById("nt").value.trim().replace(/\s+/g," ");
+  if(!p.length){err.textContent="Tap at least one item above.";document.getElementById("groups").scrollIntoView({behavior:"smooth"});return}
+  if(!name){err.textContent="Add your first name.";document.getElementById("nm").focus();return}
+  var message=["BEEF INTEREST","Picks ("+p.length+"): "+p.join(", "),one("oft")&&"How often: "+one("oft"),one("sp")&&"Monthly: "+one("sp"),one("fz")&&"Freezer: "+one("fz"),
+    ct&&"Reach: "+ct,nt&&"Notes: "+nt,"Source: "+src].filter(Boolean).join(" · ");
+  var body={type:"feedback",name:name,contact:"",message:message,times:"",hp:f.querySelector('input[name="website"]').value};
+  var btn=f.querySelector(".cta");btn.disabled=true;btn.textContent="Sending…";
+  fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(){
+    var h=document.createElement("h2");h.textContent="Got it, "+name+".";
+    var p1=document.createElement("p");p1.textContent="Your "+p.length+" pick"+(p.length>1?"s are":" is")+" on the list we're taking to the farmer."+(ct?" You'll hear first when beef is in.":"");
+    var a=document.createElement("a");a.className="cta";a.href="/?s="+encodeURIComponent(src);a.textContent="See this week's farmers market box";
+    var p2=document.createElement("p");p2.className="small";p2.textContent="Know a beef person? Send them this page.";
+    f.classList.add("done");f.replaceChildren(h,p1,a,p2);h.setAttribute("tabindex","-1");h.focus();
+    document.querySelectorAll('input[name="pick"]').forEach(function(i){i.disabled=true});bar.hidden=true;
+  }).catch(function(){btn.disabled=false;btn.textContent="Try again";err.textContent="That didn't go through. Try again, or email info@postedupproduce.org."});
+});
+
+/* Visit counting, same as the other pages: one per browser session, no names, skipped on the owner's devices (pu-me). */
+(function(){
+  try{if(/[?&]me(=|&|$)/.test(location.search))localStorage.setItem("pu-me","1");if(localStorage.getItem("pu-me"))return}catch(e){}
+  var vid="",ret=false;try{vid=localStorage.getItem("pu-vid")||"";ret=!!vid;if(!vid){vid=Math.random().toString(36).slice(2,10);localStorage.setItem("pu-vid",vid)}}catch(e){}
+  var dev=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"Phone":"Computer";
+  var fresh=true;try{fresh=!sessionStorage.getItem("pu-v");sessionStorage.setItem("pu-v","1")}catch(e){}
+  if(fresh)fetch(ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"visit",source:src,device:dev,returning:ret,vid:vid})}).catch(function(){});
+})();
+</script>
+</body>
+</html>
