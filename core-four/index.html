@@ -196,7 +196,7 @@ html,body{background:var(--cream)}
 <p style="margin: 0;">Every box is guaranteed protein, healthy fat, fiber and colorful vegetables. Pick a size, or go no-cook.</p>
 <p style="margin: 0; font-weight: 700;">Want meat or tofu? When you order, swap the eggs for local ground meat or sausage (+$8, Family +$16) or for local tofu (no charge).</p>
 <p style="margin: 0;">Need more of one? Add extra protein, healthy fat, fiber or color to any box when you order, from $10.</p>
-<p style="margin: 0;"><a href="/gift/?s=cf" style="font-weight: 700;">🎁 Gifting? Send any box as a gift card</a>. They pick the Saturday. Never expires.</p>
+<p style="margin: 0;"><a href="/gift/?s=cf" style="font-weight: 700;">🎁 Gifting? Send a gift card</a>, $25 to $100 or any amount. Never expires.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; align-items: stretch;">
 
@@ -395,7 +395,7 @@ html,body{background:var(--cream)}
 <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: 0.03em;">EVERY SATURDAY THIS WINTER</span>
 <h2 style="margin: 0; font-family: 'Alfa Slab One', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15;">Order by Friday, 9 PM.</h2>
 <p style="margin: 0;">Pick a box, pick where, pay. Just 5 boxes a Saturday. <span class="left" data-left></span></p>
-<p style="margin: 0; font-weight: 700;"><a href="/gift/?s=cf" style="color: #1F2A22;">🎁 Give a Core Four Box as a gift card &rarr;</a></p>
+<p style="margin: 0; font-weight: 700;"><a href="/gift/?s=cf" style="color: #1F2A22;">🎁 Give a Posted Up gift card, any amount &rarr;</a></p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px;">
 <button type="button" class="obtn" data-order="solo" style="background: #24392C; color: #F4ECD9; font-weight: 700; padding: 14px 20px; border-radius: 10px; min-height: 48px;">Solo · $36</button>
 <button type="button" class="obtn" data-order="pair" style="background: #C4432B; color: #FFFFFF; font-weight: 700; padding: 14px 20px; border-radius: 10px; min-height: 48px;">Pair · $51</button>
@@ -521,11 +521,18 @@ var MEAT={solo:8,pair:8,family:16};
 /* Dec 2: Core Four add-ons, one of each group, built from vendors at the indoor market every week. */
 var ADD={protein:{t:'+ Protein',s:'eggs or tofu',p:10,nm:'Add-on: Core Four Extra Protein'},fat:{t:'+ Healthy fat',s:'butter or goat cheese',p:14,nm:'Add-on: Core Four Extra Fat'},fiber:{t:'+ Fiber',s:'a sourdough loaf',p:15,nm:'Add-on: Core Four Extra Fiber'},color:{t:'+ Color',s:'mushrooms + microgreens',p:14,nm:'Add-on: Core Four Extra Color'}};
 var o={box:'',where:'',busy:false,meat:false,tofu:false,add:{}};var CAP=5;
-/* Dec 3: gift cards (/gift/). ?gift=PAIR[-D]-12345-AB covers that box (plus $8 delivery with -D); a different box gets the gift's value off. Checked by hand against the paid [GIFT CARD] row before we shop. GIFT_VAL = what the gift sold for. */
-var GIFT_VAL={solo:36,pair:51,family:84,nocook:39},GIFT_RAW=(Q.get('gift')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'');
-var GIFT=(function(){var m=GIFT_RAW.match(/^(SOLO|PAIR|FAMILY|NOCOOK)(-D)?-(\d{5})-([A-Z]{2})$/);return m?{code:GIFT_RAW,box:m[1].toLowerCase(),del:!!m[2]}:null;})();
-function giftCredit(){if(!GIFT||!o.box)return 0;return (o.box===GIFT.box?BOX[o.box].price:GIFT_VAL[GIFT.box])+(GIFT.del?FEE:0);}
-function due(){return Math.max(0,total()-giftCredit());}
+/* Dec 3: dollar gift cards (/gift/). ?gift=PU50-12345-AB (or the code carried from the main site in sessionStorage pu-gift) takes up to the card's balance off.
+   Balance = amount minus what this phone already used (localStorage pu-giftused). Checked by hand against the paid [GIFT CARD] row before we shop.
+   First-hour box codes (PAIR-12345-AB, -D = +$8) still read as their dollar value. Same parser as index.html puGift(). */
+function puGift(c){var m=c.match(/^PU(\d{1,3})-(\d{5})-([A-Z]{2})$/);if(m&&+m[1]>=10&&+m[1]<=500)return {code:c,amt:+m[1]};m=c.match(/^(SOLO|PAIR|FAMILY|NOCOOK)(-D)?-(\d{5})-([A-Z]{2})$/);return m?{code:c,amt:{SOLO:36,PAIR:51,FAMILY:84,NOCOOK:39}[m[1]]+(m[2]?8:0)}:null;}
+var GIFT_URL=(Q.get('gift')||'').toUpperCase().replace(/[^A-Z0-9-]/g,''),GIFT_RAW=GIFT_URL;
+try{if(!GIFT_RAW)GIFT_RAW=sessionStorage.getItem('pu-gift')||'';}catch(e){}
+var GIFT=puGift(GIFT_RAW);try{if(GIFT)sessionStorage.setItem('pu-gift',GIFT.code);}catch(e){}
+function giftUsed(){try{return JSON.parse(localStorage.getItem('pu-giftused')||'{}')[GIFT.code]||0;}catch(e){return 0;}}
+function giftBal(){return GIFT?Math.max(0,GIFT.amt-giftUsed()):0;}
+function giftCredit(){return o.box?Math.min(total(),giftBal()):0;}
+function due(){return total()-giftCredit();}
+function giftSpend(n){if(!GIFT||!n)return;try{var u=JSON.parse(localStorage.getItem('pu-giftused')||'{}');u[GIFT.code]=(u[GIFT.code]||0)+n;localStorage.setItem('pu-giftused',JSON.stringify(u));}catch(e){}}
 var ord=document.getElementById('ord'),$=function(id){return document.getElementById(id);};
 function closed(){sync();return !DATE;}
 function isDel(){return o.where.indexOf('del-')===0;}
@@ -553,8 +560,8 @@ var cp=$('cPick');cp.innerHTML='';PICK.forEach(function(p){cp.appendChild(chip(p
 var cd=$('cDel');cd.innerHTML='';DEL.forEach(function(p){cd.appendChild(chip(p[0],p[1],p[2],o.where===p[0],setWhere));});
 $('addrRow').hidden=!isDel();
 var g=$('oGo');g.disabled=o.busy||closed();
-g.textContent=closed()?'Orders closed':full()?'Join the waitlist':o.busy?'Placing your order…':GIFT&&o.box?(due()?'Place order & pay $'+due()+' (gift covers $'+Math.min(total(),giftCredit())+')':'Place order · your gift covers it'):('Place order & pay $'+total()+(isDel()?' (incl. $8 delivery)':''));
-var gb=$('giftBar');if(GIFT_RAW){gb.hidden=false;gb.textContent=GIFT?('\uD83C\uDF81 Gift card '+GIFT.code+': your '+BOX[GIFT.box].name+' box is covered'+(GIFT.del?', delivery too':'')+'. Pick a Saturday and where.'+(o.box&&o.box!==GIFT.box?' Different box? The gift takes $'+giftCredit()+' off.':'')):'We couldn\u2019t read that gift code. Check it against your card, or email info@postedupproduce.org.';}}
+g.textContent=closed()?'Orders closed':full()?'Join the waitlist':o.busy?'Placing your order…':GIFT&&o.box&&giftCredit()?(due()?'Place order & pay $'+due()+' (gift card takes $'+giftCredit()+')':'Place order · your gift card covers it'):('Place order & pay $'+total()+(isDel()?' (incl. $8 delivery)':''));
+var gb=$('giftBar');if(GIFT_RAW){gb.hidden=false;var left=giftBal()-giftCredit();gb.textContent=!GIFT?'We couldn\u2019t read that gift code. Check it against your card, or email info@postedupproduce.org.':!giftBal()?'\uD83C\uDF81 Gift card '+GIFT.code+' looks used up on this phone. Think that\u2019s wrong? Email info@postedupproduce.org.':'\uD83C\uDF81 $'+GIFT.amt+' gift card '+GIFT.code+': '+(o.box?'$'+giftCredit()+' off this order'+(left>0?', $'+left+' stays on the card':'')+'.':'$'+giftBal()+' to spend.');}}
 function setProt(v){o.meat=v==='meat';o.tofu=v==='tofu';render();}
 function setWhere(v){o.where=v;$('whyWhere').hidden=true;try{localStorage.setItem('pu-stop',v);}catch(e){}render();if(isDel())$('oAddr').focus();}
 function openOrder(k){if(closed())return;o.box=k;$('ordForm').hidden=false;$('ordDone').hidden=true;ord.hidden=false;document.body.style.overflow='hidden';render();
@@ -562,7 +569,7 @@ setTimeout(function(){var f=ord.querySelector('.chip[aria-pressed="true"]');if(f
 function closeOrder(){ord.hidden=true;document.body.style.overflow='';}
 document.querySelectorAll('[data-order]').forEach(function(b){b.addEventListener('click',function(){openOrder(b.getAttribute('data-order'));});});
 $('ordX').addEventListener('click',closeOrder);
-if(GIFT_RAW)setTimeout(function(){openOrder(GIFT?GIFT.box:'pair');},400);
+if(GIFT_URL)setTimeout(function(){openOrder('pair');},400);
 ord.addEventListener('click',function(e){if(e.target===ord)closeOrder();});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&!ord.hidden)closeOrder();});
 /* prefill for people who've ordered on this phone before */
@@ -579,25 +586,26 @@ function payload(id){var items={};items[BOX[o.box].nm]=1;if(meatOn())items['Add-
 var area=isDel()?p[1].replace('Near ',''):p[1];
 return {orderNo:id,received:new Date().toISOString(),pickupDate:DATE,name:$('oName').value.trim(),phone:$('oPhone').value.trim(),email:'',
 fulfillment:(isDel()?'Delivery from ':'Meet-up: ')+area,address:isDel()?$('oAddr').value.trim():'',style:"Shopper's Choice",ifUnavailable:'Swap OK',
-notes:['[Core Four]',GIFT?'[GIFT '+GIFT.code+' covers $'+Math.min(total(),giftCredit())+', check it is paid]':'',meatOn()?'[MEAT: swap eggs for '+(MEAT[o.box]/8)+' lb ground meat or sausage]':'',tofuOn()?'[TOFU: swap eggs for '+(MEAT[o.box]/8)+' block(s) tofu]':'',addTotal()?'[ADD: '+Object.keys(ADD).filter(function(k){return o.add[k];}).map(function(k){return 'extra '+k;}).join(', ')+']':'',$('oNote').value.trim(),SRC?'[via '+SRC+']':''].filter(Boolean).join(' '),items:items,deliveryFee:isDel()?FEE:0,total:GIFT?due():total(),
+notes:['[Core Four]',GIFT&&giftCredit()?'[GIFT '+GIFT.code+': $'+GIFT.amt+' card, uses $'+giftCredit()+', leaves $'+(giftBal()-giftCredit())+' per this phone, check it is paid]':'',meatOn()?'[MEAT: swap eggs for '+(MEAT[o.box]/8)+' lb ground meat or sausage]':'',tofuOn()?'[TOFU: swap eggs for '+(MEAT[o.box]/8)+' block(s) tofu]':'',addTotal()?'[ADD: '+Object.keys(ADD).filter(function(k){return o.add[k];}).map(function(k){return 'extra '+k;}).join(', ')+']':'',$('oNote').value.trim(),SRC?'[via '+SRC+']':''].filter(Boolean).join(' '),items:items,deliveryFee:isDel()?FEE:0,total:GIFT?due():total(),
 logoVote:'',voteReward:'',voteComment:'',voteDiscount:0,founder:'',founderDiscount:0,earlyDrop:'',waitlist:full()?'Yes':''};}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
 async function payLink(no){for(var i=0;i<4;i++){try{var r=await fetch(ENDPOINT+'?q=pay&o='+encodeURIComponent(no));var j=await r.json();if(j.ok&&j.url)return j.url;}catch(e){}await wait(1500);}return '';}
 function done(no,amt,waitlisted,url){$('ordForm').hidden=true;var d=$('ordDone');d.hidden=false;d.innerHTML='';
 function add(tag,txt,attrs){var e=document.createElement(tag);if(txt)e.textContent=txt;if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);d.appendChild(e);return e;}
 if(waitlisted){add('h3','You\'re on the waitlist.');add('p','Order #'+no+'. All 5 boxes for '+lab(DATE)+' are taken for now. If a spot opens up, we text you before Fri 9 PM. Nothing to pay unless we do.');}
-else if(GIFT&&!amt){add('h3','Order #'+no+' is in.');add('p','Your gift card covers it: nothing to pay. We check the gift code, then shop for you that morning.');add('p','Pickup or delivery '+lab(DATE)+'. We text your list and recipe link that morning.',{class:'fine'});}
+else if(GIFT&&!amt){add('h3','Order #'+no+' is in.');add('p','Your gift card covers it: nothing to pay. We check the gift code, then shop for you that morning.'+(giftBal()>0?' $'+giftBal()+' is still on your card.':''));add('p','Pickup or delivery '+lab(DATE)+'. We text your list and recipe link that morning.',{class:'fine'});}
 else{add('h3','Order #'+no+' is in.');add('p',url?'Opening secure checkout…':'Pay $'+amt+' to hold your box. Put POSTED #'+no+' in the note.');
 var a=add('a','Pay $'+amt+' by card or Apple Pay',{class:'pay',href:url||CARD_LINK});add('p','Pickup or delivery '+lab(DATE)+'. We text your list and recipe link that morning.',{class:'fine'});}
 add('button','Close',{type:'button',class:'obtn x',style:'width:auto;align-self:center;font-size:16px;font-weight:700'}).addEventListener('click',closeOrder);}
 $('oGo').addEventListener('click',async function(){
 if(o.busy||closed())return;if(!check())return;
-var id=(Date.now()%100000).toString().padStart(5,'0'),body=payload(id),waitlisted=body.waitlist==='Yes',amt=body.total;
+var gUse=GIFT?giftCredit():0,id=(Date.now()%100000).toString().padStart(5,'0'),body=payload(id),waitlisted=body.waitlist==='Yes',amt=body.total;
 try{localStorage.setItem('pu-cart',JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('pu-cart')||'{}'),{name:body.name,phone:body.phone,address:body.address||'',at:Date.now()})));}catch(e){}
 o.busy=true;render();
 try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});}
 catch(e){o.busy=false;render();var w=$('whyWho');w.textContent='That didn\'t go through. Check your signal and tap again, or email info@postedupproduce.org.';w.hidden=false;return;}
 if(waitlisted){o.busy=false;done(id,amt,true,'');return;}
+giftSpend(gUse);
 if(GIFT&&!amt){o.busy=false;done(id,0,false,'');return;}
 var url=await payLink(id);o.busy=false;done(id,amt,false,url);
 if(url)location.href=url;

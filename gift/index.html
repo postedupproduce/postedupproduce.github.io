@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Posted Up Produce · Gift a Core Four Box</title>
-<meta name="description" content="Give someone a box hand-picked at the farmers market. They pick the Saturday, pickup or delivery in Chicagoland. Never expires.">
+<title>Posted Up Produce · Gift card</title>
+<meta name="description" content="Give a Posted Up gift card in any amount. They shop the farmers market with us, pickup or delivery in Chicagoland. Never expires.">
 <meta property="og:title" content="Gift the farmers market">
-<meta property="og:description" content="A Core Four Box, hand-picked at the farmers market on a Saturday they choose. Never expires.">
+<meta property="og:description" content="Any amount, spent on anything we shop from the farmers market. Pickup or delivery. Never expires.">
 <meta property="og:image" content="https://postedupproduce.org/logos/harvest-stamp.png">
 <meta property="og:url" content="https://postedupproduce.org/gift/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
-<!-- Gift card (Dec 3, 2026). A gift is a prepaid Core Four Box. It posts to the Order Receiver as a normal order with a blank pickup date
-     (so it never counts toward a Saturday's 5 or lands on a shopping list), item "Gift Card: Core Four <size>" (+ "Gift Card: Delivery"),
-     and Notes starting [GIFT CARD]. Pay link comes from ?q=pay like every order. The giver gets a card link (/gift/card/#...) to text, email or print.
-     Code = BOX[-D]-<order #>-<2 letters>, e.g. PAIR-48213-KX; D = delivery covered. Redeemed on /core-four/?gift=CODE. Gifts made on this phone are kept in localStorage pu-gifts. -->
+<!-- Gift card (Dec 3, 2026; dollar amounts from v2). Preset $25/$50/$75/$100 or any whole amount $10-$500. Posts to the Order Receiver as a normal order with a
+     blank pickup date (never counts toward a Saturday's 5, never on a shopping list), item "Gift Card ($)" with qty = dollars (Menu & Costs price $1),
+     Notes starting [GIFT CARD]. Pay link from ?q=pay like every order. The giver gets a card link (/gift/card/#...) to text, email or print.
+     Code = PU<dollars>-<order #>-<2 letters>, e.g. PU50-48213-KX. Redeemed at checkout on / and /core-four/ (?gift=CODE or typed in).
+     Balance: each phone remembers what it used (localStorage pu-giftused); the real balance is checked by hand in All Orders. Gifts made here: localStorage pu-gifts. -->
 <style>
 :root{--ink:#1F2A22;--green:#24392C;--cream:#F8F2E6;--bg:#EFE6D4;--red:#C4432B;--gold:#E8B23A;--line:#D6C9AE;--muted:#5A6156}
 *{box-sizing:border-box}
@@ -32,7 +33,10 @@ h1{margin:12px 0 8px;font:400 clamp(32px,9vw,42px)/1.05 'Alfa Slab One',Georgia,
 .card:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(232,178,58,.16)}
 .card .ck{font:800 12px/1 system-ui,sans-serif;letter-spacing:.14em;color:var(--gold)}
 .card .cto{margin:10px 0 2px;font:400 26px/1.1 'Alfa Slab One',Georgia,serif}
-.card .cbox{font-weight:700;font-size:18px}
+.card .cbox{font-weight:600;font-size:16px;color:#E6DFCC}
+.card .camt{font:400 52px/1 'Alfa Slab One',Georgia,serif;color:var(--gold);margin:8px 0 4px}
+.other{display:none;margin-top:10px}.other.on{display:block}
+.other .row{display:flex;align-items:center;gap:8px}.other .row b{font-size:22px}
 .card .cnote{margin:10px 0 0;font-style:italic;color:#E6DFCC;min-height:1.4em;overflow-wrap:anywhere}
 .card .cfrom{margin-top:10px;font-size:15px;color:#E6DFCC}
 .card .c4{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.card .c4 span{background:var(--cream);color:var(--green);font:700 12px system-ui,sans-serif;padding:5px 9px;border-radius:999px}
@@ -78,23 +82,24 @@ h1,h2,.done h3{color:#F3EEDF}.lede{color:#DCD5C3}
 <div class="top"><a href="/" id="home">&larr; Posted Up Produce</a><span>Beta · Chicagoland</span></div>
 <span class="k">GIFT CARD · NEVER EXPIRES</span>
 <h1>Gift the farmers market.</h1>
-<p class="lede">A Core Four Box, hand-picked at the farmers market on a Saturday <b>they</b> choose. Pickup or delivery. You get a gift card link to text, email or print.</p>
+<p class="lede">Pick an amount. They spend it on anything we shop from the farmers market: a Core Four Box, the full menu, add-ons. Pickup or delivery. You get a gift card link to text, email or print.</p>
 
 <div class="card" id="prev" aria-live="polite">
   <div class="ck">POSTED UP PRODUCE · GIFT</div>
   <div class="cto" id="pTo">For someone good</div>
-  <div class="cbox" id="pBox">Core Four Pair · for two</div>
+  <div class="camt" id="pAmt">$50</div>
+  <div class="cbox">to spend at the farmers market, picked for you</div>
   <p class="cnote" id="pNote"></p>
   <div class="cfrom" id="pFrom"></div>
   <div class="c4" aria-hidden="true"><span>Protein</span><span>Fat</span><span>Fiber</span><span>Color</span></div>
 </div>
 
 <div id="form">
-<h2>1 · Pick the box</h2>
-<div class="chips" id="cBox" role="group" aria-label="Box"></div>
-<h2>2 · Pickup or delivery</h2>
-<div class="chips" id="cDel" role="group" aria-label="Pickup or delivery"></div>
-<h2>3 · Who's it for</h2>
+<h2>1 · Pick an amount</h2>
+<div class="chips" id="cAmt" role="group" aria-label="Amount"></div>
+<div class="other" id="otherRow"><label class="f" for="gOther">Your amount <span>($10 to $500, whole dollars)</span></label><div class="row"><b>$</b><input id="gOther" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="40"></div></div>
+<p class="why" id="whyAmt" hidden></p>
+<h2>2 · Who's it for</h2>
 <div class="two">
   <div><label class="f" for="gTo">Their first name</label><input id="gTo" maxlength="30" autocomplete="off" placeholder="e.g. Jordan"></div>
   <div><label class="f" for="gFrom">From</label><input id="gFrom" maxlength="30" autocomplete="given-name" placeholder="Your first name"></div>
@@ -102,14 +107,14 @@ h1,h2,.done h3{color:#F3EEDF}.lede{color:#DCD5C3}
 <label class="f" for="gNote">A note on the card <span>(optional)</span></label>
 <textarea id="gNote" maxlength="140" placeholder="Happy holidays. Eat your colors."></textarea>
 <p class="why" id="whyTo" hidden></p>
-<h2>4 · Your receipt</h2>
+<h2>3 · Your receipt</h2>
 <div class="two">
   <div><label class="f" for="gPhone">Your mobile</label><input id="gPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(312) 555-0100"></div>
   <div><label class="f" for="gEmail">Email <span>(optional)</span></label><input id="gEmail" type="email" autocomplete="email" placeholder="For the receipt"></div>
 </div>
 <p class="why" id="whyMe" hidden></p>
 <button type="button" class="go" id="gGo">Pay &amp; get the gift card</button>
-<p class="fine">Card or Apple Pay through Square. Good for one Core Four Box any Saturday we're shopping, and it never expires. If the box changes by then, it's worth what you paid toward anything on our menu.</p>
+<p class="fine">Card or Apple Pay through Square. Good on anything on our menu, any Saturday we're shopping, pickup or delivery. Use it all at once or over a few orders. It never expires.</p>
 </div>
 
 <div id="done" hidden></div>
@@ -118,7 +123,7 @@ h1,h2,.done h3{color:#F3EEDF}.lede{color:#DCD5C3}
 <ol>
   <li><b>You pay</b> and get their gift card link right here.</li>
   <li><b>Send it</b> by text or email, or print it and tuck it in a card.</li>
-  <li><b>They pick a Saturday</b> and how they get it. We shop the farmers market that morning and bring it to them.</li>
+  <li><b>They shop with it</b> any Saturday, pickup or delivery. We shop the farmers market that morning. Whatever's left stays on the card.</li>
 </ol>
 </div>
 
@@ -130,41 +135,43 @@ h1,h2,.done h3{color:#F3EEDF}.lede{color:#DCD5C3}
 (function(){
 var ENDPOINT='https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTkIhhopX4wNvm7paZhqg4fpmlYm4zsMj11yKGvInZTD/exec';
 var CARD_LINK='https://square.link/u/HHv7KJyK';
-var FEE=8;
-/* Prices match /core-four/ BOX (Dec 2026). Keep in step with that page and with GIFT_VAL there. */
-var BOX={solo:{name:'Solo',for:'for one',price:36},pair:{name:'Pair',for:'for two',price:51},family:{name:'Family',for:'for four',price:84},nocook:{name:'No-Cook',for:'no cooking needed',price:39}};
+/* Presets, each with what it roughly buys (Core Four prices, Dec 2026). "Other" = any whole amount MIN to MAX. */
+var AMTS=[[25,'add-ons or a small order'],[50,'about a Core Four Pair'],[75,'a Pair plus extras'],[100,'a Family box plus extras']],MIN=10,MAX=500;
 var $=function(id){return document.getElementById(id);};
 var Q=new URLSearchParams(location.search);
 var SRC=(Q.get('s')||'').replace(/[^a-z0-9-]/gi,'').slice(0,30).toLowerCase();
 try{if(SRC)sessionStorage.setItem('pu-src',SRC);else SRC=sessionStorage.getItem('pu-src')||'';}catch(e){}
 if(SRC)$('home').href='/?s='+encodeURIComponent(SRC);
-var g={box:BOX[Q.get('b')]?Q.get('b'):'pair',del:false,busy:false};
-function total(){return BOX[g.box].price+(g.del?FEE:0);}
+var qa=parseInt(Q.get('a')||'',10),isPre=function(v){return AMTS.some(function(x){return x[0]===v;});};
+var g={amt:isPre(qa)?qa:50,other:false,busy:false};
+if(qa>=MIN&&qa<=MAX&&!isPre(qa)){g.other=true;$('gOther').value=qa;}
+function otherAmt(){var v=parseInt($('gOther').value.replace(/\D/g,''),10);return isNaN(v)?0:v;}
+function total(){return g.other?otherAmt():g.amt;}
 function chip(on,title,sub,fn){var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',on?'true':'false');b.appendChild(document.createTextNode(title));var s=document.createElement('small');s.textContent=sub;b.appendChild(s);b.addEventListener('click',fn);return b;}
 function render(){
-  var cb=$('cBox');cb.innerHTML='';Object.keys(BOX).forEach(function(k){cb.appendChild(chip(g.box===k,BOX[k].name+' · $'+BOX[k].price,BOX[k].for,function(){g.box=k;render();}));});
-  var cd=$('cDel');cd.innerHTML='';
-  cd.appendChild(chip(!g.del,'They pick it up','Goose Island, Hyde Park or Rogers Park',function(){g.del=false;render();}));
-  cd.appendChild(chip(g.del,'Cover delivery · +$'+FEE,'to their door, within 3 miles of a stop',function(){g.del=true;render();}));
+  var ca=$('cAmt');ca.innerHTML='';AMTS.forEach(function(x){ca.appendChild(chip(!g.other&&g.amt===x[0],'$'+x[0],x[1],function(){g.other=false;g.amt=x[0];$('whyAmt').hidden=true;render();}));});
+  ca.appendChild(chip(g.other,'Other amount','$'+MIN+' to $'+MAX+', you pick',function(){g.other=true;render();setTimeout(function(){$('gOther').focus();},30);}));
+  $('otherRow').classList.toggle('on',g.other);
   var to=$('gTo').value.trim(),fr=$('gFrom').value.trim(),nt=$('gNote').value.trim();
   $('pTo').textContent=to?'For '+to:'For someone good';
-  $('pBox').textContent='Core Four '+BOX[g.box].name+' · '+BOX[g.box].for+(g.del?' · delivered':'');
+  $('pAmt').textContent='$'+(total()||'__');
   $('pNote').textContent=nt?'“'+nt+'”':'';
   $('pFrom').textContent=fr?'From '+fr:'';
-  var b=$('gGo');b.disabled=g.busy;b.textContent=g.busy?'Saving your gift…':'Pay $'+total()+' & get the gift card';
+  var b=$('gGo');b.disabled=g.busy;b.textContent=g.busy?'Saving your gift…':total()?'Pay $'+total()+' & get the gift card':'Type an amount';
 }
-['gTo','gFrom','gNote'].forEach(function(id){$(id).addEventListener('input',render);});
+['gTo','gFrom','gNote','gOther'].forEach(function(id){$(id).addEventListener('input',render);});
 try{var c=JSON.parse(localStorage.getItem('pu-cart')||'null');if(c){if(c.name)$('gFrom').value=c.name;if(c.phone)$('gPhone').value=c.phone;}}catch(e){}
 
 function bad(id,whyId,msg){var el=$(id);el.classList.add('bad');el.focus();el.scrollIntoView({block:'center'});el.addEventListener('input',function(){el.classList.remove('bad');$(whyId).hidden=true;},{once:true});var w=$(whyId);w.textContent=msg;w.hidden=false;return false;}
 function check(){
+  var a=total();if(a<MIN||a>MAX)return bad('gOther','whyAmt','Pick a whole-dollar amount from $'+MIN+' to $'+MAX+'.');
   if(!$('gTo').value.trim())return bad('gTo','whyTo','Add their first name so the card says who it’s for.');
   if(!$('gFrom').value.trim())return bad('gFrom','whyTo','Add your first name for the card.');
   if($('gPhone').value.replace(/\D/g,'').length<10)return bad('gPhone','whyMe','Add your mobile in case we need to reach you about the gift.');
   var em=$('gEmail').value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return bad('gEmail','whyMe','That email looks off. Fix it or leave it blank.');
   return true;}
 function letters(){var a='ABCDEFGHJKMNPQRSTUVWXYZ',s='';for(var i=0;i<2;i++)s+=a.charAt(Math.floor(Math.random()*a.length));return s;}
-function cardUrl(x){var j=JSON.stringify({c:x.code,b:x.box,t:x.to,f:x.from,m:x.note,d:x.del?1:0});
+function cardUrl(x){var j=JSON.stringify({c:x.code,a:x.amt,t:x.to,f:x.from,m:x.note});
   var b64=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   return location.origin+'/gift/card/#'+b64;}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
@@ -173,11 +180,11 @@ async function payLink(no){for(var i=0;i<4;i++){try{var r=await fetch(ENDPOINT+'
 $('gGo').addEventListener('click',async function(){
   if(g.busy||!check())return;
   var id=(Date.now()%100000).toString().padStart(5,'0');
-  var x={code:BOX[g.box].name.toUpperCase().replace(/[^A-Z]/g,'')+(g.del?'-D':'')+'-'+id+'-'+letters(),box:g.box,del:g.del,to:$('gTo').value.trim(),from:$('gFrom').value.trim(),note:$('gNote').value.trim(),amt:total(),no:id,at:Date.now()};
-  var items={};items['Gift Card: Core Four '+BOX[g.box].name]=1;if(g.del)items['Gift Card: Delivery']=1;
+  var x={code:'PU'+total()+'-'+id+'-'+letters(),to:$('gTo').value.trim(),from:$('gFrom').value.trim(),note:$('gNote').value.trim(),amt:total(),no:id,at:Date.now()};
+  var items={'Gift Card ($)':x.amt};
   var body={orderNo:id,received:new Date().toISOString(),pickupDate:'',name:x.from,phone:$('gPhone').value.trim(),email:$('gEmail').value.trim(),
     fulfillment:'Gift card',address:'',style:"Shopper's Choice",ifUnavailable:'Swap OK',
-    notes:['[GIFT CARD] code '+x.code,'for '+x.to,x.note?'note: '+x.note:'',SRC?'[via '+SRC+']':''].filter(Boolean).join(' · '),
+    notes:['[GIFT CARD] $'+x.amt+' · code '+x.code,'for '+x.to,x.note?'note: '+x.note:'',SRC?'[via '+SRC+']':''].filter(Boolean).join(' · '),
     items:items,deliveryFee:0,total:x.amt,logoVote:'',voteReward:'',voteComment:'',voteDiscount:0,founder:'',founderDiscount:0,earlyDrop:'',waitlist:''};
   try{localStorage.setItem('pu-cart',JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('pu-cart')||'{}'),{name:x.from,phone:body.phone,at:Date.now()})));}catch(e){}
   g.busy=true;render();
@@ -188,13 +195,13 @@ $('gGo').addEventListener('click',async function(){
   var url=await payLink(id);g.busy=false;render();done(x,url);
 });
 
-function share(x){var msg='A little something from '+x.from+': a farmers market box, picked for you. Open your gift card: '+x.url;
+function share(x){var msg='A little something from '+x.from+': $'+x.amt+' to spend at the farmers market, picked and brought to you. Open your gift card: '+x.url;
   if(navigator.share){navigator.share({title:'A gift for '+x.to,text:msg}).catch(function(){});return;}
   location.href='sms:&body='+encodeURIComponent(msg);}
 function done(x,url){
   $('form').hidden=true;var d=$('done');d.hidden=false;d.innerHTML='';
   function add(tag,txt,attrs,parent){var e=document.createElement(tag);if(txt)e.textContent=txt;if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);(parent||d).appendChild(e);return e;}
-  add('h3','Gift for '+x.to+' is saved.');
+  add('h3','$'+x.amt+' gift for '+x.to+' is saved.');
   var p=add('p','Gift card code ');add('span',x.code,{class:'code'},p);
   add('p','Step 1: pay $'+x.amt+'. The gift is good once it’s paid.');
   add('a','Pay $'+x.amt+' by card or Apple Pay',{class:'go',href:url||CARD_LINK});
@@ -205,7 +212,7 @@ function done(x,url){
 function paintMine(){var L=[];try{L=JSON.parse(localStorage.getItem('pu-gifts')||'[]');}catch(e){}
   var m=$('mine');if(!L.length){m.hidden=true;return;}m.hidden=false;
   m.querySelectorAll('a').forEach(function(a){a.remove();});
-  L.forEach(function(x){var a=document.createElement('a');a.href=x.url;a.textContent='🎁 '+x.to+' · Core Four '+BOX[x.box].name+(x.del?' + delivery':'')+' · '+x.code;m.appendChild(a);});}
+  L.forEach(function(x){var a=document.createElement('a');a.href=x.url;a.textContent='🎁 '+x.to+' · $'+(x.amt||'?')+' · '+x.code;m.appendChild(a);});}
 render();paintMine();
 })();
 </script>
