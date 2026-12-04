@@ -20,7 +20,8 @@
    shelf-stable, bones, organs, tallow, pet, freezer shares) so we can bring a tally to a local cattle farm before carrying beef.
    No prices, nothing to pay. Sends type "feedback" (lands in the Feedback tab; message starts "BEEF INTEREST").
    Tag default "beef". A farmer preview link uses ?s=ranch-<name>&from=<Name>: shows a note to the farmer; the name lives
-   only in the link, never in this file (no vendor names public). No health claims (tallow body care is listed, not promised). */
+   only in the link, never in this file (no vendor names public). The ranch view also shows #guide, the farm's six-step
+   "How we'd make it happen" guide (Dec 4): inspection, offer, prices, labels, handoff, broker-license check. No health claims (tallow body care is listed, not promised). */
 :root{--bg:#F3E9D8;--panel:#FFFBF3;--ink:#231A14;--muted:#6A5B4E;--line:#E2D3BA;--ox:#7A1F1A;--ox2:#A4362C;--sage:#2F6A48;--leaf:#E6F0E4;
   --pick:#FBE3DC;--body:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --slab:"Rockwell","Roboto Slab","Clarendon","Georgia",serif}
@@ -75,6 +76,24 @@ textarea{min-height:76px;resize:vertical}
 .done h2{font-family:var(--slab);font-size:28px;margin:0}
 .small{font-size:14px;color:var(--muted);margin:0}
 footer{font-size:13px;color:var(--muted);text-align:center}
+/* Farmer guide (ranch view only) */
+.ranch .go{display:inline-block;margin-top:10px;background:var(--bg);color:var(--ink);font-weight:800;border-radius:999px;padding:8px 14px;text-decoration:none}
+.guide{background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.guide h2{font-family:var(--slab);font-size:26px;line-height:1.1;margin:0}
+.guide .why{margin:-4px 0 0;color:var(--muted);font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:st}
+.steps>li{counter-increment:st;position:relative;padding:12px 12px 12px 52px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);font-size:15px}
+.steps>li::before{content:counter(st);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ox);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.steps b{display:block;font-size:17px;margin-bottom:2px}
+.steps ul{margin:6px 0 0;padding-left:18px}
+.steps ul li{margin-top:2px}
+.guide h3{font-family:var(--slab);font-size:20px;margin:4px 0 0}
+.us{margin:0;padding-left:20px;font-size:15px}
+.bring{background:var(--leaf);border-radius:14px;padding:12px 14px;font-size:15px}
+.bring b{display:block;margin-bottom:4px}
+.bring ul{margin:0;padding-left:18px}
+.src{font-size:13px;color:var(--muted);margin:0}
+.guide[hidden],.ranch[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -96,6 +115,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
       <li>We start with the cuts and products people ask for most.</li>
       <li>We shop or pick up from you, pack it, and get it to them: pickup or delivery.</li>
     </ol>
+    <a class="go" href="#guide">What it takes to start ↓</a>
   </section>
 
   <ul class="key" aria-label="How each item keeps">
@@ -145,6 +165,34 @@ footer{font-size:13px;color:var(--muted);text-align:center}
     <button class="cta" type="submit">Send my list</button>
     <p class="small">We only use this to plan what to carry and to tell you when it's in.</p>
   </form>
+
+  <section class="guide" id="guide" hidden aria-labelledby="gH">
+    <p class="k">For the farm</p>
+    <h2 id="gH">How we'd make it happen</h2>
+    <p class="why">Six steps from your herd to a customer's freezer. Most of it is a conversation; a few parts are paperwork.</p>
+    <ol class="steps">
+      <li><b>Where it's processed</b>To be sold by the cut, beef has to come from an inspected plant: Illinois-inspected (Type 1) or USDA. The package carries the inspection mark.
+        <ul><li>Farm outside Illinois? It needs the USDA mark.</li><li>Only a custom (Type 2) plant? Then we start with freezer shares: the buyer owns the animal before processing and pays the processor.</li></ul></li>
+      <li><b>What you can offer</b>A list of cuts and products, how they're packed (vacuum-sealed, frozen?), rough weights, and about how much you can supply a month. Tallow, bones and organs too.</li>
+      <li><b>Your prices</b>Your price per pound or per pack to us, any minimum order, and how you like to be paid. Our fee goes on top, so your price stays yours.</li>
+      <li><b>Labels</b>Product name, your farm's contact info, the inspection mark, and a handling line like "Keep Frozen."</li>
+      <li><b>Handoff</b>Where and when we pick up (your farm, a drop point, or a market day), kept frozen from you to the customer.</li>
+      <li><b>One quick check</b>Selling to a business that resells can count as wholesale in Illinois, which may mean a meat broker license from the state Department of Agriculture ($50 a year). We'll check our side; worth a call to confirm yours.</li>
+    </ol>
+
+    <h3>What we do</h3>
+    <ul class="us">
+      <li>Share the customer count from this page before our call.</li>
+      <li>Start with the five or so items people ask for most, as preorders, so nothing sits.</li>
+      <li>Take payment up front, keep it cold, and get it to customers: pickup or delivery.</li>
+      <li>Tell you what sold and what people asked for next.</li>
+    </ul>
+
+    <div class="bring"><b>Handy to have on our call</b>
+      <ul><li>Your processor's name and type (Illinois, USDA or custom)</li><li>A cut list with prices</li><li>How much freezer beef you have on hand now</li><li>Any tallow or other products you already make</li></ul>
+    </div>
+    <p class="src">Sources: University of Illinois Extension, "Selling Meat in Illinois"; Illinois Department of Agriculture, Meat &amp; Poultry Broker license. Not legal advice: confirm with the state.</p>
+  </section>
 
   <footer>Posted Up Produce · Beta · © 123 Footprint, LLC · <a href="mailto:info@postedupproduce.org">info@postedupproduce.org</a></footer>
 </main>
@@ -198,6 +246,7 @@ var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replac
   var who=(new URLSearchParams(location.search).get("from")||"").replace(/[^A-Za-z .'-]/g,"").trim().slice(0,30);
   document.getElementById("rHi").textContent=who?"Hi "+who+",":"Hi there,";
   document.getElementById("ranch").hidden=false;
+  document.getElementById("guide").hidden=false;
 })();
 /* Carry the tag onto links back to the main site. */
 document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(src));
