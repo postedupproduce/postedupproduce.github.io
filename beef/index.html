@@ -22,7 +22,7 @@
    Tag default "beef". A farmer preview link uses ?s=ranch-<name>&from=<Name>: shows a note to the farmer; the name lives
    only in the link, never in this file (no vendor names public). The ranch view also shows #guide, the farm's six-step
    "How we'd make it happen" guide (Dec 4): inspection, offer, prices, labels, handoff, broker-license check.
-   Dec 4 (later): ranch links also get a 4-beat splash (#sp, tap = next, hold = pause, once per session, ?splash=1 forces)
+   Dec 4 (later): ranch links also get a 4-beat splash (#sp, tap = next, hold = pause, plays on every visit)
    and the #ranch intro moved to the top: who we are, timeline (now / before call / call / first run), what you can count on.
    Optional &call=Dec%2014 changes the call date shown (default "Dec 14"). No health claims (tallow body care is listed, not promised). */
 :root{--bg:#F3E9D8;--panel:#FFFBF3;--ink:#231A14;--muted:#6A5B4E;--line:#E2D3BA;--ox:#7A1F1A;--ox2:#A4362C;--sage:#2F6A48;--leaf:#E6F0E4;
@@ -58,7 +58,7 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(40px,12vw,56px);line-
 .ranch .go.ghost{background:transparent;color:var(--bg);border:1.5px solid var(--bg)}
 .sig{font-size:14px;opacity:.75;text-align:right}
 body.ranchv #cust::before{content:"What customers see";display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:1.5px dashed var(--line);padding-top:12px;margin-bottom:8px}
-/* Farmer splash: four beats, tap to go on, hold to pause, once per browser session; ?splash=1 forces it. */
+/* Farmer splash: four beats, tap to go on, hold to pause, every visit. */
 .sp{position:fixed;inset:0;z-index:60;background:#231A14;color:#F3E9D8;display:grid;place-items:center;text-align:center;padding:28px;cursor:pointer;transition:opacity .5s ease;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .sp[hidden]{display:none}.sp.out{opacity:0;pointer-events:none}
 .sp .b{grid-area:1/1;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;max-width:340px}
@@ -307,10 +307,7 @@ var ICON={f:"🧊",z:"❄️",s:"🥫"},WORD={f:"Fresh",z:"Frozen",s:"Shelf-stab
 /* Farmer splash (ranch links only). Tap = next beat, hold = pause, Skip or Esc = close. */
 function ranchSplash(){
   var sp=document.getElementById("sp");if(!sp)return;
-  var force=/[?&]splash=1/.test(location.search),seen=false;
-  try{seen=!!sessionStorage.getItem("pu-beef-sp")}catch(e){}
-  if(seen&&!force)return;
-  try{sessionStorage.setItem("pu-beef-sp","1")}catch(e){}
+  /* Plays on every visit (Dec 4). */
   var bs=sp.querySelectorAll(".b"),ds=sp.querySelectorAll(".dots i"),i=-1,tm=null,done=false,left=0,t0=0,hold=null,held=false;
   var DUR=[2600,2800,3000,2400],rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   function close(){if(done)return;done=true;clearTimeout(tm);sp.classList.add("out");setTimeout(function(){sp.hidden=true;try{document.getElementById("rHi").focus()}catch(e){}},520)}
