@@ -41,7 +41,7 @@ main{max-width:480px;margin:0 auto;padding:14px 18px 120px;display:flex;flex-dir
 h1{font-family:var(--slab);font-weight:800;font-size:clamp(40px,12vw,56px);line-height:1;margin:4px 0 0;letter-spacing:-.01em}
 .lede{margin:10px 0 0;font-size:18px}
 .note{margin:8px 0 0;color:var(--muted);font-size:15px}
-.ranch{background:var(--ink);color:var(--bg);border-radius:20px;padding:18px 18px 16px;font-size:16px;display:flex;flex-direction:column;gap:8px}
+.ranch{background:#231A14;color:#F3E9D8;border:1.5px solid rgba(243,233,216,.18);border-radius:20px;padding:18px 18px 16px;font-size:16px;display:flex;flex-direction:column;gap:8px}
 .ranch .rk{color:#F09A8A}
 .ranch h2{font-family:var(--slab);font-size:clamp(34px,10vw,44px);line-height:1;margin:0}
 #rHi:focus{outline:none}
@@ -62,12 +62,12 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(40px,12vw,56px);line-
 .ranch p{margin:0}
 .tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid #7A1F1A;display:flex;flex-direction:column;gap:10px}
 .tl li{position:relative;padding-left:6px}
-.tl li::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:#A4362C;box-shadow:0 0 0 3px var(--ink)}
+.tl li::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:#A4362C;box-shadow:0 0 0 3px #231A14}
 .tl b{display:block;font-size:16px}
 .ex{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 .rgo{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .rgo .go{margin:0;text-align:center;padding:12px 14px}
-.ranch .go.ghost{background:transparent;color:var(--bg);border:1.5px solid var(--bg)}
+.ranch .go.ghost{background:transparent;color:#F3E9D8;border:1.5px solid #F3E9D8}
 .sig{font-size:14px;opacity:.75;text-align:right}
 body.ranchv #cust::before{content:"What customers see";display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:1.5px dashed var(--line);padding-top:12px;margin-bottom:8px}
 /* Farmer splash: four beats, tap to go on, hold to pause, every visit. */
@@ -124,7 +124,7 @@ textarea{min-height:76px;resize:vertical}
 .small{font-size:14px;color:var(--muted);margin:0}
 footer{font-size:13px;color:var(--muted);text-align:center}
 /* Farmer guide (ranch view only) */
-.ranch .go{display:inline-block;margin-top:10px;background:var(--bg);color:var(--ink);font-weight:800;border-radius:999px;padding:8px 14px;text-decoration:none}
+.ranch .go{display:inline-block;margin-top:10px;background:#F3E9D8;color:#231A14;font-weight:800;border-radius:999px;padding:8px 14px;text-decoration:none}
 .guide{background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .guide h2{font-family:var(--slab);font-size:26px;line-height:1.1;margin:0}
 .guide .why{margin:-4px 0 0;color:var(--muted);font-size:15px}
@@ -161,7 +161,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
     <h2 id="rHi" tabindex="-1">The short version</h2>
     <ol class="tldr">
       <li><span aria-hidden="true">👀</span><p><b>Customers tap the beef they'd buy.</b> That's the page below.</p></li>
-      <li><span aria-hidden="true">📊</span><p><b>We send you the count</b> before our call<span id="rWhen">, Dec 14</span>.</p></li>
+      <li><span aria-hidden="true">📊</span><p><b>We send you the count</b> before we talk<span id="rWhen"></span>.</p></li>
       <li><span aria-hidden="true">🤝</span><p><b>If it fits, we start small</b> with preorders. No strings.</p></li>
     </ol>
     <div class="rgo">
@@ -334,7 +334,7 @@ var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replac
 (function(){
   if(!/^ranch/.test(src))return;
   var when=(new URLSearchParams(location.search).get("call")||"").replace(/[^A-Za-z0-9 ,]/g,"").trim().slice(0,20);
-  if(when)document.getElementById("rWhen").textContent=", "+when;
+  if(when)document.getElementById("rWhen").textContent=" ("+when+")";
   document.body.classList.add("ranchv");
   document.getElementById("ranch").hidden=false;
   document.getElementById("guide").hidden=false;
