@@ -21,7 +21,10 @@
    No prices, nothing to pay. Sends type "feedback" (lands in the Feedback tab; message starts "BEEF INTEREST").
    Tag default "beef". A farmer preview link uses ?s=ranch-<name>&from=<Name>: shows a note to the farmer; the name lives
    only in the link, never in this file (no vendor names public). The ranch view also shows #guide, the farm's six-step
-   "How we'd make it happen" guide (Dec 4): inspection, offer, prices, labels, handoff, broker-license check. No health claims (tallow body care is listed, not promised). */
+   "How we'd make it happen" guide (Dec 4): inspection, offer, prices, labels, handoff, broker-license check.
+   Dec 4 (later): ranch links also get a 4-beat splash (#sp, tap = next, hold = pause, once per session, ?splash=1 forces)
+   and the #ranch intro moved to the top: who we are, timeline (now / before call / call / first run), what you can count on.
+   Optional &call=Dec%2014 changes the call date shown (default "Dec 14"). No health claims (tallow body care is listed, not promised). */
 :root{--bg:#F3E9D8;--panel:#FFFBF3;--ink:#231A14;--muted:#6A5B4E;--line:#E2D3BA;--ox:#7A1F1A;--ox2:#A4362C;--sage:#2F6A48;--leaf:#E6F0E4;
   --pick:#FBE3DC;--body:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --slab:"Rockwell","Roboto Slab","Clarendon","Georgia",serif}
@@ -38,9 +41,41 @@ main{max-width:480px;margin:0 auto;padding:14px 18px 120px;display:flex;flex-dir
 h1{font-family:var(--slab);font-weight:800;font-size:clamp(40px,12vw,56px);line-height:1;margin:4px 0 0;letter-spacing:-.01em}
 .lede{margin:10px 0 0;font-size:18px}
 .note{margin:8px 0 0;color:var(--muted);font-size:15px}
-.ranch{background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;font-size:16px}
-.ranch b{font-family:var(--slab);font-size:20px;display:block;margin-bottom:4px}
-.ranch ol{margin:8px 0 0;padding-left:20px}
+.ranch{background:var(--ink);color:var(--bg);border-radius:20px;padding:18px 18px 16px;font-size:16px;display:flex;flex-direction:column;gap:8px}
+.ranch .rk{color:#F09A8A}
+.ranch h2{font-family:var(--slab);font-size:clamp(34px,10vw,44px);line-height:1;margin:0}
+#rHi:focus{outline:none}
+.ranch .rl{margin:0;font-size:17px;opacity:.85}
+.ranch h3{font-family:var(--slab);font-size:20px;margin:10px 0 0;color:#F3C9BE}
+.ranch p{margin:0}
+.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid #7A1F1A;display:flex;flex-direction:column;gap:10px}
+.tl li{position:relative;padding-left:6px}
+.tl li::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:#A4362C;box-shadow:0 0 0 3px var(--ink)}
+.tl b{display:block;font-size:16px}
+.ex{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.rgo{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.rgo .go{margin:0;text-align:center;padding:12px 14px}
+.ranch .go.ghost{background:transparent;color:var(--bg);border:1.5px solid var(--bg)}
+.sig{font-size:14px;opacity:.75;text-align:right}
+body.ranchv #cust::before{content:"What customers see";display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-top:1.5px dashed var(--line);padding-top:12px;margin-bottom:8px}
+/* Farmer splash: four beats, tap to go on, hold to pause, once per browser session; ?splash=1 forces it. */
+.sp{position:fixed;inset:0;z-index:60;background:#231A14;color:#F3E9D8;display:grid;place-items:center;text-align:center;padding:28px;cursor:pointer;transition:opacity .5s ease;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.sp[hidden]{display:none}.sp.out{opacity:0;pointer-events:none}
+.sp .b{grid-area:1/1;opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;max-width:340px}
+.sp .b.on{opacity:1;transform:none}
+.sp h2{font-family:var(--slab);font-weight:800;font-size:clamp(34px,10vw,46px);line-height:1.05;margin:0}
+.sp p{margin:12px 0 0;font-size:19px;color:#C9B9A6}
+.sp .fr{font-size:46px;margin:0 0 10px}
+.sp .dots{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:24px;right:24px;display:flex;gap:6px}
+.sp .dots i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.sp .dots i::after{content:"";display:block;height:100%;width:0;background:#E07A6A}
+.sp .dots i.done::after{width:100%}
+.sp .dots i.on::after{animation:fill var(--d,2.4s) linear forwards}
+.sp.paused .dots i.on::after{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.sp .hint{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:0;right:0;font-size:13px;opacity:.6}
+.sp .x{position:absolute;top:calc(36px + env(safe-area-inset-top,0px));right:18px;background:none;border:0;color:#F3E9D8;font:inherit;font-size:14px;opacity:.75;padding:8px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sp .b{transition:none}}
 .key{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;font-size:14px}
 .key li{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:2px 10px}
 .grp{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -97,25 +132,55 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
+<div class="sp" id="sp" role="dialog" aria-label="Welcome" hidden>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <button class="x" type="button" id="spX">Skip</button>
+  <div class="b"><h2 id="spHi">Hi there.</h2><p>A note from M &amp; C at Posted Up Produce</p></div>
+  <div class="b"><p class="fr" aria-hidden="true">🥕🥚🥩</p><h2>We shop local farms for busy Chicagoans.</h2></div>
+  <div class="b"><p class="fr" aria-hidden="true">🐄</p><h2>You raise it.<br>We find the people who want it.</h2></div>
+  <div class="b"><h2>Here's what to expect.</h2><p>Two minutes, no commitment.</p></div>
+  <span class="hint">Tap to go on · hold to pause</span>
+</div>
 <main>
   <p class="eb"><a href="/?s=beef" id="home">Posted Up Produce <span class="beta">Beta</span></a><span>Chicago</span></p>
 
-  <section>
+  <section class="ranch" id="ranch" hidden aria-labelledby="rHi">
+    <p class="k rk">For the farm · a preview</p>
+    <h2 id="rHi" tabindex="-1">Hi there,</h2>
+    <p class="rl">Here's what to expect from us, and what this page is.</p>
+
+    <h3>Who we are</h3>
+    <p>Posted Up Produce shops local farms and Chicago farmers markets for busy people, then packs it and gets it to them: pickup or delivery. We're small, in beta, and run it ourselves.</p>
+
+    <h3>How this goes</h3>
+    <ol class="tl">
+      <li><b>Now</b>Below is the page our customers get. They tap the beef they'd buy; nothing to pay yet.</li>
+      <li><b>Before our call</b>We send you the count: what people picked and how often they'd buy.</li>
+      <li><b>Our call<span id="rWhen">, Dec 14</span></b>We go over the count, where your beef is processed, and your prices.</li>
+      <li><b>If it fits</b>A small first run as preorders, starting with the few items people want most.</li>
+    </ol>
+
+    <h3>What you can count on</h3>
+    <ul class="ex">
+      <li>You set your prices. Our fee goes on top.</li>
+      <li>Customers pay up front, so we only buy what's already sold.</li>
+      <li>We don't name farms on our public pages.</li>
+      <li>Straight numbers back: what sold, what people asked for next.</li>
+      <li>Nothing here commits you to anything.</li>
+    </ul>
+
+    <div class="rgo">
+      <a class="go" href="#cust">See what customers see ↓</a>
+      <a class="go ghost" href="#guide">What it takes to start ↓</a>
+    </div>
+    <p class="sig">M &amp; C, Posted Up team</p>
+  </section>
+
+  <section id="cust">
     <p class="k">Nose to tail · interest list</p>
     <h1>The whole cow.</h1>
     <p class="lede">We're talking with a local cattle farm about carrying beef. Tap everything you'd actually buy from us, and we'll take the list to the farmer.</p>
     <p class="note">No prices yet and nothing to pay. Your taps decide what we carry first.</p>
-  </section>
-
-  <section class="ranch" id="ranch" hidden>
-    <b id="rHi">Hi there,</b>
-    This is the page our customers see. Every list they send lands in our order sheet, and we'll bring the count to our call.
-    <ol>
-      <li>Customers tap what they'd buy.</li>
-      <li>We start with the cuts and products people ask for most.</li>
-      <li>We shop or pick up from you, pack it, and get it to them: pickup or delivery.</li>
-    </ol>
-    <a class="go" href="#guide">What it takes to start ↓</a>
   </section>
 
   <ul class="key" aria-label="How each item keeps">
@@ -239,14 +304,44 @@ var ICON={f:"🧊",z:"❄️",s:"🥫"},WORD={f:"Fresh",z:"Frozen",s:"Shelf-stab
   g.innerHTML=html;
 })();
 
+/* Farmer splash (ranch links only). Tap = next beat, hold = pause, Skip or Esc = close. */
+function ranchSplash(){
+  var sp=document.getElementById("sp");if(!sp)return;
+  var force=/[?&]splash=1/.test(location.search),seen=false;
+  try{seen=!!sessionStorage.getItem("pu-beef-sp")}catch(e){}
+  if(seen&&!force)return;
+  try{sessionStorage.setItem("pu-beef-sp","1")}catch(e){}
+  var bs=sp.querySelectorAll(".b"),ds=sp.querySelectorAll(".dots i"),i=-1,tm=null,done=false,left=0,t0=0,hold=null,held=false;
+  var DUR=[2600,2800,3000,2400],rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function close(){if(done)return;done=true;clearTimeout(tm);sp.classList.add("out");setTimeout(function(){sp.hidden=true;try{document.getElementById("rHi").focus()}catch(e){}},520)}
+  function run(ms){clearTimeout(tm);left=ms;t0=Date.now();tm=setTimeout(step,ms)}
+  function step(){i++;if(i>=bs.length)return close();
+    [].forEach.call(bs,function(b,k){b.classList.toggle("on",k===i)});
+    [].forEach.call(ds,function(d,k){d.classList.toggle("done",k<i);d.classList.remove("on");if(k===i){d.style.setProperty("--d",DUR[i]/1000+"s");void d.offsetWidth;d.classList.add("on")}});
+    run(DUR[i])}
+  function down(e){if(e.target.id==="spX")return;held=false;hold=setTimeout(function(){held=true;clearTimeout(tm);left-=Date.now()-t0;sp.classList.add("paused")},280)}
+  function up(e){if(e.target.id==="spX")return;clearTimeout(hold);if(held){held=false;sp.classList.remove("paused");run(Math.max(left,400))}else{step()}}
+  sp.hidden=false;
+  sp.addEventListener("pointerdown",down);sp.addEventListener("pointerup",up);
+  sp.addEventListener("pointercancel",function(){clearTimeout(hold);if(held){held=false;sp.classList.remove("paused");run(Math.max(left,400))}});
+  document.getElementById("spX").addEventListener("click",close);
+  addEventListener("keydown",function(e){if(done)return;if(e.key==="Escape")close();else if(e.key==="Enter"||e.key===" "||e.key==="ArrowRight"){e.preventDefault();step()}});
+  if(rm)DUR=DUR.map(function(){return 3200});
+  step();
+}
 var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"beef";
 /* Farmer preview: ?s=ranch-...&from=Name. Name comes only from the link. */
 (function(){
   if(!/^ranch/.test(src))return;
   var who=(new URLSearchParams(location.search).get("from")||"").replace(/[^A-Za-z .'-]/g,"").trim().slice(0,30);
   document.getElementById("rHi").textContent=who?"Hi "+who+",":"Hi there,";
+  document.getElementById("spHi").textContent=who?"Hi "+who+".":"Hi there.";
+  var when=(new URLSearchParams(location.search).get("call")||"").replace(/[^A-Za-z0-9 ,]/g,"").trim().slice(0,20);
+  if(when)document.getElementById("rWhen").textContent=", "+when;
+  document.body.classList.add("ranchv");
   document.getElementById("ranch").hidden=false;
   document.getElementById("guide").hidden=false;
+  ranchSplash();
 })();
 /* Carry the tag onto links back to the main site. */
 document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(src));
