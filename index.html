@@ -112,7 +112,10 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
 #pu-gate .g-4 span{background:#F8F2E6;color:#24392C;font:700 14px system-ui,sans-serif;padding:7px 11px;border-radius:999px}
 #pu-gate p{margin:0;font-size:17px;line-height:1.45;color:#E6DFCC}
 #pu-gate .g-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:14px;background:#C4432B;color:#fff;font:800 19px system-ui,sans-serif;cursor:pointer;margin-top:4px}
-#pu-gate .g-go:focus-visible{outline:3px solid #E8B23A;outline-offset:3px}
+#pu-gate .g-go:focus-visible,#pu-gate .g-more:focus-visible{outline:3px solid #E8B23A;outline-offset:3px}
+#pu-gate a.g-go{text-decoration:none;box-sizing:border-box;padding:12px 18px}
+#pu-gate .g-go.g-gift{background:#F3D58A;color:#24392C;margin-top:0}
+#pu-gate .g-more{background:none;border:0;color:#F8F2E6;font:700 16px system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer;padding:6px 10px}
 #pu-gate .g-s{font-size:13px;color:#B9C2B5}
 @media (prefers-reduced-motion:reduce){#pu-gate{transition:none}}
 </style>
@@ -123,7 +126,9 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
     <h2 id="puGateH">We shop the farmers market for you.</h2>
     <div class="g-4" aria-label="Protein, fat, fiber and color in every Core Four Box"><span>Protein</span><span>Fat</span><span>Fiber</span><span>Color</span></div>
     <p id="puGateP">This Saturday, Dec 5, it's the Core Four Box only. From Sat Dec 12, our full menu is back, with Core Four right next to it.</p>
-    <button type="button" class="g-go" id="puGateGo">Come on in <span aria-hidden="true">&rarr;</span></button>
+    <a class="g-go" id="puGateCF" href="/core-four/?s=site">Core Four Box · $36 to $84 <span aria-hidden="true">&rarr;</span></a>
+    <a class="g-go g-gift" id="puGateGF" href="/gift/?s=site">🎁 Gift card · any amount <span aria-hidden="true">&rarr;</span></a>
+    <button type="button" class="g-more" id="puGateGo">Or come in and look around</button>
     <p class="g-s">Pickup or delivery · Chicago · Beta</p>
   </div>
 </div>
@@ -132,17 +137,22 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
   if(!GATE_ON)return;
   try{if(sessionStorage.getItem("pu-gate"))return}catch(e){}
   var g=document.getElementById("pu-gate");if(!g)return;
-  if(Date.now()>=Date.parse("2026-12-06T00:00:00-06:00")){
+  if(Date.now()>=Date.parse("2026-12-04T21:00:00-06:00")){ /* Dec 4: switch at the Dec 5 cutoff (Fri 9 PM), not Sat midnight */
     document.getElementById("puGateK").textContent="EVERY SATURDAY THIS WINTER";
     document.getElementById("puGateP").textContent="The Core Four Box and our full menu, every Saturday through Mar 20. Order by Friday 9 PM.";
   }
   var de=document.documentElement,prev=de.style.overflow;
   g.hidden=false;de.style.overflow="hidden";
-  var b=document.getElementById("puGateGo");setTimeout(function(){try{b.focus({preventScroll:true})}catch(e){b.focus()}},60);
+  var b=document.getElementById("puGateGo"),cf=document.getElementById("puGateCF"),gf=document.getElementById("puGateGF");
+  /* Dec 4: Core Four and gift card go straight to their pages (one tap), tag kept. */
+  var sp=new URLSearchParams(location.search),tg=(sp.get("s")||"").replace(/[^a-z0-9-]/gi,"").slice(0,30).toLowerCase()||"site",gq=(sp.get("gift")||"").replace(/[^a-z0-9-]/gi,"").slice(0,24);
+  cf.href="/core-four/?s="+encodeURIComponent(tg)+(gq?"&gift="+encodeURIComponent(gq):"");gf.href="/gift/?s="+encodeURIComponent(tg);
+  function mark(){try{sessionStorage.setItem("pu-gate","1")}catch(e){}}cf.addEventListener("click",mark);gf.addEventListener("click",mark);
+  var foc=[cf,gf,b];setTimeout(function(){try{cf.focus({preventScroll:true})}catch(e){cf.focus()}},60);
   function enter(){try{sessionStorage.setItem("pu-gate","1")}catch(e){}
     g.classList.add("out");setTimeout(function(){g.hidden=true;de.style.overflow=de.classList.contains("cf-only")?"":prev;},matchMedia("(prefers-reduced-motion: reduce)").matches?0:350);}
   b.addEventListener("click",enter);
-  g.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Tab"){if(e.key==="Escape")enter();else{e.preventDefault();b.focus()}}});
+  g.addEventListener("keydown",function(e){if(e.key==="Escape")enter();else if(e.key==="Tab"){e.preventDefault();var i=foc.indexOf(document.activeElement);foc[(i+(e.shiftKey?foc.length-1:1))%foc.length].focus()}});
 }catch(e){}})();
 </script>
 <!-- Core Four only (Dec 1, 2026): for the Dec 5 week the Core Four Box (/core-four/) is the only thing on sale and the rest of the menu sits behind a team password. Dec 2: this screen turns itself off Fri Dec 4 at 9 PM Chicago time; from then the full menu is back for Sat Dec 12 on, next to Core Four (bar at the top of #shop). Dec 5 stays dropped from the main menu's dates (pickupDates). -->
@@ -155,6 +165,7 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
 #cf-only p{margin:0;font-size:17px;line-height:1.45;color:#3a4438}
 #cf-only .cf-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:14px;background:#24392C;color:#F4ECD9;font:800 18px system-ui,sans-serif;text-decoration:none;box-sizing:border-box;padding:12px 18px}
 #cf-only .cf-small{font-size:14px;color:#5A6156}
+#cf-only .cf-go.cf-gift{background:#F3D58A;color:#24392C}
 #cf-only .cf-uc{width:100%;box-sizing:border-box;border:2px dashed #b9a985;border-radius:12px;padding:12px 14px;font-size:15px;color:#3a4438;background:#F8F2E6}
 #cf-only details{width:100%;font-size:14px;color:#5A6156}#cf-only summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center}
 #cf-only form{display:flex;gap:8px;margin-top:4px}#cf-only input{flex:1;min-width:0;min-height:44px;border:2px solid #24392C;border-radius:10px;padding:0 12px;font:16px system-ui,sans-serif;background:#fff;color:#24392C}#cf-only form button{min-height:44px;border:0;border-radius:10px;background:#24392C;color:#F4ECD9;font:700 15px system-ui,sans-serif;padding:0 16px}
@@ -163,12 +174,12 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
   <div class="cf-in">
     <span class="cf-k" id="cfK">SAT DEC 5</span>
     <h1 id="cfH">This Saturday, it's Core Four only.</h1>
+    <a class="cf-go" id="cfGo" href="/core-four/?s=site"><span id="cfGoT">Core Four Box · order by 9 PM</span><span aria-hidden="true">&rarr;</span></a>
+    <a class="cf-go cf-gift" id="cfGift" href="/gift/?s=site"><span>🎁 Gift card · any amount</span><span aria-hidden="true">&rarr;</span></a>
     <div class="cf-4" aria-label="Every box has protein, fat, fiber and color"><span>Protein</span><span>Fat</span><span>Fiber</span><span>Color</span></div>
     <p id="cfP">We shop the farmers market Saturday morning and pack every box with all four. Five boxes, $36 to $84. Pickup or delivery.</p>
-    <a class="cf-go" id="cfGo" href="/core-four/?s=site"><span id="cfGoT">See the Core Four boxes</span><span aria-hidden="true">&rarr;</span></a>
     <p class="cf-small" id="cfS">Order by Friday 9 PM for Saturday. Just 5 boxes a Saturday. Built on Revel &amp; Well's Core Four.</p>
     <div class="cf-uc">🚧 Our full menu is back Sat Dec 12, with Core Four right next to it.</div>
-    <p class="cf-small" style="font-weight:700"><a href="/gift/?s=site" style="color:#24392C">🎁 Gifting? Send a Posted Up gift card, any amount</a></p>
     <p class="cf-links"><a href="/faq/">Questions</a> · <a href="#talk" id="cfTalk">Contact us</a></p>
     <details><summary>Team? Enter the password</summary><form id="cfF" autocomplete="off"><input id="cfPw" type="password" aria-label="Team password" placeholder="Password"><button type="submit">Open</button></form><div class="cf-err" id="cfE" aria-live="polite"></div></details>
   </div>
@@ -183,7 +194,7 @@ const CF_ONLY_ON=true;
   var t=(new URLSearchParams(location.search).get("s")||"").replace(/[^a-z0-9-]/gi,"").slice(0,30).toLowerCase()||"site";
   var now=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Chicago"})),closed=now>new Date(2026,11,4,21,0);
   if(closed)return; /* Dec 2: after the Dec 4 cutoff the full menu is back (Dec 12 on) with Core Four beside it. */
-  var go=document.getElementById("cfGo");go.href="/core-four/?s="+encodeURIComponent(t);
+  var go=document.getElementById("cfGo");go.href="/core-four/?s="+encodeURIComponent(t);document.getElementById("cfGift").href="/gift/?s="+encodeURIComponent(t);
   var gq=(new URLSearchParams(location.search).get("gift")||"").replace(/[^a-z0-9-]/gi,"").slice(0,24);if(gq){go.href+="&gift="+encodeURIComponent(gq);document.getElementById("cfGoT").textContent="Use your gift card on a Core Four Box"}
   document.documentElement.classList.add("cf-only");el.hidden=false;
   function off(){el.hidden=true;document.documentElement.classList.remove("cf-only")}
@@ -804,7 +815,9 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       <p class="lede">We shop small farms and makers at the Chicago farmers market, then hand you the best of the week the same day: picked up or delivered.</p>
       <p class="now" id="now" aria-live="polite" hidden>Chicago time</p>
       <div class="acts">
-        <a class="act a1" href="#shop"><span>Order this week's box<small id="actSmall">From $20 · most popular: Half Peck $50</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="act a1" id="heroCF" href="/core-four/?s=site"><span>Core Four Box<small>$36 to $84 · protein, fat, fiber, color</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="act a2" id="heroGF" href="/gift/?s=site"><span>🎁 Gift card<small>Any amount · never expires</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="act a3" href="#shop"><span>See the full menu<small id="actSmall">From $20 · most popular: Half Peck $50</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
         <a class="actq" href="#diet">Not sure which? Match a box to how you eat &rarr;</a>
       </div>
       <div class="stops">
@@ -1375,6 +1388,7 @@ if(/^luna/.test(SRC_TAG))state.fulfill="rogers";
 {let g=new URLSearchParams(location.search).get("gift")||"";try{if(!g)g=sessionStorage.getItem("pu-gift")||""}catch(e){}const p=puGift(g);if(p){state.gift=p.code;try{sessionStorage.setItem("pu-gift",p.code)}catch(e){}}}
 {const a=document.getElementById("cfShopGo");if(a)a.href="/core-four/?s="+(SRC_TAG||"site")}
 {const a=document.getElementById("gfShopGo");if(a)a.href="/gift/?s="+(SRC_TAG||"site")} /* Dec 3: gift card menu item (/gift/). */
+{const a=document.getElementById("heroCF"),b=document.getElementById("heroGF");if(a)a.href="/core-four/?s="+(SRC_TAG||"site");if(b)b.href="/gift/?s="+(SRC_TAG||"site")} /* Dec 4: Core Four + gift card lead the home hero. */
 
 /* Pickup dates follow the market: Saturdays only (no Wednesday markets) through Nov 21; indoor market Dec 5–Mar 20. */
 /* Chicago wall-clock time, whatever the visitor's device time zone is. */
@@ -2530,10 +2544,11 @@ renderBoxes();renderItems();renderTicket();loadCounts();
   </div>
   <div class="pr-sheet">
     <h2 id="puRouteH">Where would you like to go?</h2>
-    <a class="pr-main" href="#shop" data-route="shop"><b>Show me the boxes</b><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8B04B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="pr-main" href="/core-four/?s=site" data-route="cf"><b>Core Four Box · $36 to $84</b><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8B04B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="pr-main pr-gift" href="/gift/?s=site" data-route="gift"><b>🎁 Gift card · any amount</b><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24392C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="pr-two">
+      <a class="pr-alt" href="#shop" data-route="shop">Full menu</a>
       <a class="pr-alt" href="/how/" data-route="how">How it works</a>
-      <a class="pr-alt" href="#talk" data-route="talk">Ask a question</a>
     </div>
     <button type="button" class="pr-skip" data-route="home">Just look around</button>
   </div>
@@ -2550,6 +2565,7 @@ renderBoxes();renderItems();renderTicket();loadCounts();
 #pu-route h2{margin:0;font:400 26px/1.15 var(--display,Georgia,serif);color:#24392C}
 #pu-route .pr-sub{margin:0;font:400 19px/1.3 var(--display,Georgia,serif);color:#4E6B54}
 #pu-route .pr-main{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 18px;border-radius:16px;background:#24392C;color:#F8F2E6;text-decoration:none;font-size:19px}
+#pu-route .pr-main.pr-gift{background:#F3D58A;color:#24392C}
 #pu-route .pr-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #pu-route .pr-alt{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;border:2px solid #24392C;color:#24392C;text-decoration:none;font-weight:700;font-size:17px;text-align:center}
 #pu-route .pr-skip{justify-self:center;background:none;border:0;color:#24392C;text-decoration:underline;text-underline-offset:3px;font:600 17px var(--body,system-ui);min-height:48px;padding:8px 16px}
@@ -2571,6 +2587,7 @@ renderBoxes();renderItems();renderTicket();loadCounts();
   var ps=document.getElementById("prSat");if(ps&&sat)ps.textContent=sat.toLocaleDateString("en-US",{month:"short",day:"numeric"});
   var q=s?"?s="+encodeURIComponent(s):"";
   r.querySelector('[data-route="how"]').href="/how/"+q;
+  r.querySelector('[data-route="cf"]').href="/core-four/?s="+encodeURIComponent(s||"site");r.querySelector('[data-route="gift"]').href="/gift/?s="+encodeURIComponent(s||"site"); /* Dec 4: Core Four + gift card first */
   var prevFocus=document.activeElement;
   r.hidden=false;document.documentElement.style.overflow="hidden";
   var first=r.querySelector(".pr-main");setTimeout(function(){first&&first.focus()},50);
