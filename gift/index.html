@@ -66,6 +66,7 @@ textarea{min-height:76px;resize:vertical}
 .done p{margin:6px 0}
 .code{font:700 18px ui-monospace,Menlo,monospace;letter-spacing:.04em;background:var(--cream);border-radius:8px;padding:6px 10px;display:inline-block}
 .mine{margin-top:26px}.mine a{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--green);font-weight:700;text-decoration:none}
+#vb{color:var(--green)}
 footer{margin-top:34px;font-size:13px;color:var(--muted);text-align:center}
 @media (prefers-color-scheme:dark){
 :root{--ink:#F3EEDF;--bg:#16231B;--cream:#F8F2E6;--line:#2E4A3B;--muted:#B9C2B6}
@@ -73,9 +74,10 @@ h1,h2,.done h3{color:#F3EEDF}.lede{color:#DCD5C3}
 .chip,input,textarea,.done{background:#1F3B2D;color:#F3EEDF}
 .chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1F2A22}.chip[aria-pressed="true"] small{color:#3a4438}
 .how{background:#1F3B2D}.code{background:#24392C;color:#F3EEDF}
-.top a,.mine a{color:#F3EEDF}.go.ghost{background:transparent;color:#F3EEDF;border-color:#F3EEDF}
+.top a,.mine a,#vb{color:#F3EEDF}.go.ghost{background:transparent;color:#F3EEDF;border-color:#F3EEDF}
 .card{border:1px solid #2E4A3B}}
 </style>
+<script src="/vid.js?v=1" defer></script>
 </head>
 <body>
 <main>
@@ -83,6 +85,7 @@ h1,h2,.done h3{color:#F3EEDF}.lede{color:#DCD5C3}
 <span class="k">GIFT CARD · NEVER EXPIRES</span>
 <h1>Gift the farmers market.</h1>
 <p class="lede">Pick an amount. They spend it on anything we shop from the farmers market: a Core Four Box, the full menu, add-ons. Pickup or delivery. You get a gift card link to text, email or print.</p>
+<p style="margin:-4px 0 18px"><button type="button" class="vidbtn" id="vb" data-vid="/video/gift-card.mp4" data-poster="/video/gift-card-poster.jpg" data-cta="Pick an amount" data-href="#cAmt" data-label="How Posted Up gift cards work, 15 seconds">▶ See it start to finish · 15 sec</button></p>
 
 <div class="card" id="prev" aria-live="polite">
   <div class="ck">POSTED UP PRODUCE · GIFT</div>
