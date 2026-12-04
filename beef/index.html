@@ -19,8 +19,8 @@
 /* /beef/ (Dec 3, 2026): "The whole cow" demand page. Customers tap every beef product they'd buy (fresh, frozen,
    shelf-stable, bones, organs, tallow, pet, freezer shares) so we can bring a tally to a local cattle farm before carrying beef.
    No prices, nothing to pay. Sends type "feedback" (lands in the Feedback tab; message starts "BEEF INTEREST").
-   Tag default "beef". A farmer preview link uses ?s=ranch-<name>&from=<Name>: shows a note to the farmer; the name lives
-   only in the link, never in this file (no vendor names public). The ranch view also shows #guide, the farm's six-step
+   Tag default "beef". A farmer preview link uses ?s=ranch-<tag> (e.g. ranch-dec14): shows the farm view. No names on the page or in the link
+   (Dec 4: short-attention layout: 3-line "short version", details folded, guide steps tap-to-open). The ranch view also shows #guide, the farm's six-step
    "How we'd make it happen" guide (Dec 4): inspection, offer, prices, labels, handoff, broker-license check.
    Dec 4 (later): ranch links also get a 4-beat splash (#sp, tap = next, hold = pause, plays on every visit)
    and the #ranch intro moved to the top: who we are, timeline (now / before call / call / first run), what you can count on.
@@ -45,6 +45,18 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(40px,12vw,56px);line-
 .ranch .rk{color:#F09A8A}
 .ranch h2{font-family:var(--slab);font-size:clamp(34px,10vw,44px);line-height:1;margin:0}
 #rHi:focus{outline:none}
+.tldr{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tldr li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.tldr li>span{font-size:24px;line-height:1.2}
+.tldr p{margin:0}
+.ranch details.more{border-top:1px solid rgba(243,233,216,.2);padding-top:8px;margin-top:4px}
+.ranch summary{cursor:pointer;font-weight:700;opacity:.85;padding:6px 0}
+.steps details summary{list-style:none;cursor:pointer}
+.steps details summary::-webkit-details-marker{display:none}
+.steps details summary::after{content:"＋";position:absolute;right:12px;top:12px;color:var(--ox);font-weight:800}
+.steps details[open] summary::after{content:"－"}
+.steps details p{margin:6px 0 0}
+.steps>li{padding-right:36px}
 .ranch .rl{margin:0;font-size:17px;opacity:.85}
 .ranch h3{font-family:var(--slab);font-size:20px;margin:10px 0 0;color:#F3C9BE}
 .ranch p{margin:0}
@@ -135,45 +147,40 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 <div class="sp" id="sp" role="dialog" aria-label="Welcome" hidden>
   <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <button class="x" type="button" id="spX">Skip</button>
-  <div class="b"><h2 id="spHi">Hi there.</h2><p>A note from M &amp; C at Posted Up Produce</p></div>
+  <div class="b"><h2>Hey there.</h2><p>A quick note from Posted Up Produce</p></div>
   <div class="b"><p class="fr" aria-hidden="true">🥕🥚🥩</p><h2>We shop local farms for busy Chicagoans.</h2></div>
-  <div class="b"><p class="fr" aria-hidden="true">🐄</p><h2>You raise it.<br>We find the people who want it.</h2></div>
-  <div class="b"><h2>Here's what to expect.</h2><p>Two minutes, no commitment.</p></div>
+  <div class="b"><p class="fr" aria-hidden="true">🐄</p><h2>Your beef.<br>Our customers.</h2></div>
+  <div class="b"><h2>Two-minute read.</h2><p>No strings attached.</p></div>
   <span class="hint">Tap to go on · hold to pause</span>
 </div>
 <main>
   <p class="eb"><a href="/?s=beef" id="home">Posted Up Produce <span class="beta">Beta</span></a><span>Chicago</span></p>
 
   <section class="ranch" id="ranch" hidden aria-labelledby="rHi">
-    <p class="k rk">For the farm · a preview</p>
-    <h2 id="rHi" tabindex="-1">Hi there,</h2>
-    <p class="rl">Here's what to expect from us, and what this page is.</p>
-
-    <h3>Who we are</h3>
-    <p>Posted Up Produce shops local farms and Chicago farmers markets for busy people, then packs it and gets it to them: pickup or delivery. We're small, in beta, and run it ourselves.</p>
-
-    <h3>How this goes</h3>
-    <ol class="tl">
-      <li><b>Now</b>Below is the page our customers get. They tap the beef they'd buy; nothing to pay yet.</li>
-      <li><b>Before our call</b>We send you the count: what people picked and how often they'd buy.</li>
-      <li><b>Our call<span id="rWhen">, Dec 14</span></b>We go over the count, where your beef is processed, and your prices.</li>
-      <li><b>If it fits</b>A small first run as preorders, starting with the few items people want most.</li>
+    <p class="k rk">For the farm · 2-minute read</p>
+    <h2 id="rHi" tabindex="-1">The short version</h2>
+    <ol class="tldr">
+      <li><span aria-hidden="true">👀</span><p><b>Customers tap the beef they'd buy.</b> That's the page below.</p></li>
+      <li><span aria-hidden="true">📊</span><p><b>We send you the count</b> before our call<span id="rWhen">, Dec 14</span>.</p></li>
+      <li><span aria-hidden="true">🤝</span><p><b>If it fits, we start small</b> with preorders. No strings.</p></li>
     </ol>
-
-    <h3>What you can count on</h3>
-    <ul class="ex">
-      <li>You set your prices. Our fee goes on top.</li>
-      <li>Customers pay up front, so we only buy what's already sold.</li>
-      <li>We don't name farms on our public pages.</li>
-      <li>Straight numbers back: what sold, what people asked for next.</li>
-      <li>Nothing here commits you to anything.</li>
-    </ul>
-
     <div class="rgo">
       <a class="go" href="#cust">See what customers see ↓</a>
-      <a class="go ghost" href="#guide">What it takes to start ↓</a>
+      <a class="go ghost" href="#guide">What it takes ↓</a>
     </div>
-    <p class="sig">M &amp; C, Posted Up team</p>
+    <details class="more">
+      <summary>More detail</summary>
+      <h3>Who we are</h3>
+      <p>We shop local farms and Chicago farmers markets for busy people, then pack it and get it to them: pickup or delivery. Small, in beta, run by us.</p>
+      <h3>What you can count on</h3>
+      <ul class="ex">
+        <li>You set your prices. Our fee goes on top.</li>
+        <li>Customers pay up front, so we only buy what's sold.</li>
+        <li>We don't name farms on our public pages.</li>
+        <li>Straight numbers back: what sold, what's next.</li>
+      </ul>
+    </details>
+    <p class="sig">Posted Up team</p>
   </section>
 
   <section id="cust">
@@ -233,28 +240,24 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 
   <section class="guide" id="guide" hidden aria-labelledby="gH">
     <p class="k">For the farm</p>
-    <h2 id="gH">How we'd make it happen</h2>
-    <p class="why">Six steps from your herd to a customer's freezer. Most of it is a conversation; a few parts are paperwork.</p>
+    <h2 id="gH">What it takes</h2>
+    <p class="why">Six things. Tap any one for more.</p>
     <ol class="steps">
-      <li><b>Where it's processed</b>To be sold by the cut, beef has to come from an inspected plant: Illinois-inspected (Type 1) or USDA. The package carries the inspection mark.
-        <ul><li>Farm outside Illinois? It needs the USDA mark.</li><li>Only a custom (Type 2) plant? Then we start with freezer shares: the buyer owns the animal before processing and pays the processor.</li></ul></li>
-      <li><b>What you can offer</b>A list of cuts and products, how they're packed (vacuum-sealed, frozen?), rough weights, and about how much you can supply a month. Tallow, bones and organs too.</li>
-      <li><b>Your prices</b>Your price per pound or per pack to us, any minimum order, and how you like to be paid. Our fee goes on top, so your price stays yours.</li>
-      <li><b>Labels</b>Product name, your farm's contact info, the inspection mark, and a handling line like "Keep Frozen."</li>
-      <li><b>Handoff</b>Where and when we pick up (your farm, a drop point, or a market day), kept frozen from you to the customer.</li>
-      <li><b>One quick check</b>Selling to a business that resells can count as wholesale in Illinois, which may mean a meat broker license from the state Department of Agriculture ($50 a year). We'll check our side; worth a call to confirm yours.</li>
+      <li><details><summary><b>Where it's processed</b>Needs an Illinois or USDA inspection mark to sell by the cut.</summary>
+        <ul><li>Farm outside Illinois? It needs the USDA mark.</li><li>Only a custom plant? Then we start with freezer shares: the buyer owns the animal before processing and pays the processor.</li></ul></details></li>
+      <li><details><summary><b>What you can offer</b>Cuts and products, how they're packed, how much a month.</summary>
+        <p>Vacuum-sealed and frozen is easiest. Tallow, bones and organs count too.</p></details></li>
+      <li><details><summary><b>Your prices</b>Your price to us. Our fee goes on top.</summary>
+        <p>Per pound or per pack, any minimum, and how you like to be paid.</p></details></li>
+      <li><details><summary><b>Labels</b>Name, farm contact, inspection mark, "Keep Frozen."</summary>
+        <p>If your processor already labels it this way, you're set.</p></details></li>
+      <li><details><summary><b>Handoff</b>Where and when we pick up, kept frozen.</summary>
+        <p>Your place, a drop point, or a market day: whatever's easiest for you.</p></details></li>
+      <li><details><summary><b>One license check</b>Selling to a reseller may need a $50/yr state license.</summary>
+        <p>Illinois treats selling to a business that resells as wholesale, which can mean a meat broker license from the Department of Agriculture. We'll check our side; worth a quick call to confirm yours.</p></details></li>
     </ol>
-
-    <h3>What we do</h3>
-    <ul class="us">
-      <li>Share the customer count from this page before our call.</li>
-      <li>Start with the five or so items people ask for most, as preorders, so nothing sits.</li>
-      <li>Take payment up front, keep it cold, and get it to customers: pickup or delivery.</li>
-      <li>Tell you what sold and what people asked for next.</li>
-    </ul>
-
-    <div class="bring"><b>Handy to have on our call</b>
-      <ul><li>Your processor's name and type (Illinois, USDA or custom)</li><li>A cut list with prices</li><li>How much freezer beef you have on hand now</li><li>Any tallow or other products you already make</li></ul>
+    <div class="bring"><b>Handy for our call</b>
+      <ul><li>Who processes your beef</li><li>A cut list with prices</li><li>How much you have on hand</li></ul>
     </div>
     <p class="src">Sources: University of Illinois Extension, "Selling Meat in Illinois"; Illinois Department of Agriculture, Meat &amp; Poultry Broker license. Not legal advice: confirm with the state.</p>
   </section>
@@ -309,7 +312,7 @@ function ranchSplash(){
   var sp=document.getElementById("sp");if(!sp)return;
   /* Plays on every visit (Dec 4). */
   var bs=sp.querySelectorAll(".b"),ds=sp.querySelectorAll(".dots i"),i=-1,tm=null,done=false,left=0,t0=0,hold=null,held=false;
-  var DUR=[2600,2800,3000,2400],rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var DUR=[2200,2400,2200,2000],rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   function close(){if(done)return;done=true;clearTimeout(tm);sp.classList.add("out");setTimeout(function(){sp.hidden=true;try{document.getElementById("rHi").focus()}catch(e){}},520)}
   function run(ms){clearTimeout(tm);left=ms;t0=Date.now();tm=setTimeout(step,ms)}
   function step(){i++;if(i>=bs.length)return close();
@@ -327,12 +330,9 @@ function ranchSplash(){
   step();
 }
 var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"beef";
-/* Farmer preview: ?s=ranch-...&from=Name. Name comes only from the link. */
+/* Farmer preview: any ?s=ranch-... link. No names anywhere (Dec 4). */
 (function(){
   if(!/^ranch/.test(src))return;
-  var who=(new URLSearchParams(location.search).get("from")||"").replace(/[^A-Za-z .'-]/g,"").trim().slice(0,30);
-  document.getElementById("rHi").textContent=who?"Hi "+who+",":"Hi there,";
-  document.getElementById("spHi").textContent=who?"Hi "+who+".":"Hi there.";
   var when=(new URLSearchParams(location.search).get("call")||"").replace(/[^A-Za-z0-9 ,]/g,"").trim().slice(0,20);
   if(when)document.getElementById("rWhen").textContent=", "+when;
   document.body.classList.add("ranchv");
