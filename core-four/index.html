@@ -385,7 +385,7 @@ html,body{background:var(--cream)}
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px;">
 <span style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 30px; color: #E8B23A;">SATURDAY AFTERNOON</span>
-<p style="margin: 0;">Pick up in Goose Island 12–1, Hyde Park 2–3 or Rogers Park 4–5, or we deliver (76¢ a mile from the farmers market, there and back, $8 minimum).</p>
+<p style="margin: 0;">Pick up in Goose Island (latest 1 PM), Hyde Park (latest 3 PM) or Rogers Park (latest 5 PM), or we deliver by 5 PM (76¢ a mile from the farmers market, there and back, $8 minimum).</p>
 </div>
 </div>
 </div>
@@ -528,8 +528,8 @@ var DATE=openDates()[0]||'',COUNTS=null,MORE=false,PICKED=false;
 function sync(){var od=openDates();if(od.indexOf(DATE)<0)DATE=od[0]||'';}
 function leftFor(d){return COUNTS===null?null:Math.max(0,CAP-(COUNTS[d]||0));}
 var BOX={solo:{name:'Solo',price:38,nm:'Produce Box: Core Four Solo'},pair:{name:'Pair',price:53,nm:'Produce Box: Core Four Pair'},family:{name:'Family',price:85,nm:'Produce Box: Core Four Family'},nocook:{name:'No-Cook',price:39,nm:'Produce Box: Core Four No-Cook'},nocookpair:{name:'No-Cook Pair',price:74,nm:'Produce Box: Core Four No-Cook Pair'}};
-var PICK=[['goose','Goose Island','12–1'],['hyde','Hyde Park','2–3'],['rogers','Rogers Park','4–5']];
-var DEL=[['del-goose','Near Goose Island','after 1'],['del-hyde','Near Hyde Park','after 3'],['del-rogers','Near Rogers Park','after 5']];
+var PICK=[['goose','Goose Island','latest 1 PM'],['hyde','Hyde Park','latest 3 PM'],['rogers','Rogers Park','latest 5 PM']];
+var DEL=[['del-goose','Near Goose Island','latest 5 PM'],['del-hyde','Near Hyde Park','latest 5 PM'],['del-rogers','Near Rogers Park','latest 5 PM']];
 /* Dec 1: meat option for the cooking boxes: eggs swapped for local ground meat or sausage, 1 lb per dozen. */
 var MEAT={solo:8,pair:8,family:16};
 /* Dec 2: Core Four add-ons, one of each group, built from vendors at the indoor market every week. */
