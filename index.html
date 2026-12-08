@@ -818,7 +818,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       <p class="lede">We shop small farms and makers at the Chicago farmers market, then hand you the best of the week the same day: picked up or delivered.</p>
       <p class="now" id="now" aria-live="polite" hidden>Chicago time</p>
       <div class="acts">
-        <a class="act a1" href="#shop"><span>See the full menu<small id="actSmall">From $20 · most popular: Half Peck $50</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="act a1" href="#shop"><span>See the full menu<small id="actSmall">From $20 · Half Peck $50 · ≈ $5.50 a plate</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
         <a class="act a2" id="heroCF" href="/core-four/?s=site"><span>Core Four Box<small>$38 to $85 · protein, fat, fiber, color</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
         <a class="act a3" id="heroGF" href="/gift/?s=site"><span>🎁 Gift card<small>Any amount · never expires</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
         <a class="actq" href="#diet">Not sure which? Match a box to how you eat &rarr;</a>
@@ -915,7 +915,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
   </section>
 
   <section class="post spot" data-view="home" id="spotlight" aria-labelledby="spotH">
-    <span class="k">Most popular this week</span>
+    <span class="k">Start here this week</span>
     <h2 id="spotH">Half Peck · $50</h2>
     <p class="meta">~9–10 lb · makes about 4–5 meals' worth of veg for two · ≈ $5.50 a plate</p>
     <ul id="spotList"></ul>
@@ -1054,7 +1054,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
     <form class="talkf" id="soForm" novalidate>
       <fieldset style="border:0;margin:0;padding:0;display:grid;gap:6px"><legend style="font-size:15px;font-weight:700;padding:0;margin-bottom:6px">1 · Your box</legend>
         <div class="so-opts">
-          <label class="ropt"><input type="radio" name="soBox" value="Half Peck" data-p="50" checked><span>Half Peck<small>~9–10 lb · veg for 4–5 meals for two · most popular</small></span><span class="p">$50</span></label>
+          <label class="ropt"><input type="radio" name="soBox" value="Half Peck" data-p="50" checked><span>Half Peck<small>~9–10 lb · veg for 4–5 meals for two</small></span><span class="p">$50</span></label>
           <label class="ropt"><input type="radio" name="soBox" value="Full Crate" data-p="72"><span>Full Crate<small>~14–15 lb · veg for about 7 meals for two</small></span><span class="p">$72</span></label>
           <label class="ropt"><input type="radio" name="soBox" value="The Vegan Box" data-p="68"><span>The Vegan Box<small>~9 lb · about 5 plant-based meals for two</small></span><span class="p">$68</span></label>
         </div>
@@ -1195,7 +1195,7 @@ const BOXES=[
   {id:"quarter",name:"Quarter Peck",price:32,wt:"~5–6 lb",desc:"A few nights of sides for one or two.",pick:"New · Small size",
    makes:"Makes about 2–3 meals' worth of veg for two · ≈ $6.40 a plate",
    has:["1 lb orchard apples (about 3 apples)","1 lb sweet potatoes (about 2 medium)","1 bunch kale or spinach (2–3 sides)","Onions (about 2)","1 winter squash (2 sides), or 1 lb potatoes"]},
-  {id:"halfpeck",name:"Half Peck",price:50,wt:"~9–10 lb",desc:"A week of sides and a couple of mains for two.",pick:"Most popular",
+  {id:"halfpeck",name:"Half Peck",price:50,wt:"~9–10 lb",desc:"A week of sides and a couple of mains for two.",pick:"Start here",
    makes:"Makes about 4–5 meals' worth of veg for two · ≈ $5.50 a plate",
    has:["2 lb orchard apples (about 6 apples)","2 lb sweet potatoes (about 4 medium)","2 lb potatoes (about 4–6)","Onions (about 3)","1 bunch kale or spinach (2–3 sides)","1 winter squash (2 sides)"]},
   {id:"crate",name:"Full Crate",price:72,wt:"~14–15 lb",desc:"A full week of cooking for a household.",pick:"",
@@ -2323,7 +2323,7 @@ const SPLASH_ON=false; /* Oct 31: replaced by the diet splash below. Flip to tru
   t=setTimeout(done,short?2200:7200);
   document.body.append(d);
 })();
-(function(){const sp=document.getElementById("spotlight");if(sp)sp.hidden=false;const sm=document.getElementById("actSmall");if(sm)sm.textContent="From $20 · most popular: Half Peck $50";
+(function(){const sp=document.getElementById("spotlight");if(sp)sp.hidden=false;const sm=document.getElementById("actSmall");if(sm)sm.textContent="From $20 · Half Peck $50 · ≈ $5.50 a plate";
   /* Home order: hero, Thanksgiving, best box, hauls, how it works, standing. */
   const tg=document.getElementById("thanksgiving"),hero=document.querySelector("main [data-view='home']:not([id])")||null,sp2=document.getElementById("spotlight"),ha=document.getElementById("hauls"),how=document.getElementById("how");
   if(tg&&sp2&&ha&&how){tg.after(sp2);sp2.after(ha);ha.after(how)}})();
