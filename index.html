@@ -115,6 +115,7 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
 #pu-gate .g-go:focus-visible,#pu-gate .g-more:focus-visible{outline:3px solid #E8B23A;outline-offset:3px}
 #pu-gate a.g-go{text-decoration:none;box-sizing:border-box;padding:12px 18px}
 #pu-gate .g-go.g-gift{background:#F3D58A;color:#24392C;margin-top:0}
+#pu-gate .g-go.g-cf{background:transparent;border:2px solid #F8F2E6;color:#F8F2E6;margin-top:0}
 #pu-gate .g-more{background:none;border:0;color:#F8F2E6;font:700 16px system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer;padding:6px 10px}
 #pu-gate .g-s{font-size:13px;color:#B9C2B5}
 @media (prefers-reduced-motion:reduce){#pu-gate{transition:none}}
@@ -138,8 +139,9 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
   try{if(sessionStorage.getItem("pu-gate"))return}catch(e){}
   var g=document.getElementById("pu-gate");if(!g)return;
   if(Date.now()>=Date.parse("2026-12-04T21:00:00-06:00")){ /* Dec 4: switch at the Dec 5 cutoff (Fri 9 PM), not Sat midnight */
-    document.getElementById("puGateK").textContent="EVERY SATURDAY THIS WINTER";
-    document.getElementById("puGateP").textContent="The Core Four Box and our full menu, every Saturday through Mar 20. Order by Friday 9 PM.";
+    document.getElementById("puGateK").textContent="FULL MENU BACK · EVERY SATURDAY";
+    document.getElementById("puGateP").textContent="Our full menu and the Core Four Box, every Saturday through Mar 20. Order by Friday 9 PM.";
+    g.setAttribute("data-full","1"); /* Dec 8: full menu leads, Core Four second */
   }
   var de=document.documentElement,prev=de.style.overflow;
   g.hidden=false;de.style.overflow="hidden";
@@ -148,7 +150,8 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
   var sp=new URLSearchParams(location.search),tg=(sp.get("s")||"").replace(/[^a-z0-9-]/gi,"").slice(0,30).toLowerCase()||"site",gq=(sp.get("gift")||"").replace(/[^a-z0-9-]/gi,"").slice(0,24);
   cf.href="/core-four/?s="+encodeURIComponent(tg)+(gq?"&gift="+encodeURIComponent(gq):"");gf.href="/gift/?s="+encodeURIComponent(tg);
   function mark(){try{sessionStorage.setItem("pu-gate","1")}catch(e){}}cf.addEventListener("click",mark);gf.addEventListener("click",mark);
-  var foc=[cf,gf,b];setTimeout(function(){try{cf.focus({preventScroll:true})}catch(e){cf.focus()}},60);
+  var first=cf;if(g.getAttribute("data-full")){b.className="g-go";b.innerHTML='See the full menu <span aria-hidden="true">&rarr;</span>';cf.parentNode.insertBefore(b,cf);cf.className="g-go g-cf";first=b;b.addEventListener("click",function(){setTimeout(function(){location.hash="shop"},0)})}
+  var foc=first===b?[b,cf,gf]:[cf,gf,b];setTimeout(function(){try{first.focus({preventScroll:true})}catch(e){first.focus()}},60);
   function enter(){try{sessionStorage.setItem("pu-gate","1")}catch(e){}
     g.classList.add("out");setTimeout(function(){g.hidden=true;de.style.overflow=de.classList.contains("cf-only")?"":prev;},matchMedia("(prefers-reduced-motion: reduce)").matches?0:350);}
   b.addEventListener("click",enter);
@@ -815,9 +818,9 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       <p class="lede">We shop small farms and makers at the Chicago farmers market, then hand you the best of the week the same day: picked up or delivered.</p>
       <p class="now" id="now" aria-live="polite" hidden>Chicago time</p>
       <div class="acts">
-        <a class="act a1" id="heroCF" href="/core-four/?s=site"><span>Core Four Box<small>$38 to $85 · protein, fat, fiber, color</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
-        <a class="act a2" id="heroGF" href="/gift/?s=site"><span>🎁 Gift card<small>Any amount · never expires</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
-        <a class="act a3" href="#shop"><span>See the full menu<small id="actSmall">From $20 · most popular: Half Peck $50</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="act a1" href="#shop"><span>See the full menu<small id="actSmall">From $20 · most popular: Half Peck $50</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="act a2" id="heroCF" href="/core-four/?s=site"><span>Core Four Box<small>$38 to $85 · protein, fat, fiber, color</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="act a3" id="heroGF" href="/gift/?s=site"><span>🎁 Gift card<small>Any amount · never expires</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
         <a class="actq" href="#diet">Not sure which? Match a box to how you eat &rarr;</a>
       </div>
       <div class="stops">
