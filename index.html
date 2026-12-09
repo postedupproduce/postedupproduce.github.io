@@ -77,6 +77,18 @@ html.calm .beta{background:transparent;color:var(--muted);border:1px solid var(-
 html.calm .calm-note{display:block}
 .calm-note{display:none;margin:0 0 14px;padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:16px;color:var(--ink)}
 </style>
+<style>/* Dec 8: this-weekend bar, add-on rows, pulsing logo on the done screen */
+.wkbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#F3D58A;color:#1F2A22;font-size:16px}
+.wkbar .wk-k{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#A9361F}.wkbar b{font-size:18px}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0 6px}
+.ad-i{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
+.ad-i .ad-n{font-weight:700;font-size:15px;line-height:1.25}.ad-i .ad-p{font-weight:800;font-size:15px}.ad-i .ad-a{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--tomato)}
+.ad-i.on{border-color:var(--tomato)}.ad-h{margin:16px 0 0;font-size:17px}
+.ad-k{display:block;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#A9361F;margin-bottom:4px}
+.done-logo{display:block;width:120px;height:120px;margin:4px auto 8px;border-radius:50%;animation:puPulse 1.1s ease-in-out infinite}
+@keyframes puPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.done-logo{animation:none}}
+</style>
 <link rel="preload" as="image" href="/logos/harvest-stamp.png">
 <style>/* Logo on every page (Oct 29) */.brand{display:inline-flex;align-items:center;gap:8px}.act.a3.dietbtn{background:#2f6b3f;border-color:#2f6b3f;color:#fff}.act.a3.dietbtn small{color:inherit;opacity:.92}.act.a3.dietbtn .ar{color:#fff}.brand .mark{width:32px;height:32px;flex:none;border-radius:50%}</style>
 <style>/* Spooky week tokens + decor (Oct 30). Removed automatically after Oct 31 by the script above. */
@@ -812,6 +824,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
   </section>
 
   <section class="post" data-view="home">
+    <p class="wkbar" id="wkBar" hidden><span class="wk-k" id="wkK">This weekend</span><b id="wkD"></b><span id="wkC"></span></p>
     <p class="seasonbar" id="seasonBar" hidden><b>We'll be closed Sat 11/28.</b> We're back for Saturdays on 12/5.</p>
     <div class="sign">
       <h1>Market haul, picked for you.</h1>
@@ -820,7 +833,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       <div class="acts">
         <a class="act a1" href="#shop"><span>See the full menu<small id="actSmall">From $20 · Half Peck $50 · ≈ $5.50 a plate</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
         <a class="act a2" id="heroCF" href="/core-four/?s=site"><span>Core Four Box<small>$38 to $85 · protein, fat, fiber, color</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
-        <a class="act a3" id="heroGF" href="/gift/?s=site"><span>🎁 Gift card<small>Any amount · never expires</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="act a3" id="heroGF" href="/gift/?s=site"><span>🎁 Gift card<small>Any amount · add a note for them at checkout</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
         <a class="actq" href="#diet">Not sure which? Match a box to how you eat &rarr;</a>
       </div>
       <div class="stops">
@@ -920,6 +933,15 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
     <p class="meta">~9–10 lb · makes about 4–5 meals' worth of veg for two · ≈ $5.50 a plate</p>
     <ul id="spotList"></ul>
     <div class="row2"><button type="button" class="go" id="spotAdd" style="flex:1 1 200px">Add the Half Peck</button><a href="#shop">Compare all boxes &rarr;</a></div>
+  </section>
+
+  <section class="post" data-view="home" id="addons" aria-labelledby="adH">
+    <span class="ad-k">Good with any box</span>
+    <h2 id="adH">Winter add-ons. Throw them in.</h2>
+    <div class="ad-grid" id="adBasic"></div>
+    <h3 class="ad-h">Or go premium</h3>
+    <div class="ad-grid" id="adPrem"></div>
+    <div class="row2"><a href="#inventory">See all à la carte &rarr;</a></div>
   </section>
 
   <section class="post" data-view="home" id="dietHome" aria-labelledby="dhH">
@@ -1812,6 +1834,7 @@ function renderTicket(){
     const pre=el("pre",{id:"orderPre"},txt);
     const msg=el("p",{class:"note",id:"copyMsg"},"");
     t.append(el("div",{class:"done"},
+      el("img",{class:"done-logo",src:"/logos/harvest-stamp.png",alt:"",width:"120",height:"120"}),
       el("h2",{},state.wait?"You're on the waitlist":/TOTAL: \$0\b/.test(txt)&&/Gift card/.test(txt)?"Order in! Your gift card covers it":"Order in! Last step: pay"),
       el("p",{class:"note",style:"margin:0 0 6px;color:var(--ink);font-weight:700"},ticketSummary()),
       ...(state.dupe?[el("p",{class:"note",style:"margin:0;color:var(--tomato);font-weight:700"},"You already placed this exact order, so here's your ticket. No need to order again."),el("button",{class:"ghost",type:"button",onclick:()=>{state.sent=null;state.dupe=false;state.forceNew=true;renderTicket()}},"I really want a second order")]:[]),
@@ -1980,6 +2003,13 @@ function tickNow(){
     next=" · Next orders close "+cut.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})+" at 9 PM for "+d.label+" pickup";}
   el.textContent="Now in Chicago: "+t+next;const ct=document.getElementById("closeTop");if(ct&&d){const pd=new Date(d.v+"T12:00");const cut=new Date(pd);cut.setDate(cut.getDate()-1);ct.textContent="Closes "+cut.toLocaleDateString("en-US",{month:"short",day:"numeric"})+", 9 PM";}
 }
+/* This-weekend bar (Dec 8): next open Saturday + its Friday 9 PM cutoff, from DATES; moves on by itself after each cutoff. */
+function wkBar(){const b=document.getElementById("wkBar"),d=DATES[0];if(!b)return;if(!d){b.hidden=true;return}
+  const pd=new Date(d.v+"T12:00"),cut=new Date(pd);cut.setDate(cut.getDate()-1);const days=(pd-chiNow())/864e5;
+  document.getElementById("wkK").textContent=days<=7?"This weekend":"Next Saturday";
+  document.getElementById("wkD").textContent=pd.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
+  document.getElementById("wkC").textContent="Order by "+cut.toLocaleDateString("en-US",{weekday:"short"})+" "+(cut.getMonth()+1)+"/"+cut.getDate()+", 9\u00a0PM";b.hidden=false}
+wkBar();setInterval(wkBar,30000);
 tickNow();setInterval(()=>{const fresh=pickupDates();if(fresh.map(d=>d.v).join()!==DATES.map(d=>d.v).join()){DATES=fresh;if(!datesFor().some(d=>d.v===state.date))state.date=datesFor()[0]?.v||"";if(!state.sent)renderTicket()}tickNow()},30000);
 /* What's in season in Chicago, by month */
 const WM="https://thumb.wikimedia.org/wikipedia/commons/thumb/";
@@ -2326,7 +2356,16 @@ const SPLASH_ON=false; /* Oct 31: replaced by the diet splash below. Flip to tru
 (function(){const sp=document.getElementById("spotlight");if(sp)sp.hidden=false;const sm=document.getElementById("actSmall");if(sm)sm.textContent="From $20 · Half Peck $50 · ≈ $5.50 a plate";
   /* Home order: hero, Thanksgiving, best box, hauls, how it works, standing. */
   const tg=document.getElementById("thanksgiving"),hero=document.querySelector("main [data-view='home']:not([id])")||null,sp2=document.getElementById("spotlight"),ha=document.getElementById("hauls"),how=document.getElementById("how");
-  if(tg&&sp2&&ha&&how){tg.after(sp2);sp2.after(ha);ha.after(how)}})();
+  if(tg&&sp2&&ha&&how){tg.after(sp2);sp2.after(ha);ha.after(how)}
+  const adn=document.getElementById("addons");if(adn&&sp2)sp2.after(adn)})();
+/* Add-on rows (Dec 8): "Good with any box" + "Or go premium", same items and prices as the Dec 12 posts. One tap adds one; the cart bar updates. */
+(function(){const rows={adBasic:["eggs","sour","butter","cider","maple","preserves"],adPrem:["sausage","chicken","ground","cheddar","chevre","pastry"]};
+  for(const [box,ids] of Object.entries(rows)){const g=document.getElementById(box);if(!g)continue;
+    for(const id of ids){const it=ALL.find(x=>x.id===id&&itemLive(x));if(!it)continue;
+      const b=el("button",{type:"button",class:"ad-i"},el("span",{class:"ad-n"},it.nm),el("span",{class:"ad-p"},"$"+it.p),el("span",{class:"ad-a"},state.qty[id]?"Added ✓":"+ Add"));
+      b.addEventListener("click",()=>{state.qty[id]=(state.qty[id]||0)+1;if(window.puCart)puCart();renderItems();renderTicket();b.querySelector(".ad-a").textContent="Added ✓ ("+state.qty[id]+")";b.classList.add("on")});
+      g.append(b)}}
+})();
 /* Less for new phones (Nov 3; choice-overload research, Chernev et al. 2015): a first-time visitor sees one seasonal card on Home (Nov 7: the Game Day Kit, the cheapest way in; Thanksgiving closes the same night). Returning phones (pu-cart or pu-last) see them all. The Boxes view still shows every seasonal bar. */
 (function(){let back=false;try{back=!!(localStorage.getItem("pu-cart")||localStorage.getItem("pu-last"))}catch(e){}if(back)return;
   const shown=["gamedaySpot","thanksgiving","diwaliSpot"].map(id=>document.getElementById(id)).filter(e=>e&&!e.hidden);
