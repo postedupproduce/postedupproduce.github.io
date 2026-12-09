@@ -1339,6 +1339,10 @@ const ITEMS={
     {id:"meatbox",nm:"Meat Lovers Box",ds:"Steak night, an everyday cut, 1 lb ground, 1 lb sausage",p:89,sv:"About 14 portions: 7 meals for two · ≈ $6.40 a plate"},
     {id:"lakehaul",nm:"Lake Haul",ds:"2 wild fish fillets plus smoked fish",p:70,sv:"About 4 portions: 2 meals for two · ≈ $17.50 a plate",until:"2026-12-01T00:00:00-06:00"},
     {id:"eggs",nm:"Farm eggs",ds:"One dozen · free-range or pasture-raised",p:13,sv:"12 eggs: about 6 breakfasts of 2 eggs · ≈ $2.15 a plate"},
+    /* Dec 9: full menu back for the winter market, per the Avondale vendor research (claude/posted-up-avondale-vendor-*): items re-added under their existing tracker column names. */
+    {id:"everyday",nm:"Everyday cut, about 1 lb",ds:"e.g. pork chops, stew meat, chicken thighs",p:24,sv:"About 3–4 portions · ≈ $7 a portion"},
+    {id:"steak",nm:"Steak night, 10–12 oz",ds:"e.g. sirloin, strip or Delmonico",p:38,sv:"A steak dinner for two · ≈ $19 a plate"},
+    {id:"cured",nm:"Smoked & cured",ds:"e.g. salami, summer sausage, smoked ham",p:18,sv:"About 6–8 snack servings · ≈ $2.50 a serving"},
     {id:"ground",nm:"Ground meat, 1 lb",ds:"e.g. grass-fed beef or pastured pork",p:17,sv:"About 4 portions (4 burgers) · ≈ $4.25 a portion"},
     /* Chicken (Nov 9): link-only for now (only:"p-joey"); draft price from pasture-raised direct prices ($7.50–12.50/lb thighs, ~$10.50–17/lb breasts). Confirm cost at the meat stand before it goes on the public menu. */
     {id:"chicken",nm:"Pasture-raised chicken, about 1.5 lb",ds:"e.g. thighs, breasts or drumsticks, whatever the stand has",p:20,only:"p-joey",sv:"About 4 portions of 6 oz · ≈ $5 a portion"},
@@ -1354,6 +1358,7 @@ const ITEMS={
     {id:"quesokit",nm:"Quesadilla Kit",ds:"Heirloom corn tortillas from a SW Michigan tortilleria, a farmstead melting cheese, sweet potatoes, onions and last peppers to fill, and a jar of fresh salsa",p:55,sv:"About 8 quesadillas: 4 meals for two · ≈ $6.90 a quesadilla"},
     {id:"gcheesekit",nm:"Grilled Cheese Kit",ds:"A sourdough loaf, a wedge of cave-aged cheddar, and crisp apples or pears to slice inside · save about $4 vs. buying separately · add butter below for the pan",p:38,sv:"About 6 sandwiches: 3 lunches for two · ≈ $6.35 a sandwich",until:"2026-12-01T00:00:00-06:00"},
     {id:"chevre",nm:"Fresh goat cheese",ds:"e.g. herbed chèvre, or feta with herbs in oil",p:14,sv:"About 4–8 servings of 1 oz on toast, salads or eggs · ≈ $2–3.50 a serving"},
+    {id:"aged",nm:"Aged farmstead cheese",ds:"Wedge · e.g. a goat or cow tomme from a farmstead creamery",p:20,sv:"About 6–8 servings of 1 oz · ≈ $2.85 a serving"},
     {id:"cheddar",nm:"Cave-aged cheddar",ds:"Wedge · from an Illinois dairy farm",p:22,sv:"About 8 snack servings of 1 oz · ≈ $2.75 a serving",until:"2026-12-01T00:00:00-06:00"},
   ],
   specialty:[
@@ -1368,8 +1373,10 @@ const ITEMS={
     {id:"grits2",nm:"Heirloom grits, 2 lb",ds:"Stone-ground from a family grain farm · try them with fish and greens",p:10,sv:"About 8 servings · ≈ $1.25 a serving"},
     {id:"oats2",nm:"Rolled oats, 2 lb",ds:"Stone-ground from a family grain farm · milled alongside wheat, not gluten-free",p:10,sv:"About 20 bowls · 50¢ a bowl"},
     {id:"mix",nm:"Pancake or cornbread mix",ds:"Bag · e.g. oat pancake, heirloom cornbread · just add egg and milk",p:8,sv:"One batch: about 4 pancake breakfasts for two, or 8 cornbread squares · ≈ $1 a serving"},
+    {id:"honey",nm:"Raw honey",ds:"Jar, about 1 lb",p:21,sv:"About 20 servings of a tablespoon · ≈ $1.05 a serving"},
+    {id:"broth",nm:"Bone broth",ds:"Quart, frozen or jarred",p:15,sv:"About 4 mugs or a pot of soup · ≈ $3.75 a cup"},
     {id:"butter",nm:"Grass-fed butter",ds:"1 lb (4 sticks)",p:13,sv:"1 lb = about 32 tablespoons: weeks of toast and pans · ≈ 40¢ a tablespoon"},
-    {id:"preserves",nm:"Jams & pickles",ds:"Jar · e.g. cherry lavender or peach jalapeño jam, apple butter, dilly beans, giardiniera",p:13,sv:"About 15–20 spoonfuls a jar · ≈ 75¢ a serving",until:"2026-12-01T00:00:00-06:00"},
+    {id:"preserves",nm:"Jams & pickles",ds:"Jar · e.g. cherry lavender or peach jalapeño jam, apple butter, dilly beans, giardiniera, sauerkraut or kimchi",p:13,sv:"About 15–20 spoonfuls a jar · ≈ 75¢ a serving"},
   ]
 };
 const ALL=Object.values(ITEMS).flat();
@@ -1878,7 +1885,7 @@ function renderTicket(){
   t.append(lines);
   if(n){const sug=[];
     if(state.mode==="box"&&!state.breadBox&&!state.diet.some(d=>["vegan","df","gf"].includes(d)))sug.push({t:"Bread Bag",p:23,go:()=>{state.breadBox="bread1";renderBoxes()}});
-    for(const id of ["eggs","hsmild","cider"]){const it=ALL.find(x=>x.id===id);if(it&&!state.qty[id]&&!itemBlocked(id))sug.push({t:id==="hsmild"?"Hot sauce":id==="cider"?"Apple cider":it.nm,p:it.p,go:()=>{state.qty[id]=1;renderItems()}})}
+    for(const id of ["eggs","honey","cider"]){const it=ALL.find(x=>x.id===id);if(it&&itemLive(it)&&!state.qty[id]&&!itemBlocked(id))sug.push({t:id==="hsmild"?"Hot sauce":id==="cider"?"Apple cider":it.nm,p:it.p,go:()=>{state.qty[id]=1;renderItems()}})}
     if(sug.length){const row=el("div",{class:"ups"},el("span",{class:"ups-h"},"Add to this order"));
       for(const x of sug.slice(0,3))row.append(el("button",{type:"button",class:"upb",onclick:()=>{x.go();if(window.puCart)puCart();renderTicket()}},"+ "+x.t+" $"+x.p));
       row.append(el("a",{href:"#inventory",class:"ups-more"},"See à la carte →"));t.append(row)}}
@@ -2359,7 +2366,7 @@ const SPLASH_ON=false; /* Oct 31: replaced by the diet splash below. Flip to tru
   if(tg&&sp2&&ha&&how){tg.after(sp2);sp2.after(ha);ha.after(how)}
   const adn=document.getElementById("addons");if(adn&&sp2)sp2.after(adn)})();
 /* Add-on rows (Dec 8): "Good with any box" + "Or go premium", same items and prices as the Dec 12 posts. One tap adds one; the cart bar updates. */
-(function(){const rows={adBasic:["eggs","sour","butter","cider","maple","preserves"],adPrem:["sausage","chicken","ground","cheddar","chevre","pastry"]};
+(function(){const rows={adBasic:["eggs","sour","butter","cider","broth","honey"],adPrem:["sausage","everyday","ground","aged","chevre","pastry"]};
   for(const [box,ids] of Object.entries(rows)){const g=document.getElementById(box);if(!g)continue;
     for(const id of ids){const it=ALL.find(x=>x.id===id&&itemLive(x));if(!it)continue;
       const b=el("button",{type:"button",class:"ad-i"},el("span",{class:"ad-n"},it.nm),el("span",{class:"ad-p"},"$"+it.p),el("span",{class:"ad-a"},state.qty[id]?"Added ✓":"+ Add"));
