@@ -142,7 +142,7 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
     <a class="g-go" id="puGateCF" href="/core-four/?s=site">Core Four Box · $38 to $85 <span aria-hidden="true">&rarr;</span></a>
     <a class="g-go g-gift" id="puGateGF" href="/gift/?s=site">🎁 Gift card · any amount <span aria-hidden="true">&rarr;</span></a>
     <button type="button" class="g-more" id="puGateGo">Or come in and look around</button>
-    <p class="g-s">Pickup or delivery · Chicago · Beta</p>
+    <p class="g-s">We shop the farmers market. You pick up or we deliver.<br>Chicago · Beta</p>
   </div>
 </div>
 <script>
@@ -829,7 +829,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
     <p class="seasonbar" id="seasonBar" hidden><b>We'll be closed Sat 11/28.</b> We're back for Saturdays on 12/5.</p>
     <div class="sign">
       <h1>Market haul, picked for you.</h1>
-      <p class="lede">We shop small farms and makers at the Chicago farmers market, then hand you the best of the week the same day: picked up or delivered.</p>
+      <p class="lede">We shop the farmers market. You pick up or we deliver. The best of the week from small farms and makers, the same day.</p>
       <p class="now" id="now" aria-live="polite" hidden>Chicago time</p>
       <div class="acts">
         <a class="act a1" href="#shop"><span>See the full menu<small id="actSmall">From $20 · Half Peck $50 · ≈ $5.50 a plate</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
@@ -1006,9 +1006,9 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       </section>
       <section class="bsec" id="sec-meat" aria-labelledby="hMeat"><h2 class="bsec-h" id="hMeat">Meat</h2><div class="blist" id="meatList"></div><a class="hop" href="#inventory">Just want one thing? Ground meat, sausage and eggs à la carte <span aria-hidden="true">&rarr;</span></a></section>
       <section class="bsec" id="sec-fish" aria-labelledby="hFish"><h2 class="bsec-h" id="hFish">Fish</h2><div class="blist" id="fishList"></div><a class="hop" href="#inventory">Just one fillet? Buy it à la carte <span aria-hidden="true">&rarr;</span></a></section>
-      <p class="seg-note">Pair any produce box with meat: one handoff, 10% off boxes at pickup. Meat and fish come frozen.</p>
+      <p class="seg-note">Pair any produce box with meat: one handoff, 10% off boxes at pickup. Meat comes frozen.</p>
     </div>
-    <a class="hop" href="#inventory">À la carte: meat, fish, eggs, bread, cider and more <span aria-hidden="true">&rarr;</span></a>
+    <a class="hop" href="#inventory">À la carte: meat, eggs, bread, cheese, cider and more <span aria-hidden="true">&rarr;</span></a>
   </section>
 
   <section class="post" data-view="inventory" id="inventory" aria-labelledby="addH">
@@ -1020,12 +1020,12 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       <div class="items" data-cat="special"></div>
     </div>
     <nav class="row tabs" role="tablist" aria-label="Menu sections">
-      <button class="tab" role="tab" aria-selected="true" data-go="meat">Meat, fish &amp; eggs</button>
+      <button class="tab" role="tab" aria-selected="true" data-go="meat">Meat &amp; eggs</button>
       <button class="tab" role="tab" aria-selected="false" data-go="bread">Bread &amp; cheese</button>
-      <button class="tab" role="tab" aria-selected="false" data-go="pantry">Cider, sauce &amp; pantry</button>
+      <button class="tab" role="tab" aria-selected="false" data-go="pantry">Cider &amp; pantry</button>
     </nav>
     <div class="bin" id="meat">
-      <h3>Meat, fish &amp; eggs</h3>
+      <h3>Meat &amp; eggs</h3>
       <p class="sub">Grass-fed and pasture-raised meat and eggs from nearby family farms. Great Lakes fish is paused for the winter. Frozen packs, so bring a cooler bag if you have one.</p>
       <div class="items" data-cat="meat"></div>
     </div>
@@ -1037,8 +1037,8 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       <div class="items" data-cat="cheese"></div>
     </div>
     <div class="bin" id="pantry">
-      <h3>Cider, sauce &amp; pantry</h3>
-      <p class="sub">Fresh-pressed cider, small-batch hot sauce and farm-kitchen staples.</p>
+      <h3>Cider &amp; pantry</h3>
+      <p class="sub">Fresh-pressed cider, raw honey, bone broth, jams and farm-kitchen staples.</p>
       <div class="items" data-cat="pantry"></div>
       <div class="items" data-cat="specialty"></div>
     </div>
@@ -1070,7 +1070,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
     <ul class="trust">
       <li><b>Your spot is held</b>Saturdays cap at about 5 orders. Standing orders are booked before the waitlist opens.</li>
       <li><b>Free delivery</b>To your door, within 3 miles of any of our three stops, every week you're standing. Farther out, we text you the small per-mile add.</li>
-      <li><b>Every 4th box: a free add-on</b>Your pick of a pastry, a hot sauce or fresh cider.</li>
+      <li><b>Every 4th box: a free add-on</b>Your pick of a pastry, fresh cider or a jar of jams &amp; pickles.</li>
     </ul>
     <p class="so-rule"><b>Meet up and save 10%, or take free delivery.</b> Standing customers choose each week; the two don't stack.</p>
     <details class="sofold"><summary>Start a Standing Order</summary>
@@ -1371,7 +1371,7 @@ const ITEMS={
     {id:"cider",nm:"Fresh-pressed apple cider",ds:"Jug, while in season",p:9,sv:"About 8 cups from a half-gallon jug · ≈ $1.15 a cup"},
     {id:"maple",nm:"Maple syrup",ds:"Pint",p:19,sv:"About 16 servings of 2 tablespoons · ≈ $1.20 a serving"},
     /* Grains (Oct 30): local family grain farm, stone-ground. Shares a mill with wheat: not gluten-free. */
-    {id:"grits2",nm:"Heirloom grits, 2 lb",ds:"Stone-ground from a family grain farm · try them with fish and greens",p:10,sv:"About 8 servings · ≈ $1.25 a serving"},
+    {id:"grits2",nm:"Heirloom grits, 2 lb",ds:"Stone-ground from a family grain farm · try them with eggs and greens",p:10,sv:"About 8 servings · ≈ $1.25 a serving"},
     {id:"oats2",nm:"Rolled oats, 2 lb",ds:"Stone-ground from a family grain farm · milled alongside wheat, not gluten-free",p:10,sv:"About 20 bowls · 50¢ a bowl"},
     {id:"mix",nm:"Pancake or cornbread mix",ds:"Bag · e.g. oat pancake, heirloom cornbread · just add egg and milk",p:8,sv:"One batch: about 4 pancake breakfasts for two, or 8 cornbread squares · ≈ $1 a serving"},
     {id:"honey",nm:"Raw honey",ds:"Jar, about 1 lb",p:21,sv:"About 20 servings of a tablespoon · ≈ $1.05 a serving"},
@@ -2647,6 +2647,8 @@ renderBoxes();renderItems();renderTicket();loadCounts();
 <script>
 (function(){try{
   if(!window.PU_ROUTE_OK)return;
+  /* Dec 9 scan: the welcome gate already asked where to go. Don't stack a second welcome screen on top of it (it stole focus and led with Core Four after "See the full menu"). */
+  var pg=document.getElementById("pu-gate");if(pg&&!pg.hidden)return;try{if(sessionStorage.getItem("pu-gate"))return}catch(e){}
   var s=(new URLSearchParams(location.search).get("s")||"").toLowerCase();
   if(/^ref-/.test(s))return;
   try{if(localStorage.getItem("pu-route"))return}catch(e){}
