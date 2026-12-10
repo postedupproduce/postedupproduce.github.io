@@ -84,6 +84,7 @@ html.calm .calm-note{display:block}
 .ad-i{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
 .ad-i .ad-n{font-weight:700;font-size:15px;line-height:1.25}.ad-i .ad-p{font-weight:800;font-size:15px}.ad-i .ad-a{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--tomato)}
 .ad-i.on{border-color:var(--tomato)}.ad-h{margin:16px 0 0;font-size:17px}
+.dstrip .ad-h{margin:4px 0 0}.dy-s{margin:2px 0 0;font-size:14px;color:var(--muted)}.swaps .sw-p{margin:0 0 4px;font-size:15px;line-height:1.45}.swaps .sw-f{margin:6px 0 14px;font-size:13px;color:var(--muted)}.swaps .sw-f a{color:inherit}.ad-i .ad-x{grid-column:1/-1;font-size:12px;font-weight:600;color:var(--muted);line-height:1.3}
 .ad-k{display:block;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#A9361F;margin-bottom:4px}
 .done-logo{display:block;width:120px;height:120px;margin:4px auto 8px;border-radius:50%;animation:puPulse 1.1s ease-in-out infinite}
 @keyframes puPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
@@ -164,7 +165,8 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
   cf.href="/core-four/?s="+encodeURIComponent(tg)+(gq?"&gift="+encodeURIComponent(gq):"");gf.href="/gift/?s="+encodeURIComponent(tg);
   function mark(){try{sessionStorage.setItem("pu-gate","1")}catch(e){}}cf.addEventListener("click",mark);gf.addEventListener("click",mark);
   var first=cf;if(g.getAttribute("data-full")){b.className="g-go";b.innerHTML='See the full menu <span aria-hidden="true">&rarr;</span>';cf.parentNode.insertBefore(b,cf);cf.className="g-go g-cf";first=b;b.addEventListener("click",function(){setTimeout(function(){location.hash="shop"},0)})}
-  var foc=first===b?[b,cf,gf]:[cf,gf,b];setTimeout(function(){try{first.focus({preventScroll:true})}catch(e){first.focus()}},60);
+  cf.style.display="none"; /* Dec 9 (Malik): Core Four off the front page; it stays inside the full menu (#cfShop, #ncShop). */
+  var foc=first===b?[b,gf]:[gf,b];if(first===cf)first=b;setTimeout(function(){try{first.focus({preventScroll:true})}catch(e){first.focus()}},60);
   function enter(){try{sessionStorage.setItem("pu-gate","1")}catch(e){}
     g.classList.add("out");setTimeout(function(){g.hidden=true;de.style.overflow=de.classList.contains("cf-only")?"":prev;},matchMedia("(prefers-reduced-motion: reduce)").matches?0:350);}
   b.addEventListener("click",enter);
@@ -833,7 +835,6 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       <p class="now" id="now" aria-live="polite" hidden>Chicago time</p>
       <div class="acts">
         <a class="act a1" href="#shop"><span>See the full menu<small id="actSmall">From $20 · Half Peck $50 · ≈ $5.50 a plate</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
-        <a class="act a2" id="heroCF" href="/core-four/?s=site"><span>Core Four Box<small>$38 to $85 · protein, fat, fiber, color</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
         <a class="act a3" id="heroGF" href="/gift/?s=site"><span>🎁 Gift card<small>Any amount · add a note for them at checkout</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
         <a class="actq" href="#diet">Not sure which? Match a box to how you eat &rarr;</a>
       </div>
@@ -975,6 +976,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
   <section class="post" data-view="shop" id="shop" aria-labelledby="shopH">
     <h1 id="shopH" class="vh1">What are you craving?</h1>
     <div class="hwbar" id="cfShop" style="border-color:#24392C"><span><b>Core Four Box · $38 to $85</b>Protein, healthy fat, fiber and colorful veg in every box · every Saturday this winter</span><a class="go" id="cfShopGo" href="/core-four/?s=site" style="background:#24392C;color:#F4ECD9;text-decoration:none;border-radius:10px;font-weight:700;display:inline-flex;align-items:center">See the boxes</a></div>
+    <div class="hwbar" id="ncShop" style="border-color:#24392C"><span><b>🥗 No-Cook · $39 for one, $74 for two</b>Nothing to cook: seasoned tofu, fresh goat cheese, apples and microgreens. Slice, stack, eat. Plate ideas texted Saturday morning</span><a class="go" id="ncShopGo" href="/core-four/?s=site#nocook" style="background:#24392C;color:#F4ECD9;text-decoration:none;border-radius:10px;font-weight:700;display:inline-flex;align-items:center">See the No-Cook</a></div>
     <div class="hwbar" id="gfShop" style="border-color:#E8B23A;background:color-mix(in srgb,#E8B23A 12%,var(--panel))"><span><b>🎁 Gift card · any amount</b>$25, $50, $75, $100 or your own · good on the whole menu · never expires</span><a class="go" id="gfShopGo" href="/gift/?s=site" style="background:#24392C;color:#F4ECD9;text-decoration:none;border-radius:10px;font-weight:700;display:inline-flex;align-items:center">Give one</a></div>
     <div class="hwbar asb" id="asShop"><span><b>🧘 Special: Asana Pair · $55</b>Asana Box + a few days of fruit, save $5 · through Nov 21</span><button type="button" class="go" data-asanapair>Add it</button></div>
     <div class="hwbar dwb" id="dwShop" hidden><span><b>🪔 Diwali Kit · $30</b>Carrots, spinach, potatoes, onions &amp; garlic + recipe card · Sat 11/7 only</span><button type="button" class="go" data-dw>Add it</button></div>
@@ -982,6 +984,13 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
     <div class="hwbar gdb" id="gdShop" hidden><span><b>🍎 No-cook sides board · $39 / $75 / $139</b>Apples, carrots, cheese, bread, cider · feeds 6, 12 or 24 · no oven · shows as Game Day Kit</span><button type="button" class="go" data-gd="gameday">Add · feeds 12</button></div>
     <div class="hwbar" id="hwShop" hidden><span><b>🎃 Halloween Haul · $67</b>Half Peck with a pie pumpkin + cider + a pastry · Sat 10/31</span><button type="button" class="go" data-hw>Add it</button></div>
     <div class="hwbar" id="hwvShop" hidden><span><b>🎃 Vegan Harvest Moon · $77</b>Vegan Box with a pie pumpkin + cider · Sat 10/31</span><button type="button" class="go" data-hwv>Add it</button></div>
+    <div class="dstrip" id="dairy" aria-labelledby="dyH"><h2 class="ad-h" id="dyH">Dairy &amp; eggs</h2><p class="dy-s">One tap each. It goes straight in your cart.</p><div class="ad-grid" id="adDairy"></div></div>
+    <details class="diet swaps" id="swaps">
+      <summary><span><b>🔗 Short Chain Swaps</b><small>In this year's recall headlines? Here's the market version, from a farm we can name.</small></span><span class="chev" aria-hidden="true">⌄</span></summary>
+      <p class="sw-p">This year's biggest U.S. food recalls hit bagged shredded lettuce, eggs, frozen blueberries, peeled garlic, packaged meats and soft cheeses. Those foods travel a long chain: grower, processor, distributor, warehouse, store. Ours go farm stand → your shopper → you, and we can tell you which farm grew each one.</p>
+      <div class="ad-grid" id="adSwap"></div>
+      <p class="sw-f">No food is risk-free, and a short chain isn't a safety guarantee. Check current recalls at <a href="https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts" target="_blank" rel="noopener">FDA.gov</a>, and ask us where anything came from.</p>
+    </details>
     <div class="seg" role="radiogroup" aria-label="How do you want to shop?">
       <button type="button" role="radio" data-mode="box" aria-checked="true">Shopper's Choice</button>
       <button type="button" role="radio" data-mode="pick" aria-checked="false">Build Your Own</button>
@@ -1265,21 +1274,21 @@ const BOXES=[
    has:["Trick (savory): a winter squash, a bunch of kale, garlic, 2 lb sweet potatoes","Treat (sweet): a fresh pastry, fresh-pressed cider, 2 lb crisp apples","Write Trick or Treat in Notes. Blank means I pick"],
    veg:["Trick (savory): a winter squash, a bunch of kale, garlic, 2 lb sweet potatoes","Treat (sweet): a vegan pastry, fresh-pressed cider, 2 lb crisp apples","Write Trick or Treat in Notes. Blank means I pick"]},
   /* Sweater Weather Kit (renamed from Cold Snap Kit, Oct 30): low-price cold-weather starter, all local. No health claims. */
-  {id:"coldsnap",stack:true,name:"Sweater Weather Kit",price:24,wt:"Cold-weather kitchen staples · for one or two",desc:"Local garlic, fresh-pressed cider and a bunch of herbs for tea. Add local honey if you like.",pick:"New · Cold weather",
-   makes:"About 8 mugs of cider or herb tea and a garlicky pot of soup (about 4 bowls) for one or two · ≈ $2 a serving",
+  {id:"coldsnap",stack:true,name:"Sweater Weather Kit",price:26,wt:"Cold-weather kitchen staples · for one or two",desc:"Local garlic, fresh-pressed cider and a bunch of herbs for tea. Add local honey if you like.",pick:"New · Cold weather",
+   makes:"About 8 mugs of cider or herb tea and a garlicky pot of soup (about 4 bowls) for one or two · ≈ $2.15 a serving",
    has:["Local garlic, a good handful of heads","Fresh-pressed cider","A bunch of herbs for tea: sage, thyme or mint, whatever the stand has","Ginger, when a stand has it"],
    veg:["Local garlic, a good handful of heads","Fresh-pressed cider","A bunch of herbs for tea: sage, thyme or mint, whatever the stand has","Ginger, when a stand has it"]},
   /* Breakfast Box + Grits & Greens Box (Oct 30): fall breakfast/savory boxes built on a local grain farm's stone-ground oats and heirloom grits. Recipe line rides in "What's in it". */
-  {id:"breakfast",name:"Breakfast Box",price:40,wt:"About a week of breakfasts for two",desc:"Stone-ground local oats, farm eggs and orchard fruit.",pick:"New · Fall breakfast",
-   makes:"About 10–12 breakfasts · ≈ $3.50 a plate",
-   has:["2 lb rolled oats, stone-ground on a family grain farm (about 20 bowls)","A bag of oat pancake mix from the same farm","A dozen farm eggs","2 lb apples or pears (about 6)"],
-   veg:["2 lb rolled oats, stone-ground on a family grain farm (about 20 bowls)","A bag of oat pancake mix from the same farm (mix with plant milk and a flax egg)","Local blueberries, frozen or dried, instead of eggs","2 lb apples or pears (about 6)"],
+  {id:"breakfast",name:"Breakfast Box",price:43,wt:"About a week of breakfasts for two",desc:"Rolled oats, pancake mix, farm eggs and orchard fruit.",pick:"New · Fall breakfast",
+   makes:"About 10–12 breakfasts · ≈ $3.90 a plate",
+   has:["2 lb rolled oats (about 20 bowls)","A bag of pancake mix","A dozen farm eggs","2 lb apples or pears (about 6)"],
+   veg:["2 lb rolled oats (about 20 bowls)","A bag of pancake mix (mix with plant milk and a flax egg)","Local blueberries, frozen or dried, instead of eggs","2 lb apples or pears (about 6)"],
    recipe:"Recipe card in the bag: baked apple oatmeal, and cider pancakes"},
-  {id:"grits",name:"Grits & Greens Box",price:38,wt:"Savory fall comfort · about 4 meals for two",desc:"Heirloom stone-ground grits with greens, mushrooms and alliums.",pick:"New · Savory",
-   makes:"About 8 plates · ≈ $4.75 a plate · add a Great Lakes fillet for fish and grits",
+  {id:"grits",name:"Grits & Greens Box",price:44,wt:"Savory fall comfort · about 4 meals for two",desc:"Heirloom stone-ground grits with greens, mushrooms and alliums.",pick:"New · Savory",
+   makes:"About 8 plates · ≈ $5.50 a plate · add sausage for a heartier bowl",
    has:["2 lb heirloom stone-ground grits from a family grain farm (about 8 servings)","Hearty greens, a bunch: collards or kale","Local mushrooms, about ½ lb","Onions and garlic","Last peppers or a leek, whatever the stand has"],
    veg:["2 lb heirloom stone-ground grits from a family grain farm (about 8 servings)","Hearty greens, a bunch: collards or kale","Local mushrooms, about ½ lb","Onions and garlic","Last peppers or a leek, whatever the stand has","Already plant-based. Cook the grits with water or veg stock"],
-   recipe:"Recipe card in the bag: fish and grits with garlicky greens. Add a Great Lakes fillet (Meat, fish & eggs) or Lake Haul"},
+   recipe:"Recipe card in the bag: grits with garlicky greens and mushrooms. Add sausage (Meat & eggs) for a heartier bowl"},
   /* Thanksgiving Sides Box (Oct 31; Nov 2: open to any Saturday through Nov 21, latest = THANKS_DATE): sides for a table of 6-8. */
   {id:"thanks",name:"Thanksgiving Sides Box",price:95,until:"2026-11-20T21:00:00",wt:"~20 lb · sides for a table of 6–8",desc:"Everything for the sides, shopped fresh Sat 11/21, five days before the big meal. Roots, squash and apples keep for weeks; cook the greens first.",pick:"Thanksgiving · Sat 11/21 only",
    makes:"Sides for 6–8 with leftovers: mash, sweet potatoes, squash, sprouts, greens, stuffing veg and a crisp · ≈ $13 a guest",
@@ -1291,16 +1300,16 @@ const BOXES=[
    has:["2 lb crisp apples (about 6): the sweet crunch","Snacking roots: carrots, radishes or turnips, whatever's crispest","Fresh-pressed cider: the soda-run swap","A jar of pickles or dilly beans, or a snack bag of dried blueberries (say which in Notes)","Tell me your go-to junk in Notes and I'll lean the box that way"],
    veg:["2 lb crisp apples (about 6): the sweet crunch","Snacking roots: carrots, radishes or turnips, whatever's crispest","Fresh-pressed cider: the soda-run swap","A jar of pickles or dilly beans, or a snack bag of dried blueberries (say which in Notes)","Tell me your go-to junk in Notes and I'll lean the box that way"]},
   /* The Easy Two (Nov 13): small-household tier for empty nesters who don't cook much (first built for one customer at /p/susan/easy/). One card in the Boxes list with a size picker (TIERS list:true). Draft prices, about 13–15% under buying each item; confirm margins after a market run. */
-  {id:"easy1",name:"The Easy Two · Breakfast & snacks",price:47,wt:"No cooking · a few days for two",desc:"No cooking at all. Toast, fruit, cheese.",pick:"New · Small households",
-   makes:"About 7 breakfasts plus 6 fruit snacks, a few days for two · ≈ $3.60 a serving",
+  {id:"easy1",name:"The Easy Two · Breakfast & snacks",price:54,wt:"No cooking · a few days for two",desc:"No cooking at all. Toast, fruit, cheese.",pick:"New · Small households",
+   makes:"About 7 breakfasts plus 6 fruit snacks, a few days for two · ≈ $4.15 a serving",
    has:["Apples & pears, about 6","Sourdough loaf (freezes well)","Fresh goat cheese, or local tofu","A jar of jam or apple butter"]},
-  {id:"easy2",name:"The Easy Two · Plus easy lunches",price:59,wt:"One thing in the oven · about a week for two",desc:"Breakfast & snacks, plus salads and one thing in the oven.",pick:"New · Small households",
-   makes:"About 7 breakfasts, 6 snacks and 3–4 easy lunches for two · ≈ $3.50 a serving",
+  {id:"easy2",name:"The Easy Two · Plus easy lunches",price:68,wt:"One thing in the oven · about a week for two",desc:"Breakfast & snacks, plus salads and one thing in the oven.",pick:"New · Small households",
+   makes:"About 7 breakfasts, 6 snacks and 3–4 easy lunches for two · ≈ $4 a serving",
    has:["Apples & pears, about 6","Sourdough loaf (freezes well)","Fresh goat cheese, or local tofu","A jar of jam or apple butter","Washed salad greens or microgreens","One delicata squash"],
    recipe:"The only cooking: slice the delicata, oil, salt, 25 min at 425"},
-  {id:"easy3",name:"The Easy Two · The good stuff",price:92,wt:"A few treats for the week · for two",desc:"Plus easy lunches, with cheese, cider and a pastry.",pick:"New · Small households",
-   makes:"All of Plus easy lunches, plus about 8 cheese snacks, 8 cups of cider and a pastry · ≈ $2.70 a serving",
-   has:["Apples & pears, about 6","Sourdough loaf (freezes well)","Fresh goat cheese, or local tofu","A jar of jam or apple butter","Washed salad greens or microgreens","One delicata squash","A wedge of cave-aged cheddar","A jug of fresh-pressed cider","A fresh pastry"],
+  {id:"easy3",name:"The Easy Two · The good stuff",price:104,wt:"A few treats for the week · for two",desc:"Plus easy lunches, with cheese, cider and a pastry.",pick:"New · Small households",
+   makes:"All of Plus easy lunches, plus about 8 cheese snacks, 8 cups of cider and a pastry · ≈ $3.05 a serving",
+   has:["Apples & pears, about 6","Sourdough loaf (freezes well)","Fresh goat cheese, or local tofu","A jar of jam or apple butter","Washed salad greens or microgreens","One delicata squash","A wedge of aged farmstead cheese","A jug of fresh-pressed cider","A fresh pastry"],
    recipe:"The only cooking: slice the delicata, oil, salt, 25 min at 425"},
   /* I Don't Cook Box (Oct 27): ready-to-eat market items, no stove needed. Starting price guess; confirm after a market run. */
   {id:"nocook",name:"I Don't Cook Box",price:75,wt:"About a week of no-cook eating for one",desc:"Nothing to cook. Ready-to-eat market finds: bread, cheese, something savory, a ferment, fruit and a spread.",pick:"New · No cooking",
@@ -1343,7 +1352,7 @@ const ITEMS={
     /* Dec 9: full menu back for the winter market, per the Avondale vendor research (claude/posted-up-avondale-vendor-*): items re-added under their existing tracker column names. */
     {id:"everyday",nm:"Everyday cut, about 1 lb",ds:"e.g. pork chops, stew meat, chicken thighs",p:24,sv:"About 3–4 portions · ≈ $7 a portion"},
     {id:"steak",nm:"Steak night, 10–12 oz",ds:"e.g. sirloin, strip or Delmonico",p:38,sv:"A steak dinner for two · ≈ $19 a plate"},
-    {id:"cured",nm:"Smoked & cured",ds:"e.g. salami, summer sausage, smoked ham",p:18,sv:"About 6–8 snack servings · ≈ $2.50 a serving"},
+    {id:"cured",nm:"Smoked & cured",ds:"e.g. salami, summer sausage, smoked ham",p:23,sv:"About 6–8 snack servings · ≈ $3.30 a serving"},
     {id:"ground",nm:"Ground meat, 1 lb",ds:"e.g. grass-fed beef or pastured pork",p:17,sv:"About 4 portions (4 burgers) · ≈ $4.25 a portion"},
     /* Chicken (Nov 9): link-only for now (only:"p-joey"); draft price from pasture-raised direct prices ($7.50–12.50/lb thighs, ~$10.50–17/lb breasts). Confirm cost at the meat stand before it goes on the public menu. */
     {id:"chicken",nm:"Pasture-raised chicken, about 1.5 lb",ds:"e.g. thighs, breasts or drumsticks, whatever the stand has",p:20,only:"p-joey",sv:"About 4 portions of 6 oz · ≈ $5 a portion"},
@@ -1359,7 +1368,7 @@ const ITEMS={
     {id:"quesokit",nm:"Quesadilla Kit",ds:"Heirloom corn tortillas from a SW Michigan tortilleria, a farmstead melting cheese, sweet potatoes, onions and last peppers to fill, and a jar of fresh salsa",p:55,sv:"About 8 quesadillas: 4 meals for two · ≈ $6.90 a quesadilla"},
     {id:"gcheesekit",nm:"Grilled Cheese Kit",ds:"A sourdough loaf, a wedge of cave-aged cheddar, and crisp apples or pears to slice inside · save about $4 vs. buying separately · add butter below for the pan",p:38,sv:"About 6 sandwiches: 3 lunches for two · ≈ $6.35 a sandwich",until:"2026-12-01T00:00:00-06:00"},
     {id:"chevre",nm:"Fresh goat cheese",ds:"e.g. herbed chèvre, or feta with herbs in oil",p:14,sv:"About 4–8 servings of 1 oz on toast, salads or eggs · ≈ $2–3.50 a serving"},
-    {id:"aged",nm:"Aged farmstead cheese",ds:"Wedge · e.g. a goat or cow tomme from a farmstead creamery",p:20,sv:"About 6–8 servings of 1 oz · ≈ $2.85 a serving"},
+    {id:"aged",nm:"Aged farmstead cheese",ds:"Wedge · e.g. a goat or cow tomme from a farmstead creamery",p:17,sv:"About 6–8 servings of 1 oz · ≈ $2.45 a serving"},
     {id:"cheddar",nm:"Cave-aged cheddar",ds:"Wedge · from an Illinois dairy farm",p:22,sv:"About 8 snack servings of 1 oz · ≈ $2.75 a serving",until:"2026-12-01T00:00:00-06:00"},
   ],
   specialty:[
@@ -1372,10 +1381,10 @@ const ITEMS={
     {id:"maple",nm:"Maple syrup",ds:"Pint",p:19,sv:"About 16 servings of 2 tablespoons · ≈ $1.20 a serving"},
     /* Grains (Oct 30): local family grain farm, stone-ground. Shares a mill with wheat: not gluten-free. */
     {id:"grits2",nm:"Heirloom grits, 2 lb",ds:"Stone-ground from a family grain farm · try them with eggs and greens",p:10,sv:"About 8 servings · ≈ $1.25 a serving"},
-    {id:"oats2",nm:"Rolled oats, 2 lb",ds:"Stone-ground from a family grain farm · milled alongside wheat, not gluten-free",p:10,sv:"About 20 bowls · 50¢ a bowl"},
-    {id:"mix",nm:"Pancake or cornbread mix",ds:"Bag · e.g. oat pancake, heirloom cornbread · just add egg and milk",p:8,sv:"One batch: about 4 pancake breakfasts for two, or 8 cornbread squares · ≈ $1 a serving"},
-    {id:"honey",nm:"Raw honey",ds:"Jar, about 1 lb",p:21,sv:"About 20 servings of a tablespoon · ≈ $1.05 a serving"},
-    {id:"broth",nm:"Bone broth",ds:"Quart, frozen or jarred",p:15,sv:"About 4 mugs or a pot of soup · ≈ $3.75 a cup"},
+    {id:"oats2",nm:"Rolled oats, 2 lb",ds:"Old-fashioned rolled oats · milled alongside wheat, not gluten-free",p:10,sv:"About 20 bowls · 50¢ a bowl"},
+    {id:"mix",nm:"Pancake or cornbread mix",ds:"Bag · e.g. buttermilk pancake or cornbread · just add egg and milk",p:9,sv:"One batch: about 4 pancake breakfasts for two, or 8 cornbread squares · ≈ $1.15 a serving"},
+    {id:"honey",nm:"Raw honey",ds:"Jar, about 1 lb",p:25,sv:"About 20 servings of a tablespoon · ≈ $1.25 a serving"},
+    {id:"broth",nm:"Bone broth",ds:"Quart, frozen or jarred",p:21,sv:"About 4 mugs or a pot of soup · ≈ $5.25 a cup"},
     {id:"butter",nm:"Grass-fed butter",ds:"1 lb (4 sticks)",p:13,sv:"1 lb = about 32 tablespoons: weeks of toast and pans · ≈ 40¢ a tablespoon"},
     {id:"preserves",nm:"Jams & pickles",ds:"Jar · e.g. cherry lavender or peach jalapeño jam, apple butter, dilly beans, giardiniera, sauerkraut or kimchi",p:13,sv:"About 15–20 spoonfuls a jar · ≈ 75¢ a serving"},
   ]
@@ -1435,6 +1444,7 @@ function promoSpend(c){if(!c)return;try{const u=JSON.parse(localStorage.getItem(
 {let p=(new URLSearchParams(location.search).get("promo")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");try{if(!p)p=sessionStorage.getItem("pu-promo")||""}catch(e){}if(PROMOS[p]){state.promo=p;try{sessionStorage.setItem("pu-promo",p)}catch(e){}}}
 {let g=new URLSearchParams(location.search).get("gift")||"";try{if(!g)g=sessionStorage.getItem("pu-gift")||""}catch(e){}const p=puGift(g);if(p){state.gift=p.code;try{sessionStorage.setItem("pu-gift",p.code)}catch(e){}}}
 {const a=document.getElementById("cfShopGo");if(a)a.href="/core-four/?s="+(SRC_TAG||"site")}
+{const a=document.getElementById("ncShopGo");if(a)a.href="/core-four/?s="+(SRC_TAG||"site")+"#nocook"}
 {const a=document.getElementById("gfShopGo");if(a)a.href="/gift/?s="+(SRC_TAG||"site")} /* Dec 3: gift card menu item (/gift/). */
 {const a=document.getElementById("heroCF"),b=document.getElementById("heroGF");if(a)a.href="/core-four/?s="+(SRC_TAG||"site");if(b)b.href="/gift/?s="+(SRC_TAG||"site")} /* Dec 4: Core Four + gift card lead the home hero. */
 
@@ -2380,10 +2390,12 @@ const SPLASH_ON=false; /* Oct 31: replaced by the diet splash below. Flip to tru
   if(tg&&sp2&&ha&&how){tg.after(sp2);sp2.after(ha);ha.after(how)}
   const adn=document.getElementById("addons");if(adn&&sp2)sp2.after(adn)})();
 /* Add-on rows (Dec 8): "Good with any box" + "Or go premium", same items and prices as the Dec 12 posts. One tap adds one; the cart bar updates. */
-(function(){const rows={adBasic:["eggs","sour","butter","cider","broth","honey"],adPrem:["sausage","everyday","ground","aged","chevre","pastry"]};
+(function(){const rows={adBasic:["eggs","sour","butter","cider","broth","honey"],adPrem:["sausage","everyday","ground","aged","chevre","pastry"],adDairy:["butter","chevre","aged","eggs"],adSwap:["salad","eggs","dryfruit","alliums","cured","chevre"]};
+  /* Dec 9 (Malik): Short Chain Swaps = this year's big recall categories (no brands) next to the market version. Labels only; same one-tap add. */
+  const SWAP={salad:"Instead of bagged shredded lettuce",eggs:"Instead of supermarket eggs",dryfruit:"Instead of big-brand frozen berries",alliums:"Instead of peeled garlic in a tub",cured:"Instead of packaged deli meat",chevre:"Instead of tub ricotta or cottage cheese"};
   for(const [box,ids] of Object.entries(rows)){const g=document.getElementById(box);if(!g)continue;
     for(const id of ids){const it=ALL.find(x=>x.id===id&&itemLive(x));if(!it)continue;
-      const b=el("button",{type:"button",class:"ad-i"},el("span",{class:"ad-n"},it.nm),el("span",{class:"ad-p"},"$"+it.p),el("span",{class:"ad-a"},state.qty[id]?"Added ✓":"+ Add"));
+      const b=el("button",{type:"button",class:"ad-i"},...(box==="adSwap"&&SWAP[id]?[el("span",{class:"ad-x"},SWAP[id])]:[]),el("span",{class:"ad-n"},it.nm),el("span",{class:"ad-p"},"$"+it.p),el("span",{class:"ad-a"},state.qty[id]?"Added ✓":"+ Add"));
       b.addEventListener("click",()=>{state.qty[id]=(state.qty[id]||0)+1;if(window.puCart)puCart();renderItems();renderTicket();b.querySelector(".ad-a").textContent="Added ✓ ("+state.qty[id]+")";b.classList.add("on")});
       g.append(b)}}
 })();
