@@ -422,6 +422,7 @@ html,body{background:var(--cream)}
 <div class="top"><div><b id="ordH">Your Core Four Box</b><span><span id="ordDay"></span> · <span id="ordLeft"></span></span></div><button type="button" class="obtn x" id="ordX" aria-label="Close">×</button></div>
 <div id="ordForm">
 <p class="giftbar" id="giftBar" hidden></p>
+<p class="giftbar" id="promoBar" hidden></p>
 <div><p class="lbl">Box</p><div class="chips" id="cBox"></div></div>
 <div id="meatRow" style="margin-top:14px" hidden><p class="lbl">Protein</p><div class="chips" id="cMeat"></div></div>
 <div id="addRow" style="margin-top:14px"><p class="lbl">Add more of one (optional)</p><div class="chips two-up" id="cAdd"></div></div>
@@ -544,8 +545,18 @@ try{if(!GIFT_RAW)GIFT_RAW=sessionStorage.getItem('pu-gift')||'';}catch(e){}
 var GIFT=puGift(GIFT_RAW);try{if(GIFT)sessionStorage.setItem('pu-gift',GIFT.code);}catch(e){}
 function giftUsed(){try{return JSON.parse(localStorage.getItem('pu-giftused')||'{}')[GIFT.code]||0;}catch(e){return 0;}}
 function giftBal(){return GIFT?Math.max(0,GIFT.amt-giftUsed()):0;}
-function giftCredit(){return o.box?Math.min(total(),giftBal()):0;}
-function due(){return total()-giftCredit();}
+function giftCredit(){return o.box?Math.min(net(),giftBal()):0;}
+/* Promo codes (Dec 9): same list and first-order rule as index.html (pu-promo, pu-promoused, no earlier pu-cart). 10% off the whole box order, delivery included. */
+var PROMOS={COMMUNITYDINING:{pct:10,nm:'Community Dining'}};
+var PROMO=(Q.get('promo')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');try{if(!PROMO)PROMO=sessionStorage.getItem('pu-promo')||'';}catch(e){}
+if(!PROMOS[PROMO])PROMO='';else try{sessionStorage.setItem('pu-promo',PROMO);}catch(e){}
+var PROMO_PRIOR=(function(){try{return !!localStorage.getItem('pu-cart');}catch(e){return false;}})();
+function promoUsed(){try{return JSON.parse(localStorage.getItem('pu-promoused')||'[]').indexOf(PROMO)>-1;}catch(e){return false;}}
+function promoOK(){return !!PROMO&&!PROMO_PRIOR&&!promoUsed();}
+function promoOff(){return o.box&&promoOK()?Math.round(total()*PROMOS[PROMO].pct/100):0;}
+function net(){return total()-promoOff();}
+function promoSpend(){if(!promoOK())return;try{var u=JSON.parse(localStorage.getItem('pu-promoused')||'[]');u.push(PROMO);localStorage.setItem('pu-promoused',JSON.stringify(u));}catch(e){}}
+function due(){return net()-giftCredit();}
 function giftSpend(n){if(!GIFT||!n)return;try{var u=JSON.parse(localStorage.getItem('pu-giftused')||'{}');u[GIFT.code]=(u[GIFT.code]||0)+n;localStorage.setItem('pu-giftused',JSON.stringify(u));}catch(e){}}
 var ord=document.getElementById('ord'),$=function(id){return document.getElementById(id);};
 function closed(){sync();return !DATE;}
@@ -574,7 +585,8 @@ var cp=$('cPick');cp.innerHTML='';PICK.forEach(function(p){cp.appendChild(chip(p
 var cd=$('cDel');cd.innerHTML='';DEL.forEach(function(p){cd.appendChild(chip(p[0],p[1],p[2],o.where===p[0],setWhere));});
 $('addrRow').hidden=!isDel();
 var g=$('oGo');g.disabled=o.busy||closed();
-g.textContent=closed()?'Orders closed':full()?'Join the waitlist':o.busy?'Placing your order…':GIFT&&o.box&&giftCredit()?(due()?'Place order & pay $'+due()+' (gift card takes $'+giftCredit()+')':'Place order · your gift card covers it'):('Place order & pay $'+total()+(isDel()?(o.quoting?' (checking miles…)':' (incl. $'+feeNow()+' delivery)'):''));
+g.textContent=closed()?'Orders closed':full()?'Join the waitlist':o.busy?'Placing your order…':GIFT&&o.box&&giftCredit()?(due()?'Place order & pay $'+due()+' (gift card takes $'+giftCredit()+')':'Place order · your gift card covers it'):('Place order & pay $'+net()+(isDel()?(o.quoting?' (checking miles…)':' (incl. $'+feeNow()+' delivery)'):''));
+var pb=$('promoBar');if(PROMO){pb.hidden=false;pb.textContent=promoOK()?'\uD83C\uDF89 '+PROMOS[PROMO].nm+': '+PROMOS[PROMO].pct+'% off your first order'+(promoOff()?', $'+promoOff()+' off this one.':'.'):PROMO+' is for a first order, and this phone has ordered with us before. Think that\u2019s wrong? Email info@postedupproduce.org.';}
 var gb=$('giftBar');if(GIFT_RAW){gb.hidden=false;var left=giftBal()-giftCredit();gb.textContent=!GIFT?'We couldn\u2019t read that gift code. Check it against your card, or email info@postedupproduce.org.':!giftBal()?'\uD83C\uDF81 Gift card '+GIFT.code+' looks used up on this phone. Think that\u2019s wrong? Email info@postedupproduce.org.':'\uD83C\uDF81 $'+GIFT.amt+' gift card '+GIFT.code+': '+(o.box?'$'+giftCredit()+' off this order'+(left>0?', $'+left+' stays on the card':'')+'.':'$'+giftBal()+' to spend.');}}
 function setProt(v){o.meat=v==='meat';o.tofu=v==='tofu';render();}
 function setWhere(v){o.where=v;$('whyWhere').hidden=true;try{localStorage.setItem('pu-stop',v);}catch(e){}render();if(isDel()){$('oAddr').focus();quote();}}
@@ -601,7 +613,7 @@ function payload(id){var items={};items[BOX[o.box].nm]=1;if(meatOn())items['Add-
 var area=isDel()?p[1].replace('Near ',''):p[1];
 return {orderNo:id,received:new Date().toISOString(),pickupDate:DATE,name:$('oName').value.trim(),phone:$('oPhone').value.trim(),email:'',
 fulfillment:(isDel()?'Delivery from ':'Meet-up: ')+area,address:isDel()?$('oAddr').value.trim():'',style:"Shopper's Choice",ifUnavailable:'Swap OK',
-notes:['[Core Four]',GIFT&&giftCredit()?'[GIFT '+GIFT.code+': $'+GIFT.amt+' card, uses $'+giftCredit()+', leaves $'+(giftBal()-giftCredit())+' per this phone, check it is paid]':'',meatOn()?'[MEAT: swap eggs for '+(MEAT[o.box]/8)+' lb ground meat or sausage]':'',tofuOn()?'[TOFU: swap eggs for '+(MEAT[o.box]/8)+' block(s) tofu]':'',addTotal()?'[ADD: '+Object.keys(ADD).filter(function(k){return o.add[k];}).map(function(k){return 'extra '+k;}).join(', ')+']':'',$('oNote').value.trim(),isDel()?(o.mi>0?'[MILES: '+o.mi+' mi one way, $'+o.fee+' delivery]':'[MILES: not mapped, charged $8, check the address and text any difference]'):'',SRC?'[via '+SRC+']':''].filter(Boolean).join(' '),items:items,deliveryFee:feeNow(),total:GIFT?due():total(),
+notes:['[Core Four]',promoOff()?'[PROMO '+PROMO+' first order: −$'+promoOff()+']':'',GIFT&&giftCredit()?'[GIFT '+GIFT.code+': $'+GIFT.amt+' card, uses $'+giftCredit()+', leaves $'+(giftBal()-giftCredit())+' per this phone, check it is paid]':'',meatOn()?'[MEAT: swap eggs for '+(MEAT[o.box]/8)+' lb ground meat or sausage]':'',tofuOn()?'[TOFU: swap eggs for '+(MEAT[o.box]/8)+' block(s) tofu]':'',addTotal()?'[ADD: '+Object.keys(ADD).filter(function(k){return o.add[k];}).map(function(k){return 'extra '+k;}).join(', ')+']':'',$('oNote').value.trim(),isDel()?(o.mi>0?'[MILES: '+o.mi+' mi one way, $'+o.fee+' delivery]':'[MILES: not mapped, charged $8, check the address and text any difference]'):'',SRC?'[via '+SRC+']':''].filter(Boolean).join(' '),items:items,deliveryFee:feeNow(),total:due(),
 logoVote:'',voteReward:'',voteComment:'',voteDiscount:0,founder:'',founderDiscount:0,earlyDrop:'',waitlist:full()?'Yes':''};}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
 async function payLink(no){for(var i=0;i<4;i++){try{var r=await fetch(ENDPOINT+'?q=pay&o='+encodeURIComponent(no));var j=await r.json();if(j.ok&&j.url)return j.url;}catch(e){}await wait(1500);}return '';}
@@ -620,7 +632,7 @@ o.busy=true;render();
 try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});}
 catch(e){o.busy=false;render();var w=$('whyWho');w.textContent='That didn\'t go through. Check your signal and tap again, or email info@postedupproduce.org.';w.hidden=false;return;}
 if(waitlisted){o.busy=false;done(id,amt,true,'');return;}
-giftSpend(gUse);
+giftSpend(gUse);promoSpend();
 if(GIFT&&!amt){o.busy=false;done(id,0,false,'');return;}
 var url=await payLink(id);o.busy=false;done(id,amt,false,url);
 if(url)location.href=url;
