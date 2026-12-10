@@ -152,7 +152,8 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
   var g=document.getElementById("pu-gate");if(!g)return;
   if(Date.now()>=Date.parse("2026-12-04T21:00:00-06:00")){ /* Dec 4: switch at the Dec 5 cutoff (Fri 9 PM), not Sat midnight */
     document.getElementById("puGateK").textContent="FULL MENU BACK · EVERY SATURDAY";
-    document.getElementById("puGateP").textContent="Our full menu and the Core Four Box, every Saturday through Mar 20. Order by Friday 9 PM.";
+    document.getElementById("puGateP").textContent="Boxes from $32, plus eggs, meat, bread and cheese, every Saturday through Mar 20. Order by Friday 9 PM.";
+    var g4=g.querySelector(".g-4");if(g4){g4.setAttribute("aria-label","Boxes, eggs, meat and bread");g4.innerHTML="<span>Boxes</span><span>Eggs</span><span>Meat</span><span>Bread</span>"} /* Dec 9: winter chips match the Dec 12 posts */
     g.setAttribute("data-full","1"); /* Dec 8: full menu leads, Core Four second */
   }
   var de=document.documentElement,prev=de.style.overflow;
