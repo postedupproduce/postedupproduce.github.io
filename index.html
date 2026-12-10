@@ -919,6 +919,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
     <div class="hauls">
       <figure><img src="/img/haul-vegan.jpg" width="1000" height="750" loading="lazy" alt="A Vegan Box laid out on a picnic table: oyster mushrooms, local tofu, a green squash, sweet potatoes, onions, garlic, pears and apples, greens, microgreens and a frosted pastry."><figcaption><b>The Vegan Box</b>Mushrooms, local tofu, squash, sweet potatoes, apples, greens and a pastry.</figcaption></figure>
       <figure><img src="/img/haul-byo.jpg" width="1000" height="750" loading="lazy" alt="A build-your-own order on a kitchen table: sourdough loaf, peppers, apples, sweet potatoes, potatoes, red and yellow onions, eggs, microgreens, garlic and butter."><figcaption><b>Build your own</b>Sourdough, eggs, butter, apples, peppers, sweet potatoes, onions and microgreens.</figcaption></figure>
+      <figure><img src="/img/haul-eggs.jpg" width="1000" height="750" loading="lazy" alt="A white bowl of scrambled farm eggs with green peppers and a pile of microgreens, a fork, and a slice of golden market pastry."><figcaption><b>From a customer's kitchen</b>Saturday's farm eggs scrambled with microgreens, and a market pastry on the side.</figcaption></figure>
     </div>
   </section>
 
@@ -2570,6 +2571,7 @@ const PHOTO_REWARDS=[["Pastry","Fresh pastry"],["Hot sauce","Small-batch hot sau
   for(const ad of ads)if(PROTEIN_BOXES.includes(ad)||ALL.some(i=>i.id===ad&&itemLive(i))){state.qty[ad]=1;addOk=true}
   if(addOk&&window.puCart)puCart();
 })();
+(function(){const s=document.getElementById("swaps");if(!s)return;const o=()=>{if(location.hash==="#swaps"){s.open=true;setTimeout(()=>s.scrollIntoView({block:"start"}),60)}};o();addEventListener("hashchange",o)})(); /* Dec 9: /#swaps opens Short Chain Swaps (link for the recall post). */
 (function(){const d=document.getElementById("diet");if(!d)return;if(new URLSearchParams(location.search).has("diet")||location.hash==="#diet")d.open=true;addEventListener("hashchange",()=>{if(location.hash==="#diet")d.open=true})})();
 /* Saved cart (Nov 1, uxdesign.cc review): picks survive a reload or a later visit on this phone for 7 days (pu-draft); cleared once the order is placed. */
 (function(){
