@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Court Side No-Cook Box · Posted Up Produce</title>
-<meta name="claude:search" content="Draft landing page for a basketball game-day snack box from a Chicago farmers market shopping service. A team, league or tournament group picks one of three tiers and requests a count of no-cook boxes (apples, cheese, cured sticks, bread, cookies) for a drop at their gym. Sage-green, mobile-first, with a request form and a partner panel showing proposed terms.">
+<title>The DeNard Box · Posted Up Produce</title>
+<meta name="claude:search" content="Draft landing page for The DeNard Box, a basketball snack box from a Chicago farmers market shopping service. A team, league or tournament group picks one of three tiers and requests a count of no-cook boxes (apples, cheese, cured sticks, bread, cookies) for a drop at their gym. Sage-green, mobile-first, with a request form and a partner panel showing proposed terms.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-/* DRAFT (Dec 11, 2026), not live, not linked. Court Side No-Cook Box: a pre-order, pre-paid group box for basketball teams, leagues and
+/* Unlinked, noindex (Dec 11, 2026). The DeNard Box (was Court Side No-Cook Box): a pre-order, pre-paid group box for basketball teams, leagues and
    tournament families, sold through a partner who shares the link. Built from the /farmshare/ draft pattern.
    Public-content rule: no vendor, market, street, partner or personal names on the page.
-   Sends type "feedback" (Feedback tab; message starts "COURT SIDE BOX REQUEST"), default tag "courtside".
+   Sends type "feedback" (Feedback tab; message starts "DENARD BOX REQUEST"), default tag "denard".
    ?s=partner-<tag> shows the "For the partner" panel (proposed terms). Prices are DRAFT: set from a real stand price-walk first. */
 :root{--bg:#EEF1E6;--panel:#FBFCF7;--ink:#1F2A22;--muted:#56604F;--line:#D4DBC6;--ox:#24392C;--sage:#2F6A48;--hoop:#C8641E;
   --body:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -76,13 +76,13 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 </head>
 <body>
 <main>
-  <p class="eb"><a href="/?s=courtside" id="home">Posted Up Produce <span class="beta">Beta</span></a><span>Chicago</span></p>
+  <p class="eb"><a href="/?s=denard" id="home">Posted Up Produce <span class="beta">Beta</span></a><span>Chicago</span></p>
 
   <section class="partner" id="partner" hidden aria-labelledby="pHi">
-    <p class="k">For the partner · 1-minute read</p>
+    <p class="k">For DeNard Bros · 1-minute read</p>
     <h2 id="pHi">What this page does</h2>
     <ul>
-      <li><b>Your people request a count</b> for an event. You share one link.</li>
+      <li><b>Your people request a count</b> for a run, camp or showcase. You share one link.</li>
       <li><b>We shop it fresh at market</b>, pack it and drop it at one spot. Everything is paid ahead.</li>
       <li><b>You earn $3 on every box in any tier</b>, paid after the handoff. It comes out of the sale, never on top of the price.</li>
     </ul>
@@ -98,9 +98,9 @@ footer{font-size:13px;color:var(--muted);text-align:center}
   </section>
 
   <section>
-    <p class="k">Run night, camp or game day · no cooking</p>
-    <h1>Court Side No-Cook Box.</h1>
-    <p class="lede">A grab-and-eat box for the gym, the bench and the long tournament day. Shopped at the farmers market and dropped where your event is.</p>
+    <p class="k">DeNard Bros · run night, camp or game day</p>
+    <h1>The DeNard Box.</h1>
+    <p class="lede">A no-cook, grab-and-eat box built for DeNard Bros runs, camps and showcases. Shopped at the farmers market and dropped where your event is.</p>
     <p class="note">For coaches, parents, fans and the people running the event. Built for groups, so the whole crew's snacks come in one handoff. Want to cover boxes for players who can't? Say so in the form.</p>
   </section>
 
@@ -173,7 +173,7 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 </main>
 <script>
 {
-var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"courtside";
+var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"denard";
 document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(src));
 if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;}
 var f=document.getElementById("sv"),err=document.getElementById("err");
@@ -190,7 +190,7 @@ f.addEventListener("submit",function(e){
   if(!wh){err.textContent="Add the game day and where to drop it.";document.getElementById("wh").focus();return}
   if(!name){err.textContent="Add your first name.";document.getElementById("nm").focus();return}
   if(!ct){err.textContent="Add a mobile or email so we can text your quote.";document.getElementById("ct").focus();return}
-  var message=["COURT SIDE BOX REQUEST","Group: "+g,"Tier: "+t,"Boxes: "+n,"When/where: "+wh,"Reach: "+ct,nt&&"Notes: "+nt,"Source: "+src].filter(Boolean).join(" · ");
+  var message=["DENARD BOX REQUEST","Group: "+g,"Tier: "+t,"Boxes: "+n,"When/where: "+wh,"Reach: "+ct,nt&&"Notes: "+nt,"Source: "+src].filter(Boolean).join(" · ");
   var body={type:"feedback",name:name,contact:"",message:message,times:"",hp:f.querySelector('input[name="website"]').value};
   var btn=f.querySelector(".cta");btn.disabled=true;btn.textContent="Sending…";
   fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(){
