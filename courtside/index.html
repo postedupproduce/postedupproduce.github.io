@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Court Side No-Cook Box · Posted Up Produce</title>
+<meta name="claude:search" content="Draft landing page for a basketball game-day snack box from a Chicago farmers market shopping service. A team, league or tournament group picks one of three tiers and requests a count of no-cook boxes (apples, cheese, cured sticks, bread, cookies) for a drop at their gym. Sage-green, mobile-first, with a request form and a partner panel showing proposed terms.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* DRAFT (Dec 11, 2026), not live, not linked. Court Side No-Cook Box: a pre-order, pre-paid group box for basketball teams, leagues and
+   tournament families, sold through a partner who shares the link. Built from the /farmshare/ draft pattern.
+   Public-content rule: no vendor, market, street, partner or personal names on the page.
+   Sends type "feedback" (Feedback tab; message starts "COURT SIDE BOX REQUEST"), default tag "courtside".
+   ?s=partner-<tag> shows the "For the partner" panel (proposed terms). Prices are DRAFT: set from a real stand price-walk first. */
+:root{--bg:#EEF1E6;--panel:#FBFCF7;--ink:#1F2A22;--muted:#56604F;--line:#D4DBC6;--ox:#24392C;--sage:#2F6A48;--hoop:#C8641E;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --slab:"Rockwell","Roboto Slab","Clarendon","Georgia",serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141A15;--panel:#1E2620;--ink:#EEF1E6;--muted:#B5BEAC;--line:#334036;--ox:#8CC79F;--sage:#8CC79F;--hoop:#F0A064}
+  .chips input:checked+span,.cta{color:#141A15!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body)}
+a{color:var(--sage)}
+:focus-visible{outline:3px solid var(--ox);outline-offset:3px}
+main{max-width:480px;margin:0 auto;padding:14px 18px 60px;display:flex;flex-direction:column;gap:14px}
+.eb{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;letter-spacing:.04em;min-height:32px}
+.eb a{color:var(--ink);text-decoration:none}
+.eb .beta{border:1.5px solid currentColor;border-radius:999px;padding:0 8px;margin-left:4px}
+.k{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hoop);margin:0}
+h1{font-family:var(--slab);font-weight:800;font-size:clamp(40px,12vw,56px);line-height:1;margin:4px 0 0;letter-spacing:-.01em}
+.lede{margin:10px 0 0;font-size:18px}
+.note,.small{color:var(--muted);font-size:15px;margin:8px 0 0}
+.small{font-size:14px;margin:0}
+.grp{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.grp h2{font-family:var(--slab);font-size:24px;line-height:1.1;margin:0}
+.box{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.box li{display:flex;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.box li:last-child{border:0;padding:0}
+.box b{min-width:96px;font-size:16px}
+.tier{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.tier.pick{border-color:var(--hoop);border-width:2.5px;background:var(--panel)}
+.tier .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tier h3{font-family:var(--slab);font-size:21px;margin:0}
+.tier .pr{font-family:var(--slab);font-size:30px;line-height:1;white-space:nowrap}
+.tier .tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--hoop)}
+.tier p{margin:0;font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:st}
+.steps>li{counter-increment:st;position:relative;padding:12px 12px 12px 52px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);font-size:16px}
+.steps>li::before{content:counter(st);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ox);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:15px}
+.steps b{display:block;font-size:17px;margin-bottom:2px}
+form.grp label.q{font-weight:700;font-size:16px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px;min-height:40px;cursor:pointer}
+.chips input:checked+span{background:var(--ox);border-color:var(--ox);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--ox);outline-offset:2px}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.cta{display:block;width:100%;text-align:center;font:inherit;font-weight:800;font-size:18px;padding:15px;border:0;border-radius:14px;background:var(--ox);color:#fff;cursor:pointer}
+.cta:disabled{opacity:.6}
+.err{color:#B3261E;font-weight:700;margin:0;min-height:1em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.partner{background:#24392C;color:#EEF1E6;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.partner[hidden]{display:none}
+.partner .k{color:#F3D58A}
+.partner h2{font-family:var(--slab);font-size:clamp(28px,9vw,38px);line-height:1;margin:0}
+.partner ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.partner h3{font-family:var(--slab);font-size:19px;margin:8px 0 0;color:#F3D58A}
+.partner p{margin:0}
+.sig{font-size:14px;opacity:.75;text-align:right}
+footer{font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <p class="eb"><a href="/?s=courtside" id="home">Posted Up Produce <span class="beta">Beta</span></a><span>Chicago</span></p>
+
+  <section class="partner" id="partner" hidden aria-labelledby="pHi">
+    <p class="k">For the partner · 1-minute read</p>
+    <h2 id="pHi">What this page does</h2>
+    <ul>
+      <li><b>Your people request a count</b> for an event. You share one link.</li>
+      <li><b>We shop it fresh at market</b>, pack it and drop it at one spot. Everything is paid ahead.</li>
+      <li><b>You earn $3 on every box in any tier</b>, paid after the handoff. It comes out of the sale, never on top of the price.</li>
+    </ul>
+    <h3>Proposed terms (draft)</h3>
+    <ul>
+      <li>Three tiers: $15 / $25 / $38 a box. 10-box minimum across tiers, request by Thursday 9 PM</li>
+      <li>We shop Saturday and drop at one spot: weekend events same day, weeknight runs within the week</li>
+      <li>Delivery fee added past 3 miles</li>
+      <li>Try one weekend first, then decide together whether to keep it</li>
+    </ul>
+    <p class="small" style="color:#C9D3C0">Prices are not final until we price-walk the stands. Your name goes on this page only with your OK.</p>
+    <p class="sig">Posted Up team</p>
+  </section>
+
+  <section>
+    <p class="k">Run night, camp or game day · no cooking</p>
+    <h1>Court Side No-Cook Box.</h1>
+    <p class="lede">A grab-and-eat box for the gym, the bench and the long tournament day. Shopped at the farmers market and dropped where your event is.</p>
+    <p class="note">For coaches, parents, fans and the people running the event. Built for groups, so the whole crew's snacks come in one handoff. Want to cover boxes for players who can't? Say so in the form.</p>
+  </section>
+
+  <section class="grp" aria-labelledby="in">
+    <p class="k" id="in">Pick your tier</p>
+    <div class="tier">
+      <div class="hd"><h3>Warm-Up</h3><span class="pr">$15</span></div>
+      <p>1 apple, a cheese snack pack and a big cookie. Light, for the bench and the ride home.</p>
+    </div>
+    <div class="tier pick">
+      <span class="tag">Most teams pick this</span>
+      <div class="hd"><h3>Game Day</h3><span class="pr">$25</span></div>
+      <p>2 market apples, a cheese wedge, cured snack sticks, a bagel or small sourdough loaf and a cookie. A real meal with no cooking.</p>
+    </div>
+    <div class="tier">
+      <div class="hd"><h3>Double Header</h3><span class="pr">$38</span></div>
+      <p>For all-day tournaments. 3 apples, 2 cheeses, snack sticks plus a salami, a bagel and a small loaf, and 2 cookies.</p>
+    </div>
+    <p class="small">Draft prices. Mix tiers in one order if you like. Picked by us at market, so exact items change with the week. Bread is for same-day drops; midweek drops get a shelf-stable swap. If something isn't there, we swap it for something equal or better.</p>
+  </section>
+
+  <section aria-labelledby="how">
+    <p class="k" id="how">How it works</p>
+    <ol class="steps">
+      <li><b>Tell us your count.</b> Ten boxes or more, by Thursday 9 PM before the market day we shop.</li>
+      <li><b>We quote and you prepay.</b> We text you the total. Pay by Zelle or Apple Cash by 9 PM Friday.</li>
+      <li><b>We shop and drop.</b> We shop at Saturday market and bring it to one spot you pick: your Saturday event, or your next weeknight run.</li>
+    </ol>
+  </section>
+
+  <form class="grp" id="sv" novalidate>
+    <p class="k">Request a count</p>
+    <h2>Get a quote</h2>
+
+    <label class="q" for="grpn">Team or group</label>
+    <input type="text" id="grpn" maxlength="60">
+
+    <label class="q" id="lT">Which tier?</label>
+    <div class="chips" role="radiogroup" aria-labelledby="lT">
+      <label><input type="radio" name="t" value="Warm-Up $15"><span>Warm-Up $15</span></label>
+      <label><input type="radio" name="t" value="Game Day $25"><span>Game Day $25</span></label>
+      <label><input type="radio" name="t" value="Double Header $38"><span>Double Header $38</span></label>
+      <label><input type="radio" name="t" value="Mix"><span>A mix (say so in notes)</span></label>
+    </div>
+
+    <label class="q" id="lN">How many boxes?</label>
+    <div class="chips" role="radiogroup" aria-labelledby="lN">
+      <label><input type="radio" name="n" value="10-15"><span>10–15</span></label>
+      <label><input type="radio" name="n" value="16-25"><span>16–25</span></label>
+      <label><input type="radio" name="n" value="26+"><span>26+</span></label>
+    </div>
+
+    <label class="q" for="wh">Event date and where to drop it</label>
+    <input type="text" id="wh" maxlength="120" placeholder="Thu Jan 15 run night at…">
+
+    <label class="q" for="nm">Your first name</label>
+    <input type="text" id="nm" autocomplete="given-name" maxlength="40">
+    <label class="q" for="ct">Mobile or email</label>
+    <input type="text" id="ct" autocomplete="tel" inputmode="email" maxlength="80">
+    <label class="q" for="nt">Allergies or anything else <span class="small">(optional)</span></label>
+    <textarea id="nt" maxlength="300" placeholder="Nut-free, no pork, want to cover boxes for players…"></textarea>
+    <label class="hp" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
+
+    <p class="err" id="err" role="alert"></p>
+    <button class="cta" type="submit">Request a quote</button>
+    <p class="small">Nothing to pay yet. We text you a quote, and your order is confirmed when payment arrives.</p>
+  </form>
+
+  <footer>Posted Up Produce · 123 Footprint, LLC · <a href="/terms/">Terms</a></footer>
+</main>
+<script>
+{
+var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"courtside";
+document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(src));
+if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;}
+var f=document.getElementById("sv"),err=document.getElementById("err");
+function one(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:""}
+var ENDPOINT="https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTkIhhopX4wNvm7paZhqg4fpmlYm4zsMj11yKGvInZTD/exec";
+/* Type "feedback" like /join and /farmshare: a new type would land in All Orders as a fake order. */
+f.addEventListener("submit",function(e){
+  e.preventDefault();err.textContent="";
+  var g=document.getElementById("grpn").value.trim(),n=one("n"),t=one("t"),wh=document.getElementById("wh").value.trim(),
+      name=document.getElementById("nm").value.trim(),ct=document.getElementById("ct").value.trim(),nt=document.getElementById("nt").value.trim().replace(/\s+/g," ");
+  if(!g){err.textContent="Add your team or group name.";document.getElementById("grpn").focus();return}
+  if(!t){err.textContent="Pick a tier.";document.getElementById("lT").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(!n){err.textContent="Pick how many boxes.";return}
+  if(!wh){err.textContent="Add the game day and where to drop it.";document.getElementById("wh").focus();return}
+  if(!name){err.textContent="Add your first name.";document.getElementById("nm").focus();return}
+  if(!ct){err.textContent="Add a mobile or email so we can text your quote.";document.getElementById("ct").focus();return}
+  var message=["COURT SIDE BOX REQUEST","Group: "+g,"Tier: "+t,"Boxes: "+n,"When/where: "+wh,"Reach: "+ct,nt&&"Notes: "+nt,"Source: "+src].filter(Boolean).join(" · ");
+  var body={type:"feedback",name:name,contact:"",message:message,times:"",hp:f.querySelector('input[name="website"]').value};
+  var btn=f.querySelector(".cta");btn.disabled=true;btn.textContent="Sending…";
+  fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(){
+    var h=document.createElement("h2");h.textContent="Got it, "+name+".";
+    var p=document.createElement("p");p.textContent="We'll text you a quote for "+n+" "+t+" boxes. Nothing is charged until you confirm.";
+    f.replaceChildren(h,p);h.setAttribute("tabindex","-1");h.focus();
+  }).catch(function(){btn.disabled=false;btn.textContent="Try again";err.textContent="That didn't go through. Try again, or email info@postedupproduce.org."});
+});
+}
+</script>
+</body>
+</html>
