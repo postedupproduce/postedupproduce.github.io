@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The DeNard Box · Posted Up Produce</title>
-<meta name="claude:search" content="Draft landing page for The DeNard Box, a basketball snack box from a Chicago farmers market shopping service. A team, league or tournament group picks one of three tiers and requests a count of no-cook boxes (apples, cheese, cured sticks, bread, cookies) for a drop at their gym. Sage-green, mobile-first, with a request form and a partner panel showing proposed terms.">
+<meta name="claude:search" content="Landing page for The DeNard Box, a no-cook farmers market snack box for basketball runs, camps and tournaments. A team or fan picks one of three tiers, can sponsor boxes for young players, and requests a quote for one drop at the gym. Sage-green, mobile-first, with a partner panel of proposed terms.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-/* Unlinked, noindex (Dec 11, 2026). The DeNard Box (was Court Side No-Cook Box): a pre-order, pre-paid group box for basketball teams, leagues and
-   tournament families, sold through a partner who shares the link. Built from the /farmshare/ draft pattern.
-   Public-content rule: no vendor, market, street, partner or personal names on the page.
+/* Unlinked, noindex (Dec 11, 2026). The DeNard Box: a pre-order, pre-paid group box for DeNard Bros runs, camps and tournaments,
+   plus "sponsor a player" boxes. Partner name used at Malik's request, pending the partner's OK. No vendor, market or personal names.
    Sends type "feedback" (Feedback tab; message starts "DENARD BOX REQUEST"), default tag "denard".
-   ?s=partner-<tag> shows the "For the partner" panel (proposed terms). Prices are DRAFT: set from a real stand price-walk first. */
+   ?s=partner-<tag> shows the "For DeNard Bros" panel (how we'd partner + proposed terms). Prices are DRAFT until a real stand price-walk. */
 :root{--bg:#EEF1E6;--panel:#FBFCF7;--ink:#1F2A22;--muted:#56604F;--line:#D4DBC6;--ox:#24392C;--sage:#2F6A48;--hoop:#C8641E;
   --body:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --slab:"Rockwell","Roboto Slab","Clarendon","Georgia",serif}
@@ -29,120 +28,157 @@ main{max-width:480px;margin:0 auto;padding:14px 18px 60px;display:flex;flex-dire
 .eb a{color:var(--ink);text-decoration:none}
 .eb .beta{border:1.5px solid currentColor;border-radius:999px;padding:0 8px;margin-left:4px}
 .k{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hoop);margin:0}
-h1{font-family:var(--slab);font-weight:800;font-size:clamp(40px,12vw,56px);line-height:1;margin:4px 0 0;letter-spacing:-.01em}
+h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-height:1;margin:4px 0 0;letter-spacing:-.01em}
 .lede{margin:10px 0 0;font-size:18px}
-.note,.small{color:var(--muted);font-size:15px;margin:8px 0 0}
-.small{font-size:14px;margin:0}
+.note{color:var(--muted);font-size:15px;margin:8px 0 0}
+.small{color:var(--muted);font-size:14px;margin:0}
 .grp{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .grp h2{font-family:var(--slab);font-size:24px;line-height:1.1;margin:0}
-.box{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.box li{display:flex;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:8px}
-.box li:last-child{border:0;padding:0}
-.box b{min-width:96px;font-size:16px}
-.tier{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
-.tier.pick{border-color:var(--hoop);border-width:2.5px;background:var(--panel)}
-.tier .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.tier h3{font-family:var(--slab);font-size:21px;margin:0}
-.tier .pr{font-family:var(--slab);font-size:30px;line-height:1;white-space:nowrap}
-.tier .tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--hoop)}
-.tier p{margin:0;font-size:15px}
-.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:st}
-.steps>li{counter-increment:st;position:relative;padding:12px 12px 12px 52px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);font-size:16px}
-.steps>li::before{content:counter(st);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ox);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:15px}
-.steps b{display:block;font-size:17px;margin-bottom:2px}
-form.grp label.q{font-weight:700;font-size:16px;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{position:relative}
-.chips input{position:absolute;opacity:0}
-.chips span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px;min-height:40px;cursor:pointer}
-.chips input:checked+span{background:var(--ox);border-color:var(--ox);color:#fff}
-.chips input:focus-visible+span{outline:3px solid var(--ox);outline-offset:2px}
-input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-textarea{min-height:76px;resize:vertical}
-.cta{display:block;width:100%;text-align:center;font:inherit;font-weight:800;font-size:18px;padding:15px;border:0;border-radius:14px;background:var(--ox);color:#fff;cursor:pointer}
-.cta:disabled{opacity:.6}
-.err{color:#B3261E;font-weight:700;margin:0;min-height:1em}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.partner{background:#24392C;color:#EEF1E6;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;font-size:16px}
-.partner[hidden]{display:none}
-.partner .k{color:#F3D58A}
-.partner h2{font-family:var(--slab);font-size:clamp(28px,9vw,38px);line-height:1;margin:0}
-.partner ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.partner h3{font-family:var(--slab);font-size:19px;margin:8px 0 0;color:#F3D58A}
-.partner p{margin:0}
-.sig{font-size:14px;opacity:.75;text-align:right}
-footer{font-size:13px;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
 <main>
   <p class="eb"><a href="/?s=denard" id="home">Posted Up Produce <span class="beta">Beta</span></a><span>Chicago</span></p>
 
+  <style>
+  .partner{background:#24392C;color:#EEF1E6;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;font-size:16px}
+  .partner[hidden]{display:none}
+  .partner .k{color:#F3D58A}
+  .partner h2{font-family:var(--slab);font-size:clamp(28px,9vw,38px);line-height:1;margin:0}
+  .partner ol,.partner ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+  .partner h3{font-family:var(--slab);font-size:19px;margin:8px 0 0;color:#F3D58A}
+  .partner p{margin:0}
+  .partner .small{color:#C9D3C0}
+  .sig{font-size:14px;opacity:.75;text-align:right}
+  </style>
   <section class="partner" id="partner" hidden aria-labelledby="pHi">
-    <p class="k">For DeNard Bros · 1-minute read</p>
-    <h2 id="pHi">What this page does</h2>
+    <p class="k">For DeNard Bros · 2-minute read</p>
+    <h2 id="pHi">How we'd show up for your players</h2>
+    <ol>
+      <li><b>Sponsor-a-player boxes.</b> Parents, fans and local businesses buy boxes that go to young players at your camps and runs. You decide who gets them; we pack and drop them.</li>
+      <li><b>$3 from every box goes back to you,</b> for your youth programs, paid after each handoff. It comes out of our side, not on top of the price.</li>
+      <li><b>Real food at the gym.</b> Fruit, bread, cheese and protein from local farms and makers, so it's not just chips and sports drinks.</li>
+      <li><b>A market day for your players.</b> An idea: bring a small group shopping with us one Saturday morning. They meet the farmers and see where their food comes from. A food lesson that fits a mentoring program.</li>
+      <li><b>One drop, paid ahead, no work for you.</b> You share one link. We handle orders, payment, shopping, packing and the handoff.</li>
+    </ol>
+    <h3>When it fits your calendar</h3>
     <ul>
-      <li><b>Your people request a count</b> for a run, camp or showcase. You share one link.</li>
-      <li><b>We shop it fresh at market</b>, pack it and drop it at one spot. Everything is paid ahead.</li>
-      <li><b>You earn $3 on every box in any tier</b>, paid after the handoff. It comes out of the sale, never on top of the price.</li>
+      <li><b>Now through March:</b> one winter test at a workout, camp or showcase. We shop Saturday and drop within the week.</li>
+      <li><b>Summer Pro Runs:</b> the farmers market runs Wednesdays too, so we can shop Wednesday and drop Thursday night, a day fresh.</li>
+      <li><b>Tournaments:</b> pre-sold team and fan boxes, dropped by day. Selling at a table on site needs an event food permit first, so we'd plan that together.</li>
     </ul>
     <h3>Proposed terms (draft)</h3>
     <ul>
-      <li>Three tiers: $15 / $25 / $38 a box. 10-box minimum across tiers, request by Thursday 9 PM</li>
-      <li>We shop Saturday and drop at one spot: weekend events same day, weeknight runs within the week</li>
-      <li>Delivery fee added past 3 miles</li>
-      <li>Try one weekend first, then decide together whether to keep it</li>
+      <li>Player Fuel $15, Run Night $25, Tournament Weekend $38 a box</li>
+      <li>10-box minimum per drop, any mix of tiers and sponsored boxes</li>
+      <li>Request by Thursday 9 PM; prepay by Friday 9 PM; delivery fee past 3 miles</li>
+      <li>Try one event first, then decide together whether to keep it</li>
     </ul>
-    <p class="small" style="color:#C9D3C0">Prices are not final until we price-walk the stands. Your name goes on this page only with your OK.</p>
+    <p class="small">Prices aren't final until we price the stands. Your name stays on this page only with your OK, and nothing here is shared until you've seen it.</p>
     <p class="sig">Posted Up team</p>
   </section>
 
-  <section>
-    <p class="k">DeNard Bros · run night, camp or game day</p>
+  <section class="hero">
+    <p class="k">DeNard Bros · runs, camps, tournaments</p>
     <h1>The DeNard Box.</h1>
-    <p class="lede">A no-cook, grab-and-eat box built for DeNard Bros runs, camps and showcases. Shopped at the farmers market and dropped where your event is.</p>
-    <p class="note">For coaches, parents, fans and the people running the event. Built for groups, so the whole crew's snacks come in one handoff. Want to cover boxes for players who can't? Say so in the form.</p>
+    <p class="lede">Farmers market food for DeNard Bros runs, camps and tournaments. No cooking. Packed for the whole crew and dropped at the gym.</p>
+    <p class="note">Built for a basketball program that invests in young players on and off the court. Every order can cover boxes for players too.</p>
   </section>
 
+  <style>
+  .tier{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+  .tier.pick{border-color:var(--hoop);border-width:2.5px;background:var(--panel)}
+  .tier .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .tier h3{font-family:var(--slab);font-size:21px;margin:0}
+  .tier .pr{font-family:var(--slab);font-size:30px;line-height:1;white-space:nowrap}
+  .tier .tag{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--hoop)}
+  .tier p{margin:0;font-size:15px}
+  .tier .use{color:var(--muted);font-size:14px}
+  </style>
   <section class="grp" aria-labelledby="in">
-    <p class="k" id="in">Pick your tier</p>
+    <p class="k" id="in">Pick your box</p>
     <div class="tier">
-      <div class="hd"><h3>Warm-Up</h3><span class="pr">$15</span></div>
-      <p>1 apple, a cheese snack pack and a big cookie. Light, for the bench and the ride home.</p>
+      <div class="hd"><h3>Player Fuel</h3><span class="pr">$15</span></div>
+      <p>1 market apple, a cheese snack pack and a bagel.</p>
+      <p class="use">For players before or after a session. This is the box sponsors cover.</p>
     </div>
     <div class="tier pick">
-      <span class="tag">Most teams pick this</span>
-      <div class="hd"><h3>Game Day</h3><span class="pr">$25</span></div>
-      <p>2 market apples, a cheese wedge, cured snack sticks, a bagel or small sourdough loaf and a cookie. A real meal with no cooking.</p>
+      <span class="tag">Most crews pick this</span>
+      <div class="hd"><h3>Run Night</h3><span class="pr">$25</span></div>
+      <p>2 apples, a cheese wedge, cured snack sticks, a bagel or small sourdough loaf and a big cookie.</p>
+      <p class="use">A real dinner in the stands for coaches, parents and fans.</p>
     </div>
     <div class="tier">
-      <div class="hd"><h3>Double Header</h3><span class="pr">$38</span></div>
-      <p>For all-day tournaments. 3 apples, 2 cheeses, snack sticks plus a salami, a bagel and a small loaf, and 2 cookies.</p>
+      <div class="hd"><h3>Tournament Weekend</h3><span class="pr">$38</span></div>
+      <p>3 apples, 2 cheeses, snack sticks plus a salami, a bagel and a small loaf, and 2 cookies.</p>
+      <p class="use">For the all-day, back-to-back-games crowd.</p>
     </div>
-    <p class="small">Draft prices. Mix tiers in one order if you like. Picked by us at market, so exact items change with the week. Bread is for same-day drops; midweek drops get a shelf-stable swap. If something isn't there, we swap it for something equal or better.</p>
+    <p class="small">Draft prices. Fruit for quick energy, bread for the long haul, cheese and meat to refuel after. We pick at market, so items change with the week, and we swap anything missing for something equal or better.</p>
   </section>
 
+  <style>
+  .spons{border:2.5px solid var(--hoop);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--panel)}
+  .spons h2{font-family:var(--slab);font-size:26px;line-height:1.05;margin:0}
+  .spons p{margin:0}
+  </style>
+  <section class="spons" aria-labelledby="sp">
+    <p class="k">Make it count</p>
+    <h2 id="sp">Sponsor a player.</h2>
+    <p>$15 covers a Player Fuel box for a young player at a DeNard Bros camp or run. DeNard Bros picks who gets them; we pack and drop them with the rest of the order.</p>
+    <p class="small">Add sponsored boxes to your order, or sponsor on their own. Ten or more sponsored boxes make a drop by themselves.</p>
+  </section>
+
+  <style>
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:st}
+  .steps>li{counter-increment:st;position:relative;padding:12px 12px 12px 52px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);font-size:16px}
+  .steps>li::before{content:counter(st);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ox);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:15px}
+  .steps b{display:block;font-size:17px;margin-bottom:2px}
+  </style>
   <section aria-labelledby="how">
     <p class="k" id="how">How it works</p>
     <ol class="steps">
-      <li><b>Tell us your count.</b> Ten boxes or more, by Thursday 9 PM before the market day we shop.</li>
+      <li><b>Tell us your count.</b> Ten boxes or more, any mix, by Thursday 9 PM before the market day we shop.</li>
       <li><b>We quote and you prepay.</b> We text you the total. Pay by Zelle or Apple Cash by 9 PM Friday.</li>
-      <li><b>We shop and drop.</b> We shop at Saturday market and bring it to one spot you pick: your Saturday event, or your next weeknight run.</li>
+      <li><b>We shop and drop.</b> We shop at the farmers market and bring everything to one spot you pick. Bread goes on same-day drops; for a later weeknight run we swap in something that keeps.</li>
     </ol>
+    <p class="note">Good to know: keep the cheese cool if the event runs long. We skip nuts when you ask, but market bakers' kitchens aren't nut-free.</p>
   </section>
 
+  <style>
+  form.grp label.q{font-weight:700;font-size:16px;margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{position:relative}
+  .chips input{position:absolute;opacity:0}
+  .chips span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px;min-height:40px;cursor:pointer}
+  .chips input:checked+span{background:var(--ox);border-color:var(--ox);color:#fff}
+  .chips input:focus-visible+span{outline:3px solid var(--ox);outline-offset:2px}
+  input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+  textarea{min-height:76px;resize:vertical}
+  .cta{display:block;width:100%;text-align:center;font:inherit;font-weight:800;font-size:18px;padding:15px;border:0;border-radius:14px;background:var(--ox);color:#fff;cursor:pointer}
+  .cta:disabled{opacity:.6}
+  .err{color:#B3261E;font-weight:700;margin:0;min-height:1em}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  footer{font-size:13px;color:var(--muted);text-align:center}
+  </style>
   <form class="grp" id="sv" novalidate>
     <p class="k">Request a count</p>
     <h2>Get a quote</h2>
 
-    <label class="q" for="grpn">Team or group</label>
+    <label class="q" id="lF">Who's it for?</label>
+    <div class="chips" role="radiogroup" aria-labelledby="lF">
+      <label><input type="radio" name="f" value="Our crew"><span>Our team or crew</span></label>
+      <label><input type="radio" name="f" value="Sponsor players"><span>Sponsor player boxes</span></label>
+      <label><input type="radio" name="f" value="Both"><span>Both</span></label>
+    </div>
+
+    <label class="q" for="grpn">Your team, group or business</label>
     <input type="text" id="grpn" maxlength="60">
 
-    <label class="q" id="lT">Which tier?</label>
+    <label class="q" id="lT">Which box?</label>
     <div class="chips" role="radiogroup" aria-labelledby="lT">
-      <label><input type="radio" name="t" value="Warm-Up $15"><span>Warm-Up $15</span></label>
-      <label><input type="radio" name="t" value="Game Day $25"><span>Game Day $25</span></label>
-      <label><input type="radio" name="t" value="Double Header $38"><span>Double Header $38</span></label>
+      <label><input type="radio" name="t" value="Player Fuel $15"><span>Player Fuel $15</span></label>
+      <label><input type="radio" name="t" value="Run Night $25"><span>Run Night $25</span></label>
+      <label><input type="radio" name="t" value="Tournament Weekend $38"><span>Tournament Weekend $38</span></label>
       <label><input type="radio" name="t" value="Mix"><span>A mix (say so in notes)</span></label>
     </div>
 
@@ -154,14 +190,14 @@ footer{font-size:13px;color:var(--muted);text-align:center}
     </div>
 
     <label class="q" for="wh">Event date and where to drop it</label>
-    <input type="text" id="wh" maxlength="120" placeholder="Thu Jan 15 run night at…">
+    <input type="text" id="wh" maxlength="120" placeholder="Sat Jan 17 camp at…">
 
     <label class="q" for="nm">Your first name</label>
     <input type="text" id="nm" autocomplete="given-name" maxlength="40">
     <label class="q" for="ct">Mobile or email</label>
     <input type="text" id="ct" autocomplete="tel" inputmode="email" maxlength="80">
     <label class="q" for="nt">Allergies or anything else <span class="small">(optional)</span></label>
-    <textarea id="nt" maxlength="300" placeholder="Nut-free, no pork, want to cover boxes for players…"></textarea>
+    <textarea id="nt" maxlength="300" placeholder="Nut-free, no pork, 10 sponsored + 6 Run Nights…"></textarea>
     <label class="hp" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
 
     <p class="err" id="err" role="alert"></p>
@@ -182,20 +218,21 @@ var ENDPOINT="https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTk
 /* Type "feedback" like /join and /farmshare: a new type would land in All Orders as a fake order. */
 f.addEventListener("submit",function(e){
   e.preventDefault();err.textContent="";
-  var g=document.getElementById("grpn").value.trim(),n=one("n"),t=one("t"),wh=document.getElementById("wh").value.trim(),
+  var fr=one("f"),g=document.getElementById("grpn").value.trim(),t=one("t"),n=one("n"),wh=document.getElementById("wh").value.trim(),
       name=document.getElementById("nm").value.trim(),ct=document.getElementById("ct").value.trim(),nt=document.getElementById("nt").value.trim().replace(/\s+/g," ");
-  if(!g){err.textContent="Add your team or group name.";document.getElementById("grpn").focus();return}
-  if(!t){err.textContent="Pick a tier.";document.getElementById("lT").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(!fr){err.textContent="Pick who it's for.";document.getElementById("lF").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(!g){err.textContent="Add your team, group or business.";document.getElementById("grpn").focus();return}
+  if(!t){err.textContent="Pick a box.";document.getElementById("lT").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(!n){err.textContent="Pick how many boxes.";return}
-  if(!wh){err.textContent="Add the game day and where to drop it.";document.getElementById("wh").focus();return}
+  if(!wh){err.textContent="Add the event date and where to drop it.";document.getElementById("wh").focus();return}
   if(!name){err.textContent="Add your first name.";document.getElementById("nm").focus();return}
   if(!ct){err.textContent="Add a mobile or email so we can text your quote.";document.getElementById("ct").focus();return}
-  var message=["DENARD BOX REQUEST","Group: "+g,"Tier: "+t,"Boxes: "+n,"When/where: "+wh,"Reach: "+ct,nt&&"Notes: "+nt,"Source: "+src].filter(Boolean).join(" · ");
+  var message=["DENARD BOX REQUEST","For: "+fr,"Group: "+g,"Box: "+t,"Boxes: "+n,"When/where: "+wh,"Reach: "+ct,nt&&"Notes: "+nt,"Source: "+src].filter(Boolean).join(" · ");
   var body={type:"feedback",name:name,contact:"",message:message,times:"",hp:f.querySelector('input[name="website"]').value};
   var btn=f.querySelector(".cta");btn.disabled=true;btn.textContent="Sending…";
   fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(){
     var h=document.createElement("h2");h.textContent="Got it, "+name+".";
-    var p=document.createElement("p");p.textContent="We'll text you a quote for "+n+" "+t+" boxes. Nothing is charged until you confirm.";
+    var p=document.createElement("p");p.textContent="We'll text you a quote for "+n+" boxes"+(fr==="Our crew"?"":", sponsored boxes included")+". Nothing is charged until you confirm.";
     f.replaceChildren(h,p);h.setAttribute("tabindex","-1");h.focus();
   }).catch(function(){btn.disabled=false;btn.textContent="Try again";err.textContent="That didn't go through. Try again, or email info@postedupproduce.org."});
 });
