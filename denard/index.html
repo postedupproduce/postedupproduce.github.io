@@ -76,6 +76,7 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   #ds .stat{font-size:15px;min-height:22px;font-weight:700}
   #ds .got{display:flex;gap:6px;justify-content:center;font-size:14px}
   #ds .got span{border:1.5px solid #4C6656;border-radius:999px;padding:2px 10px;opacity:.55}
+  #ds .got[hidden]{display:none}
   #ds .got span.on{opacity:1;border-color:#F3D58A;color:#F3D58A}
   #ds .shoot{font:inherit;font-weight:800;font-size:16px;background:#C8641E;color:#fff;border:0;border-radius:999px;padding:10px 26px;cursor:pointer}
   #ds .slo{font-size:15px;opacity:.85}
@@ -96,23 +97,21 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
       <canvas id="gc" width="340" height="200" aria-label="Mini game: shoot market food into the basket"></canvas>
       <div class="meter" aria-hidden="true"><div class="zone"></div><div class="pin" id="gPin"></div></div>
       <button class="shoot" type="button" id="gShoot">Shoot</button>
-      <p class="stat" id="gStat" aria-live="polite">Tap Shoot in the green. Make 3 to fill a Player Fuel box.</p>
-      <div class="got" aria-hidden="true"><span id="g0">🍎 apple</span><span id="g1">🥯 bagel</span><span id="g2">🧀 cheese</span></div>
+      <p class="stat" id="gStat" aria-live="polite">Hit the green. Make 3.</p>
+      <div class="got" aria-hidden="true" hidden><span id="g0"></span><span id="g1"></span><span id="g2"></span></div>
     </div>
-    <p class="k">Posted Up × DeNard Bros</p>
     <h2 id="dsH">Pick your play.</h2>
-    <p class="slo">From the market to the court.</p>
     <div class="opts">
-      <a class="o o1" id="dsMenu" href="/?promo=RNRTABLE&s=denard"><b>🛒 Shop the full menu</b><span>Your code RNRTABLE is already in. 20% off one order, whenever.</span></a>
-      <button class="o o2" type="button" id="dsPlan"><b>🏀 See the DeNard Box plan</b><span>The partnership, step by step. About 3 minutes.</span></button>
+      <a class="o o1" id="dsMenu" href="/?promo=RNRTABLE&s=denard"><b>🛒 Shop · 20% off</b></a>
+      <button class="o o2" type="button" id="dsPlan"><b>🏀 The DeNard Box plan</b></button>
     </div>
     <p class="runrow">No time? <button type="button" data-runit>Run it</button> <span class="runok" hidden>Got it. We'll DM you.</span></p>
   </div>
 
   <section class="partner" id="partner" hidden aria-labelledby="pHi">
     <p class="k">For DeNard Bros · start here</p>
-    <div class="tldr"><p><b>No time? Here's all of it:</b> we bring farmers market snack boxes to one of your events, players get sponsored boxes, you get $3 a box. <b>Tap Run it</b> (or reply "run it" to our DM) and we'll set up one test. That's it.</p>
-      <button class="runit" type="button" data-runit>🏀 Run it</button><span class="runok" hidden>Got it. We'll DM you to set up the test.</span></div>
+    <div class="tldr"><p><b>Short version:</b> market snack boxes at one of your events. $3 a box back to you.</p>
+      <button class="runit" type="button" data-runit>🏀 Run it</button><span class="runok" hidden>Got it. We'll DM you.</span></div>
     <h2 id="pHi">Here's what to do.</h2>
     <ol class="go">
       <li><b>Look it over (3 minutes).</b> This panel is just for you. Below it is the page your people would see.</li>
@@ -372,9 +371,9 @@ if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;
           var py=fly.y;fly.vy+=G*dt;fly.x+=fly.vx*dt;fly.y+=fly.vy*dt;fly.r+=fly.spin*dt;
           if(!fly.in&&!fly.miss&&fly.vy>0&&py<BY&&fly.y>=BY){if(Math.abs(fly.x-BX)<BW/2-8){fly.in=true;fly.vx*=.2}else if(Math.abs(fly.x-BX)<BW/2+6){fly.vx=-fly.vx*.5;fly.vy=-fly.vy*.4;fly.miss=true}}
           if(fly.in&&fly.y>BY+30){fly=null;made++;document.getElementById("g"+(made-1)).classList.add("on");
-            st.textContent=made<3?["Bucket. ","Cash. ","Swish. "][shots%3]+(3-made)+" to go.":"Box filled. That's a Player Fuel box, and what we'd bring to your run.";
+            st.textContent=made<3?["Bucket.","Cash.","Swish."][shots%3]:"Box filled 🏀";
             if(made>=3){stopped=true;document.getElementById("gShoot").hidden=true;document.querySelector("#ds .meter").style.visibility="hidden";document.getElementById("dsPlan").focus({preventScroll:true})}}
-          else if(fly&&!fly.in&&(fly.y>182||fly.x>W+30||fly.x<-30)){fly=null;st.textContent=pw<.38?"Short. Wait for the green.":"Long. Wait for the green."}}
+          else if(fly&&!fly.in&&(fly.y>182||fly.x>W+30||fly.x<-30)){fly=null;st.textContent=pw<.38?"Short.":"Long."}}
         draw();if(!ds.hidden)requestAnimationFrame(tick)}
       function shoot(){if(fly||made>=3)return;shots++;var v=V0*(.8+.4*pw);
         fly={x:SX,y:SY,vx:v*Math.cos(ANG),vy:-v*Math.sin(ANG),ch:ITEMS[made],r:0,spin:6,last:performance.now(),in:false,miss:false};st.textContent="…"}
