@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The DeNard Box · Posted Up Produce</title>
-<meta name="claude:search" content="Landing page for The DeNard Box, a no-cook farmers market snack box for basketball runs, camps and tournaments. A team or fan picks one of three tiers, can sponsor boxes for young players, and requests a quote for one drop at the gym. Sage-green, mobile-first, with a partner panel of proposed terms.">
+<title>The Denard Box · Posted Up Produce</title>
+<meta name="claude:search" content="Landing page for The Denard Box, a no-cook farmers market snack box for basketball runs, camps and tournaments. A team or fan picks one of three tiers, can sponsor boxes for young players, and requests a quote for one drop at the gym. Sage-green, mobile-first, with a partner panel of proposed terms.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
-/* Unlinked, noindex (Dec 11, 2026). The DeNard Box: a pre-order, pre-paid group box for DeNard Bros runs, camps and tournaments,
+/* Unlinked, noindex (Dec 11, 2026). The Denard Box: a pre-order, pre-paid group box for Denard Bros runs, camps and tournaments,
    plus "sponsor a player" boxes. Partner name used at Malik's request, pending the partner's OK. No vendor, market or personal names.
    Sends type "feedback" (Feedback tab; message starts "DENARD BOX REQUEST"), default tag "denard".
-   ?s=partner-<tag> shows the "For DeNard Bros" panel (how we'd partner + proposed terms). Prices are DRAFT until a real stand price-walk. */
+   ?s=partner-<tag> shows the "For Denard Bros" panel (how we'd partner + proposed terms). Prices are DRAFT until a real stand price-walk. */
 :root{--bg:#EEF1E6;--panel:#FBFCF7;--ink:#1F2A22;--muted:#56604F;--line:#D4DBC6;--ox:#24392C;--sage:#2F6A48;--hoop:#C8641E;
   --body:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --slab:"Rockwell","Roboto Slab","Clarendon","Georgia",serif}
@@ -113,6 +115,31 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   #ds .tk{display:inline-flex;animation:tk 28s linear infinite}
   #ds .tk span{padding-right:0}
   @keyframes tk{to{transform:translateX(-50%)}}
+  /* Denard Bros. branding (their IG: black, bold yellow condensed caps) with Posted Up flair (green, produce). */
+  #ds{background:#0B0B0B}
+  #ds .x{color:#F5C518}
+  #ds .lab{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0;color:#EEF1E6}
+  #ds .lab .pu{color:#8CC79F}
+  #ds .lab .db{color:#F5C518}
+  #ds .story h2{font-family:"Anton","Impact","AvenirNextCondensed-Heavy","Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;color:#F5C518;font-size:clamp(52px,16vw,72px);line-height:.95;margin:0}
+  #ds .rr{font-size:15px;color:#C9D3C0;margin:0 0 6px}
+  #ds .stk{background:#161616;color:#EEF1E6;border:2px solid #F5C518}
+  #ds a.stk{background:#F5C518;color:#0B0B0B;border-color:#F5C518}
+  #ds .stk b{font-family:"Anton","Impact","AvenirNextCondensed-Heavy","Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:22px}
+  #ds .stk small{opacity:.8}
+  #ds .tick{background:#2F6A48;border-top:0;color:#F5C518;font-weight:700}
+  #ds canvas{background:#161616}
+  #ds .meter{background:#262626}
+  #ds .meter .zone{background:#2F6A48}
+  #ds .meter .pin{background:#F5C518}
+  main #build{background:#0B0B0B}
+  main #build .k{color:#8CC79F}
+  main #build h2{font-family:"Anton","Impact","AvenirNextCondensed-Heavy","Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;color:#F5C518;font-size:clamp(36px,11vw,46px)}
+  main #build .chips span{background:#161616;border-color:#3A3A3A}
+  main #build .chips input:checked+span{background:#F5C518;border-color:#F5C518;color:#0B0B0B}
+  main #build textarea{background:#161616;border-color:#3A3A3A}
+  main #build .plan{background:#F5C518;color:#0B0B0B}
+  main #build .cta{background:#2F6A48}
   #ds .car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;width:100%;max-width:380px;padding:4px 2px;scrollbar-width:none;outline:none}
   #ds .car::-webkit-scrollbar{display:none}
   #ds .sl{flex:0 0 86%;min-width:0;scroll-snap-align:center;border:1.5px solid #4C6656;border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:14px;text-align:left;min-height:300px;justify-content:center}
@@ -133,10 +160,11 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   <div id="ds" hidden role="dialog" aria-modal="true" aria-labelledby="dsH">
     <button class="x" type="button" id="dsX" aria-label="Close">×</button>
     <div class="story">
-      <p class="lab">From our table at Rest + Recreation</p>
-      <h2 id="dsH">We pick, <span class="nw">you roll 🏀</span></h2>
+      <p class="lab"><span class="pu">🥬 Posted Up</span> × <span class="db">Denard Bros.</span></p>
+      <h2 id="dsH">We pick,<br>you roll.</h2>
+      <p class="rr">From our table at Rest + Recreation 🏀</p>
       <a class="stk" id="dsMenu" href="/?promo=RNRTABLE&s=denard#shop"><span>🛒</span><b>Full menu</b><small>20% off · code RNRTABLE, already in</small></a>
-      <button class="stk" type="button" id="dsBox"><span>🏀</span><b>The DeNard Box</b><small>snack boxes for your runs and camps</small></button>
+      <button class="stk" type="button" id="dsBox"><span>🏀</span><b>The Denard Box</b><small>snack boxes for your runs and camps</small></button>
       <button class="stk" type="button" id="dsBuild"><span>🤝</span><b>Partnership opportunities</b><small>build it with us · about 1 minute</small></button>
       <div class="links"><button class="more" type="button" id="gOpen">🏀 Take a shot</button></div>
       <div class="gamebox" id="gb" hidden>
@@ -151,7 +179,7 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   </div>
 
   <section class="partner" id="partner" hidden aria-labelledby="pHi">
-    <p class="k">For DeNard Bros · start here</p>
+    <p class="k">For Denard Bros · start here</p>
     <div class="tldr"><p><b>Short version:</b> market snack boxes at one of your events. $3 a box back to you.</p>
       <button class="runit" type="button" data-runit>🏀 Run it</button><span class="runok" hidden>Got it. We'll DM you.</span></div>
     <h2 id="pHi">Here's what to do.</h2>
@@ -161,7 +189,7 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
       <li><b>Pick one event to try it.</b> A workout, camp or showcase. Fill in the quote form at the bottom with your code.</li>
       <li><b>Share your link</b> with players' families, fans and sponsors once you're happy with it:<br><span class="lnk">postedupproduce.org/denard/</span></li>
     </ol>
-    <div class="code"><span>Your code</span><b>RNRTABLE</b><span>Just for you: 20% off one order, whenever you want. Use it on a DeNard Box drop or anything on our full menu.</span></div>
+    <div class="code"><span>Your code</span><b>RNRTABLE</b><span>Just for you: 20% off one order, whenever you want. Use it on a Denard Box drop or anything on our full menu.</span></div>
     <h3>What to expect</h3>
     <ul>
       <li>We text you a quote within a day of your request.</li>
@@ -213,7 +241,7 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   </style>
   <section class="build" id="build" hidden aria-labelledby="bH">
     <p class="k">Partnership opportunities</p>
-    <h2 id="bH" tabindex="-1">Let's build it together.</h2>
+    <h2 id="bH" tabindex="-1">Build it with us.</h2>
     <p class="small">Tap what fits. Your plan writes itself below. Nothing's final until we both say yes.</p>
 
     <p class="q" id="bq1">Where do we start?</p>
@@ -259,9 +287,9 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   </section>
 
   <section class="hero">
-    <p class="k">DeNard Bros · runs, camps, tournaments</p>
-    <h1>The DeNard Box.</h1>
-    <p class="lede">Farmers market food for DeNard Bros runs, camps and tournaments. No cooking. Packed for the whole crew and dropped at the gym.</p>
+    <p class="k">Denard Bros · runs, camps, tournaments</p>
+    <h1>The Denard Box.</h1>
+    <p class="lede">Farmers market food for Denard Bros runs, camps and tournaments. No cooking. Packed for the whole crew and dropped at the gym.</p>
     <p class="note">Built for a basketball program that invests in young players on and off the court. Every order can cover boxes for players too.</p>
   </section>
 
@@ -353,7 +381,7 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   <section class="spons" aria-labelledby="sp">
     <p class="k">Make it count</p>
     <h2 id="sp">Sponsor a player.</h2>
-    <p>$15 covers a Player Fuel box for a young player at a DeNard Bros camp or run. DeNard Bros picks who gets them; we pack and drop them with the rest of the order.</p>
+    <p>$15 covers a Player Fuel box for a young player at a Denard Bros camp or run. Denard Bros picks who gets them; we pack and drop them with the rest of the order.</p>
     <p class="small">Add sponsored boxes to your order, or sponsor on their own. Ten or more sponsored boxes make a drop by themselves.</p>
   </section>
 
@@ -483,7 +511,7 @@ if(CODES[promo]){document.getElementById("pc").value=promo;var pb=document.getEl
     if(!v("bw")){e.textContent="Pick where we start.";return}
     btn.disabled=true;btn.textContent="Sending…";
     fetch("https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTkIhhopX4wNvm7paZhqg4fpmlYm4zsMj11yKGvInZTD/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({type:"feedback",name:"DeNard Bros",contact:"",message:"DENARD PARTNER PLAN · "+plan()+" · Source: "+src,times:"",hp:""})})
+      body:JSON.stringify({type:"feedback",name:"Denard Bros",contact:"",message:"DENARD PARTNER PLAN · "+plan()+" · Source: "+src,times:"",hp:""})})
     .then(function(){btn.hidden=true;document.getElementById("bOk").hidden=false;document.getElementById("bOk").focus&&0})
     .catch(function(){btn.disabled=false;btn.textContent="Try again";e.textContent="That didn't go through. Try again, or DM us."})});
 })();
@@ -491,7 +519,7 @@ if(CODES[promo]){document.getElementById("pc").value=promo;var pb=document.getEl
 [].forEach.call(document.querySelectorAll("[data-runit]"),function(b){b.addEventListener("click",function(){
   if(b.disabled)return;b.disabled=true;
   fetch("https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTkIhhopX4wNvm7paZhqg4fpmlYm4zsMj11yKGvInZTD/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({type:"feedback",name:"DeNard Bros",contact:"",message:"DENARD RUN IT · Partner tapped Run it: set up one test event · Source: "+src,times:"",hp:""})})
+    body:JSON.stringify({type:"feedback",name:"Denard Bros",contact:"",message:"DENARD RUN IT · Partner tapped Run it: set up one test event · Source: "+src,times:"",hp:""})})
   .then(function(){[].forEach.call(document.querySelectorAll("[data-runit]"),function(x){x.hidden=true;x.nextElementSibling.hidden=false})})
   .catch(function(){b.disabled=false;b.textContent="Try again"});})});
     function startGame(){var cv=document.getElementById("gc"),cx=cv.getContext("2d"),W=340,H=200,dpr=Math.min(2,window.devicePixelRatio||1);
