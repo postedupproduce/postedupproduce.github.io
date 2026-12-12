@@ -150,6 +150,7 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
 <script>
 (function(){var GATE_ON=true;try{
   if(!GATE_ON)return;
+  if(location.hash==="#shop")return; /* Dec 11: a #shop deep link (e.g. the DeNard order button) goes straight to the menu, no gate. */
   try{if(sessionStorage.getItem("pu-gate"))return}catch(e){}
   var g=document.getElementById("pu-gate");if(!g)return;
   if(Date.now()>=Date.parse("2026-12-04T21:00:00-06:00")){ /* Dec 4: switch at the Dec 5 cutoff (Fri 9 PM), not Sat midnight */

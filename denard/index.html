@@ -67,7 +67,7 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   <style>
   #ds{position:fixed;inset:0;z-index:50;background:#1B2B21;color:#EEF1E6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 22px calc(24px + env(safe-area-inset-bottom));text-align:center}
   #ds[hidden]{display:none}
-  #ds{overflow-y:auto;justify-content:flex-start;padding-top:calc(44px + env(safe-area-inset-top))}
+  #ds{overflow-y:auto;justify-content:center;padding-top:calc(44px + env(safe-area-inset-top))}
   #ds .game{width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px;align-items:center}
   #ds canvas{width:100%;max-width:340px;height:auto;aspect-ratio:340/200;border-radius:16px;background:#22362A;touch-action:manipulation;cursor:pointer}
   #ds .meter{position:relative;width:100%;height:14px;border-radius:999px;background:#2E4637;overflow:hidden}
@@ -89,23 +89,29 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   #ds .o span{font-size:14px;opacity:.85}
   #ds .o1{background:#F3D58A;color:#1B2B21}
   #ds .o2{background:transparent;color:#EEF1E6}
+  #ds .card{width:100%;max-width:360px;border:1.5px solid #4C6656;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;text-align:left}
+  #ds .lab{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#F3D58A;margin:0}
+  #ds .big{font-size:19px;line-height:1.35;margin:0}
+  #ds .big b{color:#F3D58A;letter-spacing:.04em}
+  #ds .o{text-align:center;font-weight:800;font-size:18px}
+  #ds .o2l{font:inherit;font-size:15px;background:none;border:0;color:#EEF1E6;text-decoration:underline;cursor:pointer;padding:2px;align-self:flex-start;opacity:.85}
+  #ds .runok{font-weight:700;color:#F3D58A}
   #ds .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:none;border:0;color:#EEF1E6;font-size:28px;line-height:1;cursor:pointer;padding:6px}
   </style>
   <div id="ds" hidden role="dialog" aria-modal="true" aria-labelledby="dsH">
     <button class="x" type="button" id="dsX" aria-label="Close">×</button>
-    <div class="game">
-      <canvas id="gc" width="340" height="200" aria-label="Mini game: shoot market food into the basket"></canvas>
-      <div class="meter" aria-hidden="true"><div class="zone"></div><div class="pin" id="gPin"></div></div>
-      <button class="shoot" type="button" id="gShoot">Shoot</button>
-      <p class="stat" id="gStat" aria-live="polite">Hit the green. Make 3.</p>
-      <div class="got" aria-hidden="true" hidden><span id="g0"></span><span id="g1"></span><span id="g2"></span></div>
+    <h2 id="dsH">Good run today 🏀</h2>
+    <div class="card">
+      <p class="lab">Order anytime</p>
+      <p class="big">20% off with code <b>RNRTABLE</b></p>
+      <a class="o o1" id="dsMenu" href="/?promo=RNRTABLE&s=denard#shop">Order now</a>
     </div>
-    <h2 id="dsH">Pick your play.</h2>
-    <div class="opts">
-      <a class="o o1" id="dsMenu" href="/?promo=RNRTABLE&s=denard"><b>🛒 Shop · 20% off</b></a>
-      <button class="o o2" type="button" id="dsPlan"><b>🏀 The DeNard Box plan</b></button>
+    <div class="card">
+      <p class="lab">Partner with us</p>
+      <p class="big">Farmers market snack boxes at your events. $3 a box goes back to your program.</p>
+      <button class="o o1" type="button" data-runit>Run it</button><span class="runok" hidden>Got it. We'll DM you.</span>
+      <button class="o2l" type="button" id="dsPlan">See how it works</button>
     </div>
-    <p class="runrow">No time? <button type="button" data-runit>Run it</button> <span class="runok" hidden>Got it. We'll DM you.</span></p>
   </div>
 
   <section class="partner" id="partner" hidden aria-labelledby="pHi">
@@ -340,45 +346,12 @@ var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replac
 document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(src));
 if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;
   if(!location.hash){var ds=document.getElementById("ds");ds.hidden=false;document.documentElement.style.overflow="hidden";
-    document.getElementById("dsMenu").href="/?promo=RNRTABLE&s="+encodeURIComponent(src);
+    document.getElementById("dsMenu").href="/?promo=RNRTABLE&s="+encodeURIComponent(src)+"#shop";
     var shut=function(){ds.hidden=true;document.documentElement.style.overflow="";var h=document.getElementById("pHi");h.setAttribute("tabindex","-1");h.focus({preventScroll:true});window.scrollTo(0,0)};
     document.getElementById("dsPlan").addEventListener("click",shut);document.getElementById("dsX").addEventListener("click",shut);
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ds.hidden)shut()});
-    setTimeout(function(){document.getElementById("dsPlan").focus({preventScroll:true})},50);
-    /* Mini game: power meter; release in the green to drop the item in the basket. 3 makes = apple, bagel, cheese (Player Fuel). */
-    (function(){var cv=document.getElementById("gc"),cx=cv.getContext("2d"),W=340,H=200,dpr=Math.min(2,window.devicePixelRatio||1);
-      cv.width=W*dpr;cv.height=H*dpr;cx.scale(dpr,dpr);
-      var ITEMS=["🍎","🥯","🧀"],made=0,shots=0,fly=null,pin=document.getElementById("gPin"),st=document.getElementById("gStat"),t0=performance.now(),pw=0,stopped=false;
-      var BX=262,BY=118,BW=58,SX=44,SY=168,G=600,ANG=55*Math.PI/180,V0=418;
-      function basket(front){cx.save();
-        if(!front){cx.fillStyle="#5B3A1E";cx.beginPath();cx.ellipse(BX,BY,BW/2,6,0,0,Math.PI*2);cx.fill();cx.restore();return}
-        cx.fillStyle="#9A6531";cx.beginPath();cx.moveTo(BX-BW/2,BY);cx.lineTo(BX+BW/2,BY);cx.lineTo(BX+BW/2-8,BY+46);cx.lineTo(BX-BW/2+8,BY+46);cx.closePath();cx.fill();
-        cx.strokeStyle="#C88A4A";cx.lineWidth=1.5;for(var i=1;i<4;i++){var y=BY+i*11.5;cx.beginPath();cx.moveTo(BX-BW/2+i*2,y);cx.lineTo(BX+BW/2-i*2,y);cx.stroke()}
-        for(var j=-2;j<=2;j++){cx.beginPath();cx.moveTo(BX+j*11,BY);cx.lineTo(BX+j*9,BY+46);cx.stroke()}
-        cx.strokeStyle="#E0A867";cx.lineWidth=3;cx.beginPath();cx.ellipse(BX,BY,BW/2,6,0,0,Math.PI);cx.stroke();
-        cx.strokeStyle="#9A6531";cx.lineWidth=3;cx.beginPath();cx.arc(BX,BY-2,BW/2-4,Math.PI,0);cx.stroke();cx.restore()}
-      function item(x,y,ch,r){cx.save();cx.translate(x,y);cx.rotate(r||0);cx.font="30px serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(ch,0,0);cx.restore()}
-      function draw(){cx.clearRect(0,0,W,H);
-        cx.fillStyle="#2E4637";cx.fillRect(0,186,W,14);cx.strokeStyle="#F3D58A";cx.globalAlpha=.35;cx.lineWidth=2;cx.beginPath();cx.arc(SX,186,40,Math.PI,0);cx.stroke();cx.globalAlpha=1;
-        basket(false);
-        if(fly&&fly.in)item(fly.x,fly.y,fly.ch,fly.r);
-        basket(true);
-        if(fly&&!fly.in)item(fly.x,fly.y,fly.ch,fly.r);
-        if(!fly&&made<3)item(SX,SY,ITEMS[made],0);}
-      function tick(now){
-        if(!fly&&!stopped){pw=(Math.sin((now-t0)/520)+1)/2;pin.style.left="calc("+(pw*100)+"% - 2px)"}
-        if(fly){var dt=Math.min(.033,(now-fly.last)/1000);fly.last=now;
-          var py=fly.y;fly.vy+=G*dt;fly.x+=fly.vx*dt;fly.y+=fly.vy*dt;fly.r+=fly.spin*dt;
-          if(!fly.in&&!fly.miss&&fly.vy>0&&py<BY&&fly.y>=BY){if(Math.abs(fly.x-BX)<BW/2-8){fly.in=true;fly.vx*=.2}else if(Math.abs(fly.x-BX)<BW/2+6){fly.vx=-fly.vx*.5;fly.vy=-fly.vy*.4;fly.miss=true}}
-          if(fly.in&&fly.y>BY+30){fly=null;made++;document.getElementById("g"+(made-1)).classList.add("on");
-            st.textContent=made<3?["Bucket.","Cash.","Swish."][shots%3]:"Box filled 🏀";
-            if(made>=3){stopped=true;document.getElementById("gShoot").hidden=true;document.querySelector("#ds .meter").style.visibility="hidden";document.getElementById("dsPlan").focus({preventScroll:true})}}
-          else if(fly&&!fly.in&&(fly.y>182||fly.x>W+30||fly.x<-30)){fly=null;st.textContent=pw<.38?"Short.":"Long."}}
-        draw();if(!ds.hidden)requestAnimationFrame(tick)}
-      function shoot(){if(fly||made>=3)return;shots++;var v=V0*(.8+.4*pw);
-        fly={x:SX,y:SY,vx:v*Math.cos(ANG),vy:-v*Math.sin(ANG),ch:ITEMS[made],r:0,spin:6,last:performance.now(),in:false,miss:false};st.textContent="…"}
-      document.getElementById("gShoot").addEventListener("click",shoot);cv.addEventListener("click",shoot);
-      requestAnimationFrame(tick);})();}}
+    
+}}
 /* RNRTABLE: Aubery's personal code. 20% off one order (applied by hand in the quote); on / and /core-four/ it's in PROMOS (one use per phone). */
 var CODES={RNRTABLE:"20% off one order"};
 var promo=(new URLSearchParams(location.search).get("promo")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
