@@ -89,6 +89,13 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   #ds .o span{font-size:14px;opacity:.85}
   #ds .o1{background:#F3D58A;color:#1B2B21}
   #ds .o2{background:transparent;color:#EEF1E6}
+  #ds .story{width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px;align-items:stretch;text-align:left}
+  #ds .story h2{font-size:clamp(40px,12vw,52px);line-height:1;margin:0 0 10px}
+  #ds .stk{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;font:inherit;background:#F3D58A;color:#1B2B21;border:0;border-radius:18px;padding:16px 18px;text-decoration:none;cursor:pointer}
+  #ds .stk span{grid-row:span 2;font-size:26px}
+  #ds .stk b{font-size:20px}
+  #ds .stk small{font-size:14px;opacity:.75}
+  #ds .more{font:inherit;font-size:15px;background:none;border:0;color:#EEF1E6;opacity:.8;text-decoration:underline;cursor:pointer;align-self:center;padding:6px}
   #ds .car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;width:100%;max-width:380px;padding:4px 2px;scrollbar-width:none;outline:none}
   #ds .car::-webkit-scrollbar{display:none}
   #ds .sl{flex:0 0 86%;min-width:0;scroll-snap-align:center;border:1.5px solid #4C6656;border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:14px;text-align:left;min-height:300px;justify-content:center}
@@ -108,14 +115,13 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   </style>
   <div id="ds" hidden role="dialog" aria-modal="true" aria-labelledby="dsH">
     <button class="x" type="button" id="dsX" aria-label="Close">×</button>
-    <div class="car" id="car" tabindex="0" aria-roledescription="carousel" aria-label="Pick your play">
-      <div class="sl"><p class="lab">Posted Up × DeNard Bros</p><h2 id="dsH">Good run today 🏀</h2><p class="big">Swipe to pick your play.</p><button class="o o1 nx" type="button">Let's go →</button></div>
-      <div class="sl"><p class="lab">1 · Order anytime</p><p class="big">20% off, just for you.<br>Code <b>RNRTABLE</b> is already in.</p><a class="o o1" id="dsMenu" href="/?promo=RNRTABLE&s=denard#shop">Order now</a></div>
-      <div class="sl"><p class="lab">2 · Partner with us</p><p class="big">Farmers market snack boxes at your events. $3 a box back to your program.</p><button class="o o1" type="button" data-runit>Run it</button><span class="runok" hidden>Got it. We'll DM you.</span></div>
-      <div class="sl"><p class="lab">3 · How it'd work</p><p class="big">One test event. We shop, pack and drop. Fans can sponsor boxes for your players.</p><button class="o o1" type="button" id="dsPlan">See the full plan</button></div>
+    <div class="story">
+      <p class="lab">Posted Up × DeNard Bros</p>
+      <h2 id="dsH">Good run today 🏀</h2>
+      <a class="stk" id="dsMenu" href="/?promo=RNRTABLE&s=denard#shop"><span>🛒</span><b>Order · 20% off</b><small>code's already in</small></a>
+      <button class="stk" type="button" data-runit><span>🤝</span><b>Partner · Run it</b><small>$3 a box to your program</small></button><span class="runok" hidden>Got it. We'll DM you.</span>
+      <button class="more" type="button" id="dsPlan">How it works</button>
     </div>
-    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <a class="skip" id="dsSkip" href="/?promo=RNRTABLE&s=denard#shop">Skip, take me straight to the menu →</a>
   </div>
 
   <section class="partner" id="partner" hidden aria-labelledby="pHi">
@@ -351,14 +357,6 @@ document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(sr
 if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;
   if(!location.hash){var ds=document.getElementById("ds");ds.hidden=false;document.documentElement.style.overflow="hidden";
     document.getElementById("dsMenu").href="/?promo=RNRTABLE&s="+encodeURIComponent(src)+"#shop";
-    var car=document.getElementById("car"),sls=car.querySelectorAll(".sl"),dts=document.querySelectorAll("#dots i");
-    document.getElementById("dsSkip").href=document.getElementById("dsMenu").href;
-    function cur(){return Math.round(car.scrollLeft/(sls[1].offsetLeft-sls[0].offsetLeft))}
-    function go(i){i=Math.max(0,Math.min(sls.length-1,i));sls[i].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})}
-    function paint(){var c=cur();[].forEach.call(dts,function(d,i){d.classList.toggle("on",i===c)})}
-    car.addEventListener("scroll",paint,{passive:true});paint();
-    car.querySelector(".nx").addEventListener("click",function(){go(1)});
-    car.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();go(cur()+1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(cur()-1)}});
     var shut=function(){ds.hidden=true;document.documentElement.style.overflow="";var h=document.getElementById("pHi");h.setAttribute("tabindex","-1");h.focus({preventScroll:true});window.scrollTo(0,0)};
     document.getElementById("dsPlan").addEventListener("click",shut);document.getElementById("dsX").addEventListener("click",shut);
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ds.hidden)shut()});
