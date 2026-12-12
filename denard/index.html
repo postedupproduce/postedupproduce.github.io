@@ -65,9 +65,9 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
       <li><b>Look it over (3 minutes).</b> This panel is just for you. Below it is the page your people would see.</li>
       <li><b>Reply to our DM</b> with a yes, a no, or what you'd change: prices, box names, the $3, anything.</li>
       <li><b>Pick one event to try it.</b> A workout, camp or showcase. Fill in the quote form at the bottom with your code.</li>
-      <li><b>Share your link</b> with players' families, fans and sponsors once you're happy with it:<br><span class="lnk">postedupproduce.org/denard/?promo=RNRTABLE</span></li>
+      <li><b>Share your link</b> with players' families, fans and sponsors once you're happy with it:<br><span class="lnk">postedupproduce.org/denard/</span></li>
     </ol>
-    <div class="code"><span>Your code</span><b>RNRTABLE</b><span>10% off your first drop, and 10% off a first order from anyone you send to our regular Saturday boxes.</span></div>
+    <div class="code"><span>Your code</span><b>RNRTABLE</b><span>Just for you: 20% off one order, whenever you want. Use it on a DeNard Box drop or anything on our full menu.</span></div>
     <h3>What to expect</h3>
     <ul>
       <li>We text you a quote within a day of your request.</li>
@@ -287,8 +287,8 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
 var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"denard";
 document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(src));
 if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;}
-/* RNRTABLE: DeNard Bros code. 10% off the first drop (applied by hand in the quote); on / and /core-four/ it's a first-order code in PROMOS. */
-var CODES={RNRTABLE:"10% off your first drop"};
+/* RNRTABLE: Aubery's personal code. 20% off one order (applied by hand in the quote); on / and /core-four/ it's in PROMOS (one use per phone). */
+var CODES={RNRTABLE:"20% off one order"};
 var promo=(new URLSearchParams(location.search).get("promo")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 try{if(!promo)promo=sessionStorage.getItem("pu-promo")||""}catch(e){}
 if(CODES[promo]){document.getElementById("pc").value=promo;var pb=document.getElementById("pbar");pb.textContent="\uD83C\uDFC0 "+promo+": "+CODES[promo]+". It's already in your quote form.";pb.hidden=false;try{sessionStorage.setItem("pu-promo",promo)}catch(e){}}
