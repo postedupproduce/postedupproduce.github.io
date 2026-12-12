@@ -61,14 +61,18 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   <style>
   #ds{position:fixed;inset:0;z-index:50;background:#1B2B21;color:#EEF1E6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 22px calc(24px + env(safe-area-inset-bottom));text-align:center}
   #ds[hidden]{display:none}
-  #ds .court{position:relative;width:260px;height:190px}
-  #ds .hoop{position:absolute;right:0;top:0}
-  #ds .ball{position:absolute;left:0;top:0;transform:translate(192px,154px);width:34px;height:34px;animation:shot 1.6s cubic-bezier(.3,.6,.5,1) .3s both}
-  #ds .ball svg{display:block;animation:spin 1.6s linear .3s both}
-  #ds .net{transform-origin:50% 0;animation:swish .5s ease-out 1.35s both}
-  @keyframes shot{0%{transform:translate(0,150px)}35%{transform:translate(95px,-8px)}55%{transform:translate(160px,6px)}68%{transform:translate(185px,34px)}84%{transform:translate(185px,154px)}92%{transform:translate(188px,136px)}100%{transform:translate(192px,154px)}}
-  @keyframes spin{to{transform:rotate(540deg)}}
-  @keyframes swish{0%{transform:scaleY(1)}40%{transform:scaleY(1.25) skewX(6deg)}70%{transform:scaleY(.95)}100%{transform:scaleY(1)}}
+  #ds{overflow-y:auto;justify-content:flex-start;padding-top:calc(44px + env(safe-area-inset-top))}
+  #ds .game{width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px;align-items:center}
+  #ds canvas{width:100%;max-width:340px;height:auto;aspect-ratio:340/200;border-radius:16px;background:#22362A;touch-action:manipulation;cursor:pointer}
+  #ds .meter{position:relative;width:100%;height:14px;border-radius:999px;background:#2E4637;overflow:hidden}
+  #ds .meter .zone{position:absolute;top:0;bottom:0;left:38%;width:24%;background:#3F7A55}
+  #ds .meter .pin{position:absolute;top:-2px;bottom:-2px;width:4px;border-radius:2px;background:#F3D58A;left:0}
+  #ds .stat{font-size:15px;min-height:22px;font-weight:700}
+  #ds .got{display:flex;gap:6px;justify-content:center;font-size:14px}
+  #ds .got span{border:1.5px solid #4C6656;border-radius:999px;padding:2px 10px;opacity:.55}
+  #ds .got span.on{opacity:1;border-color:#F3D58A;color:#F3D58A}
+  #ds .shoot{font:inherit;font-weight:800;font-size:16px;background:#C8641E;color:#fff;border:0;border-radius:999px;padding:10px 26px;cursor:pointer}
+  #ds .slo{font-size:15px;opacity:.85}
   #ds .k{color:#F3D58A}
   #ds h2{font-family:var(--slab);font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0}
   #ds p{margin:0;font-size:16px;max-width:340px}
@@ -82,22 +86,16 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   </style>
   <div id="ds" hidden role="dialog" aria-modal="true" aria-labelledby="dsH">
     <button class="x" type="button" id="dsX" aria-label="Close">×</button>
-    <div class="court" aria-hidden="true">
-      <svg class="hoop" width="110" height="150" viewBox="0 0 110 150">
-        <rect x="30" y="0" width="76" height="54" rx="4" fill="none" stroke="#EEF1E6" stroke-width="4"/>
-        <rect x="52" y="22" width="32" height="24" fill="none" stroke="#EEF1E6" stroke-width="3"/>
-        <line x1="68" y1="54" x2="68" y2="62" stroke="#C8641E" stroke-width="4"/>
-        <ellipse cx="52" cy="64" rx="28" ry="5" fill="none" stroke="#C8641E" stroke-width="4"/>
-        <g class="net" stroke="#EEF1E6" stroke-width="1.6" fill="none" opacity=".85">
-          <path d="M24 64 L34 104 M38 66 L42 106 M52 69 L52 106 M66 66 L62 106 M80 64 L70 104"/>
-          <path d="M27 78 Q52 86 77 78 M31 92 Q52 99 73 92 M34 104 Q52 110 70 104"/>
-        </g>
-      </svg>
-      <div class="ball"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" fill="#C8641E" stroke="#1B2B21" stroke-width="1.5"/><path d="M1.5 17h31M17 1.5v31M5.5 6.5c6 5 6 16 0 21M28.5 6.5c-6 5-6 16 0 21" stroke="#1B2B21" stroke-width="1.5" fill="none"/></svg></div>
+    <div class="game">
+      <canvas id="gc" width="340" height="200" aria-label="Mini game: shoot market food into the basket"></canvas>
+      <div class="meter" aria-hidden="true"><div class="zone"></div><div class="pin" id="gPin"></div></div>
+      <button class="shoot" type="button" id="gShoot">Shoot</button>
+      <p class="stat" id="gStat" aria-live="polite">Tap Shoot in the green. Make 3 to fill a Player Fuel box.</p>
+      <div class="got" aria-hidden="true"><span id="g0">🍎 apple</span><span id="g1">🥯 bagel</span><span id="g2">🧀 cheese</span></div>
     </div>
     <p class="k">Posted Up × DeNard Bros</p>
     <h2 id="dsH">Pick your play.</h2>
-    <p>Two ways in. Tap one; you can always come back to the other.</p>
+    <p class="slo">From the market to the court.</p>
     <div class="opts">
       <a class="o o1" id="dsMenu" href="/?promo=RNRTABLE&s=denard"><b>🛒 Shop the full menu</b><span>Your code RNRTABLE is already in. 20% off one order, whenever.</span></a>
       <button class="o o2" type="button" id="dsPlan"><b>🏀 See the DeNard Box plan</b><span>The partnership, step by step. About 3 minutes.</span></button>
@@ -338,7 +336,41 @@ if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;
     var shut=function(){ds.hidden=true;document.documentElement.style.overflow="";var h=document.getElementById("pHi");h.setAttribute("tabindex","-1");h.focus({preventScroll:true});window.scrollTo(0,0)};
     document.getElementById("dsPlan").addEventListener("click",shut);document.getElementById("dsX").addEventListener("click",shut);
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ds.hidden)shut()});
-    setTimeout(function(){document.getElementById("dsPlan").focus({preventScroll:true})},50);}}
+    setTimeout(function(){document.getElementById("dsPlan").focus({preventScroll:true})},50);
+    /* Mini game: power meter; release in the green to drop the item in the basket. 3 makes = apple, bagel, cheese (Player Fuel). */
+    (function(){var cv=document.getElementById("gc"),cx=cv.getContext("2d"),W=340,H=200,dpr=Math.min(2,window.devicePixelRatio||1);
+      cv.width=W*dpr;cv.height=H*dpr;cx.scale(dpr,dpr);
+      var ITEMS=["🍎","🥯","🧀"],made=0,shots=0,fly=null,pin=document.getElementById("gPin"),st=document.getElementById("gStat"),t0=performance.now(),pw=0,stopped=false;
+      var BX=262,BY=118,BW=58,SX=44,SY=168,G=600,ANG=55*Math.PI/180,V0=418;
+      function basket(front){cx.save();
+        if(!front){cx.fillStyle="#5B3A1E";cx.beginPath();cx.ellipse(BX,BY,BW/2,6,0,0,Math.PI*2);cx.fill();cx.restore();return}
+        cx.fillStyle="#9A6531";cx.beginPath();cx.moveTo(BX-BW/2,BY);cx.lineTo(BX+BW/2,BY);cx.lineTo(BX+BW/2-8,BY+46);cx.lineTo(BX-BW/2+8,BY+46);cx.closePath();cx.fill();
+        cx.strokeStyle="#C88A4A";cx.lineWidth=1.5;for(var i=1;i<4;i++){var y=BY+i*11.5;cx.beginPath();cx.moveTo(BX-BW/2+i*2,y);cx.lineTo(BX+BW/2-i*2,y);cx.stroke()}
+        for(var j=-2;j<=2;j++){cx.beginPath();cx.moveTo(BX+j*11,BY);cx.lineTo(BX+j*9,BY+46);cx.stroke()}
+        cx.strokeStyle="#E0A867";cx.lineWidth=3;cx.beginPath();cx.ellipse(BX,BY,BW/2,6,0,0,Math.PI);cx.stroke();
+        cx.strokeStyle="#9A6531";cx.lineWidth=3;cx.beginPath();cx.arc(BX,BY-2,BW/2-4,Math.PI,0);cx.stroke();cx.restore()}
+      function item(x,y,ch,r){cx.save();cx.translate(x,y);cx.rotate(r||0);cx.font="30px serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(ch,0,0);cx.restore()}
+      function draw(){cx.clearRect(0,0,W,H);
+        cx.fillStyle="#2E4637";cx.fillRect(0,186,W,14);cx.strokeStyle="#F3D58A";cx.globalAlpha=.35;cx.lineWidth=2;cx.beginPath();cx.arc(SX,186,40,Math.PI,0);cx.stroke();cx.globalAlpha=1;
+        basket(false);
+        if(fly&&fly.in)item(fly.x,fly.y,fly.ch,fly.r);
+        basket(true);
+        if(fly&&!fly.in)item(fly.x,fly.y,fly.ch,fly.r);
+        if(!fly&&made<3)item(SX,SY,ITEMS[made],0);}
+      function tick(now){
+        if(!fly&&!stopped){pw=(Math.sin((now-t0)/520)+1)/2;pin.style.left="calc("+(pw*100)+"% - 2px)"}
+        if(fly){var dt=Math.min(.033,(now-fly.last)/1000);fly.last=now;
+          var py=fly.y;fly.vy+=G*dt;fly.x+=fly.vx*dt;fly.y+=fly.vy*dt;fly.r+=fly.spin*dt;
+          if(!fly.in&&!fly.miss&&fly.vy>0&&py<BY&&fly.y>=BY){if(Math.abs(fly.x-BX)<BW/2-8){fly.in=true;fly.vx*=.2}else if(Math.abs(fly.x-BX)<BW/2+6){fly.vx=-fly.vx*.5;fly.vy=-fly.vy*.4;fly.miss=true}}
+          if(fly.in&&fly.y>BY+30){fly=null;made++;document.getElementById("g"+(made-1)).classList.add("on");
+            st.textContent=made<3?["Bucket. ","Cash. ","Swish. "][shots%3]+(3-made)+" to go.":"Box filled. That's a Player Fuel box, and what we'd bring to your run.";
+            if(made>=3){stopped=true;document.getElementById("gShoot").hidden=true;document.querySelector("#ds .meter").style.visibility="hidden";document.getElementById("dsPlan").focus({preventScroll:true})}}
+          else if(fly&&!fly.in&&(fly.y>182||fly.x>W+30||fly.x<-30)){fly=null;st.textContent=pw<.38?"Short. Wait for the green.":"Long. Wait for the green."}}
+        draw();if(!ds.hidden)requestAnimationFrame(tick)}
+      function shoot(){if(fly||made>=3)return;shots++;var v=V0*(.8+.4*pw);
+        fly={x:SX,y:SY,vx:v*Math.cos(ANG),vy:-v*Math.sin(ANG),ch:ITEMS[made],r:0,spin:6,last:performance.now(),in:false,miss:false};st.textContent="…"}
+      document.getElementById("gShoot").addEventListener("click",shoot);cv.addEventListener("click",shoot);
+      requestAnimationFrame(tick);})();}}
 /* RNRTABLE: Aubery's personal code. 20% off one order (applied by hand in the quote); on / and /core-four/ it's in PROMOS (one use per phone). */
 var CODES={RNRTABLE:"20% off one order"};
 var promo=(new URLSearchParams(location.search).get("promo")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
