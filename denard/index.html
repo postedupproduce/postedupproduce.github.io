@@ -134,6 +134,26 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   #ds .meter .pin{background:#F5C518}
   main #build{background:#0B0B0B}
   main #build .k{color:#8CC79F}
+  main #build .route{position:relative;display:flex;align-items:center;gap:8px;height:84px;padding:0 4px;border-radius:16px;background:#161616;overflow:hidden}
+  main #build .node{position:relative;display:flex;flex-direction:column;align-items:center;font-size:30px;line-height:1;z-index:1}
+  main #build .node small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#C9D3C0;margin-top:4px}
+  main #build .path{position:relative;flex:1;height:2px;background-image:linear-gradient(90deg,#F5C518 50%,transparent 50%);background-size:10px 2px;opacity:.6}
+  main #build .pk{position:absolute;top:-14px;left:0;font-style:normal;font-size:18px;white-space:nowrap;opacity:0}
+  main #build .junk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;z-index:2}
+  main #build .ok{position:absolute;right:-8px;top:-6px;font-style:normal;font-size:14px;font-weight:900;background:#2F6A48;color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;opacity:0;transform:scale(.4)}
+  main #build.go .junk{animation:junk 1.3s ease-in .2s both}
+  main #build.go .pk{animation:pk 1.6s cubic-bezier(.4,0,.2,1) 1.4s both}
+  main #build.go .ok{animation:ok .35s ease-out 3s both}
+  main #build.go .gym{animation:bump .35s ease-out 2.9s both}
+  @keyframes junk{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}35%{transform:translate(-50%,-50%) rotate(-8deg)}55%{transform:translate(-50%,-50%) rotate(8deg)}100%{opacity:0;transform:translate(-50%,40%) rotate(20deg) scale(.6)}}
+  @keyframes pk{0%{opacity:0;left:0}12%{opacity:1}100%{opacity:1;left:calc(100% - 60px)}}
+  @keyframes ok{to{opacity:1;transform:scale(1)}}
+  @keyframes bump{50%{transform:scale(1.18)}}
+  main #build.go .pwe li{animation:up .45s ease-out both}
+  main #build.go .pwe li:nth-child(1){animation-delay:.2s}
+  main #build.go .pwe li:nth-child(2){animation-delay:1.5s}
+  main #build.go .pwe li:nth-child(3){animation-delay:3s}
+  @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   main #build .pwe{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
   main #build .pwe li{border-left:3px solid #F5C518;padding:2px 0 2px 12px;font-size:16px;line-height:1.4}
   main #build .pwe li:nth-child(2){border-color:#8CC79F}
@@ -249,6 +269,12 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   <section class="build" id="build" hidden aria-labelledby="bH">
     <p class="k">Partnership opportunities</p>
     <h2 id="bH" tabindex="-1">Build it with us.</h2>
+    <div class="route" aria-hidden="true">
+      <span class="junk">🍟🥤</span>
+      <span class="node mk">🧺<small>market</small></span>
+      <span class="path"><i class="pk">🍎🥯🧀</i></span>
+      <span class="node gym">🏀<small>your run</small><em class="ok">✓</em></span>
+    </div>
     <ol class="pwe">
       <li><b>The problem</b>Players run on chips and sports drinks. Real food rarely makes it to the gym.</li>
       <li><b>Where we come in</b>We shop the farmers market, pack the boxes and drop them at your event. Fans can sponsor boxes for your players.</li>
@@ -491,7 +517,7 @@ if(/^partner(-|$)/.test(src)){
     var shut=function(el){ds.hidden=true;document.documentElement.style.overflow="";if(el&&el.nodeType){el.setAttribute("tabindex","-1");el.scrollIntoView({block:"start"});el.focus({preventScroll:true})}else window.scrollTo(0,0)};
     document.getElementById("dsX").addEventListener("click",function(){shut()});
     document.getElementById("dsBox").addEventListener("click",function(){shut(document.getElementById("in").parentNode)});
-    document.getElementById("dsBuild").addEventListener("click",function(){document.getElementById("build").hidden=false;shut(document.getElementById("bH"))});
+    document.getElementById("dsBuild").addEventListener("click",function(){var bd=document.getElementById("build");bd.hidden=false;bd.classList.remove("go");void bd.offsetWidth;bd.classList.add("go");shut(document.getElementById("bH"))});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ds.hidden)shut()});
     
 }}
