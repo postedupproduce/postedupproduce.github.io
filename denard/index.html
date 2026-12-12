@@ -58,6 +58,52 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   .pbar{background:var(--ox);color:var(--bg);border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;margin:0}
   .pbar[hidden]{display:none}
   </style>
+  <style>
+  #ds{position:fixed;inset:0;z-index:50;background:#1B2B21;color:#EEF1E6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 22px calc(24px + env(safe-area-inset-bottom));text-align:center}
+  #ds[hidden]{display:none}
+  #ds .court{position:relative;width:260px;height:190px}
+  #ds .hoop{position:absolute;right:0;top:0}
+  #ds .ball{position:absolute;left:0;top:0;transform:translate(192px,154px);width:34px;height:34px;animation:shot 1.6s cubic-bezier(.3,.6,.5,1) .3s both}
+  #ds .ball svg{display:block;animation:spin 1.6s linear .3s both}
+  #ds .net{transform-origin:50% 0;animation:swish .5s ease-out 1.35s both}
+  @keyframes shot{0%{transform:translate(0,150px)}35%{transform:translate(95px,-8px)}55%{transform:translate(160px,6px)}68%{transform:translate(185px,34px)}84%{transform:translate(185px,154px)}92%{transform:translate(188px,136px)}100%{transform:translate(192px,154px)}}
+  @keyframes spin{to{transform:rotate(540deg)}}
+  @keyframes swish{0%{transform:scaleY(1)}40%{transform:scaleY(1.25) skewX(6deg)}70%{transform:scaleY(.95)}100%{transform:scaleY(1)}}
+  #ds .k{color:#F3D58A}
+  #ds h2{font-family:var(--slab);font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0}
+  #ds p{margin:0;font-size:16px;max-width:340px}
+  #ds .opts{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px}
+  #ds .o{display:block;text-align:left;font:inherit;border-radius:16px;padding:14px 16px;text-decoration:none;cursor:pointer;border:2px solid #F3D58A}
+  #ds .o b{display:block;font-size:18px}
+  #ds .o span{font-size:14px;opacity:.85}
+  #ds .o1{background:#F3D58A;color:#1B2B21}
+  #ds .o2{background:transparent;color:#EEF1E6}
+  #ds .x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;background:none;border:0;color:#EEF1E6;font-size:28px;line-height:1;cursor:pointer;padding:6px}
+  </style>
+  <div id="ds" hidden role="dialog" aria-modal="true" aria-labelledby="dsH">
+    <button class="x" type="button" id="dsX" aria-label="Close">×</button>
+    <div class="court" aria-hidden="true">
+      <svg class="hoop" width="110" height="150" viewBox="0 0 110 150">
+        <rect x="30" y="0" width="76" height="54" rx="4" fill="none" stroke="#EEF1E6" stroke-width="4"/>
+        <rect x="52" y="22" width="32" height="24" fill="none" stroke="#EEF1E6" stroke-width="3"/>
+        <line x1="68" y1="54" x2="68" y2="62" stroke="#C8641E" stroke-width="4"/>
+        <ellipse cx="52" cy="64" rx="28" ry="5" fill="none" stroke="#C8641E" stroke-width="4"/>
+        <g class="net" stroke="#EEF1E6" stroke-width="1.6" fill="none" opacity=".85">
+          <path d="M24 64 L34 104 M38 66 L42 106 M52 69 L52 106 M66 66 L62 106 M80 64 L70 104"/>
+          <path d="M27 78 Q52 86 77 78 M31 92 Q52 99 73 92 M34 104 Q52 110 70 104"/>
+        </g>
+      </svg>
+      <div class="ball"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" fill="#C8641E" stroke="#1B2B21" stroke-width="1.5"/><path d="M1.5 17h31M17 1.5v31M5.5 6.5c6 5 6 16 0 21M28.5 6.5c-6 5-6 16 0 21" stroke="#1B2B21" stroke-width="1.5" fill="none"/></svg></div>
+    </div>
+    <p class="k">Posted Up × DeNard Bros</p>
+    <h2 id="dsH">Pick your play.</h2>
+    <p>Two ways in. Tap one; you can always come back to the other.</p>
+    <div class="opts">
+      <a class="o o1" id="dsMenu" href="/?promo=RNRTABLE&s=denard"><b>🛒 Shop the full menu</b><span>Your code RNRTABLE is already in. 20% off one order, whenever.</span></a>
+      <button class="o o2" type="button" id="dsPlan"><b>🏀 See the DeNard Box plan</b><span>The partnership, step by step. About 3 minutes.</span></button>
+    </div>
+  </div>
+
   <section class="partner" id="partner" hidden aria-labelledby="pHi">
     <p class="k">For DeNard Bros · start here</p>
     <h2 id="pHi">Here's what to do.</h2>
@@ -286,7 +332,13 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
 {
 var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"denard";
 document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(src));
-if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;}
+if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;
+  if(!location.hash){var ds=document.getElementById("ds");ds.hidden=false;document.documentElement.style.overflow="hidden";
+    document.getElementById("dsMenu").href="/?promo=RNRTABLE&s="+encodeURIComponent(src);
+    var shut=function(){ds.hidden=true;document.documentElement.style.overflow="";var h=document.getElementById("pHi");h.setAttribute("tabindex","-1");h.focus({preventScroll:true});window.scrollTo(0,0)};
+    document.getElementById("dsPlan").addEventListener("click",shut);document.getElementById("dsX").addEventListener("click",shut);
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ds.hidden)shut()});
+    setTimeout(function(){document.getElementById("dsPlan").focus({preventScroll:true})},50);}}
 /* RNRTABLE: Aubery's personal code. 20% off one order (applied by hand in the quote); on / and /core-four/ it's in PROMOS (one use per phone). */
 var CODES={RNRTABLE:"20% off one order"};
 var promo=(new URLSearchParams(location.search).get("promo")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
