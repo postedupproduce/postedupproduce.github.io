@@ -84,7 +84,7 @@ html.calm .calm-note{display:block}
 .ad-i{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
 .ad-i .ad-n{font-weight:700;font-size:15px;line-height:1.25}.ad-i .ad-p{font-weight:800;font-size:15px}.ad-i .ad-a{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--tomato)}
 .ad-i.on{border-color:var(--tomato)}.ad-h{margin:16px 0 0;font-size:17px}
-:root[data-theme="dark"] #cfShopGo,:root[data-theme="dark"] #ncShopGo{background:#F4ECD9!important;color:#24392C!important}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #cfShopGo,:root:not([data-theme="light"]) #ncShopGo{background:#F4ECD9!important;color:#24392C!important}}
+:root[data-theme="dark"] #bbShopGo,:root[data-theme="dark"] #ncShopGo{background:#F4ECD9!important;color:#24392C!important}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #bbShopGo,:root:not([data-theme="light"]) #ncShopGo{background:#F4ECD9!important;color:#24392C!important}}
 .dstrip .ad-h{margin:4px 0 0}.dy-s{margin:2px 0 0;font-size:14px;color:var(--muted)}.swaps .sw-p{margin:0 0 4px;font-size:15px;line-height:1.45}.swaps .sw-f{margin:6px 0 14px;font-size:13px;color:var(--muted)}.swaps .sw-f a{color:inherit}.ad-i .ad-x{grid-column:1/-1;font-size:12px;font-weight:600;color:var(--muted);line-height:1.3}
 .ad-k{display:block;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:#A9361F;margin-bottom:4px}
 .done-logo{display:block;width:120px;height:120px;margin:4px auto 8px;border-radius:50%;animation:puPulse 1.1s ease-in-out infinite}
@@ -861,7 +861,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
   </section>
 
   <!-- Asana Box paused (Oct 29): home feature hidden; the Asana Pair stays in Boxes and the shop bar. Delete the style below to bring it back. -->
-  <style>#asanaFeature{display:none!important}html:not(.calm) #asShop{display:none!important}</style>
+  <style>.allbelow{margin:6px 0 0;text-align:center;font-weight:700;font-size:15px;color:var(--muted)}#asanaFeature{display:none!important}html:not(.calm) #asShop{display:none!important}</style>
   <!-- Oct 30: Asana Pair removed from the main site too (Boxes bar + list). Still shows for Sosiego/luna visitors (?s=luna...) via only:"luna". -->
   <!-- Diwali Kit spotlight (Nov 2): home card + shop bar until the Fri Nov 6 9 PM cutoff. -->
   <section class="post spot dw" data-view="home" id="diwaliSpot" aria-labelledby="dwH" hidden>
@@ -978,7 +978,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
 
   <section class="post" data-view="shop" id="shop" aria-labelledby="shopH">
     <h1 id="shopH" class="vh1">What are you craving?</h1>
-    <div class="hwbar" id="cfShop" style="border-color:#24392C"><span><b>Core Four Box · $38 to $85</b>Protein, healthy fat, fiber and colorful veg in every box · every Saturday this winter</span><a class="go" id="cfShopGo" href="/core-four/?s=site" style="background:#24392C;color:#F4ECD9;text-decoration:none;border-radius:10px;font-weight:700;display:inline-flex;align-items:center">See the boxes</a></div>
+    <div class="hwbar" id="bbShop" style="border-color:#24392C"><span><b>🍿 Better Bites · $35</b>Your crunchy, sweet and salty cravings, swapped for the market version · nothing to cook · about a week of snacks for one</span><a class="go" id="bbShopGo" href="/bites/?s=site" style="background:#24392C;color:#F4ECD9;text-decoration:none;border-radius:10px;font-weight:700;display:inline-flex;align-items:center">See the box</a></div>
     <div class="hwbar" id="ncShop" style="border-color:#24392C"><span><b>🥗 No-Cook · $39 for one, $74 for two</b>Nothing to cook: seasoned tofu, fresh goat cheese, apples and microgreens. Slice, stack, eat. Plate ideas texted Saturday morning</span><a class="go" id="ncShopGo" href="/core-four/?s=site#nocook" style="background:#24392C;color:#F4ECD9;text-decoration:none;border-radius:10px;font-weight:700;display:inline-flex;align-items:center">See the No-Cook</a></div>
     <div class="hwbar" id="gfShop" style="border-color:#E8B23A;background:color-mix(in srgb,#E8B23A 12%,var(--panel))"><span><b>🎁 Gift card · any amount</b>$25, $50, $75, $100 or your own · good on the whole menu · never expires</span><a class="go" id="gfShopGo" href="/gift/?s=site" style="background:#24392C;color:#F4ECD9;text-decoration:none;border-radius:10px;font-weight:700;display:inline-flex;align-items:center">Give one</a></div>
     <div class="hwbar asb" id="asShop"><span><b>🧘 Special: Asana Pair · $55</b>Asana Box + a few days of fruit, save $5 · through Nov 21</span><button type="button" class="go" data-asanapair>Add it</button></div>
@@ -987,6 +987,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
     <div class="hwbar gdb" id="gdShop" hidden><span><b>🍎 No-cook sides board · $39 / $75 / $139</b>Apples, carrots, cheese, bread, cider · feeds 6, 12 or 24 · no oven · shows as Game Day Kit</span><button type="button" class="go" data-gd="gameday">Add · feeds 12</button></div>
     <div class="hwbar" id="hwShop" hidden><span><b>🎃 Halloween Haul · $67</b>Half Peck with a pie pumpkin + cider + a pastry · Sat 10/31</span><button type="button" class="go" data-hw>Add it</button></div>
     <div class="hwbar" id="hwvShop" hidden><span><b>🎃 Vegan Harvest Moon · $77</b>Vegan Box with a pie pumpkin + cider · Sat 10/31</span><button type="button" class="go" data-hwv>Add it</button></div>
+    <p class="allbelow">All boxes below <span aria-hidden="true">↓</span></p>
     <div class="dstrip" id="dairy" aria-labelledby="dyH"><h2 class="ad-h" id="dyH">Dairy &amp; eggs</h2><p class="dy-s">One tap each. It goes straight in your cart.</p><div class="ad-grid" id="adDairy"></div></div>
     <details class="diet swaps" id="swaps">
       <summary><span><b>🔗 Short Chain Swaps</b><small>In this year's recall headlines? Here's the market version, from a farm we can name.</small></span><span class="chev" aria-hidden="true">⌄</span></summary>
@@ -1446,7 +1447,7 @@ function promoUsed(c){try{return JSON.parse(localStorage.getItem("pu-promoused")
 function promoSpend(c){if(!c)return;try{const u=JSON.parse(localStorage.getItem("pu-promoused")||"[]");if(!u.includes(c))u.push(c);localStorage.setItem("pu-promoused",JSON.stringify(u))}catch(e){}}
 {let p=(new URLSearchParams(location.search).get("promo")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");try{if(!p)p=sessionStorage.getItem("pu-promo")||""}catch(e){}if(PROMOS[p]){state.promo=p;try{sessionStorage.setItem("pu-promo",p)}catch(e){}}}
 {let g=new URLSearchParams(location.search).get("gift")||"";try{if(!g)g=sessionStorage.getItem("pu-gift")||""}catch(e){}const p=puGift(g);if(p){state.gift=p.code;try{sessionStorage.setItem("pu-gift",p.code)}catch(e){}}}
-{const a=document.getElementById("cfShopGo");if(a)a.href="/core-four/?s="+(SRC_TAG||"site")}
+{const a=document.getElementById("bbShopGo");if(a)a.href="/bites/?s="+(SRC_TAG||"site")} /* Dec 11 (Malik): Better Bites replaces Core Four at the top of the craving menu; Core Four stays reachable from No-Cook and /core-four/. */
 {const a=document.getElementById("ncShopGo");if(a)a.href="/core-four/?s="+(SRC_TAG||"site")+"#nocook"}
 {const a=document.getElementById("gfShopGo");if(a)a.href="/gift/?s="+(SRC_TAG||"site")} /* Dec 3: gift card menu item (/gift/). */
 {const a=document.getElementById("heroCF"),b=document.getElementById("heroGF");if(a)a.href="/core-four/?s="+(SRC_TAG||"site");if(b)b.href="/gift/?s="+(SRC_TAG||"site")} /* Dec 4: Core Four + gift card lead the home hero. */
