@@ -1439,7 +1439,7 @@ if(/^luna/.test(SRC_TAG))state.fulfill="rogers";
 /* Promo codes (Dec 9): COMMUNITYDINING = 10% off a first order. Comes in from /?promo=CODE (sessionStorage pu-promo) or typed in the code box at checkout.
    First order = this phone has no pu-cart from an earlier order and has not used the code (localStorage pu-promoused). Same no-stacking rule as the Seasoned Rate:
    it tops the order up to 10% off in total. Same list in /core-four/. Ops: the order Notes get [PROMO CODE first order: -$X]; check the phone has no earlier paid order. */
-const PROMOS={COMMUNITYDINING:{pct:10,nm:"Community Dining"}};
+const PROMOS={COMMUNITYDINING:{pct:10,nm:"Community Dining"},RNRTABLE:{pct:10,nm:"DeNard Bros"}};
 const PROMO_PRIOR=(()=>{try{return !!localStorage.getItem("pu-cart")}catch(e){return false}})();
 function promoUsed(c){try{return JSON.parse(localStorage.getItem("pu-promoused")||"[]").includes(c)}catch(e){return false}}
 function promoSpend(c){if(!c)return;try{const u=JSON.parse(localStorage.getItem("pu-promoused")||"[]");if(!u.includes(c))u.push(c);localStorage.setItem("pu-promoused",JSON.stringify(u))}catch(e){}}

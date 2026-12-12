@@ -50,10 +50,31 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   .partner p{margin:0}
   .partner .small{color:#C9D3C0}
   .sig{font-size:14px;opacity:.75;text-align:right}
+  .partner .go li{font-size:16px}
+  .partner .lnk{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#F3D58A;word-break:break-all}
+  .partner .code{border:2px dashed #F3D58A;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px;margin-top:4px}
+  .partner .code b{font-family:var(--slab);font-size:32px;letter-spacing:.06em;color:#F3D58A;line-height:1.1}
+  .partner .code span{font-size:14px}
+  .pbar{background:var(--ox);color:var(--bg);border-radius:12px;padding:10px 12px;font-weight:700;font-size:15px;margin:0}
+  .pbar[hidden]{display:none}
   </style>
   <section class="partner" id="partner" hidden aria-labelledby="pHi">
-    <p class="k">For DeNard Bros · 2-minute read</p>
-    <h2 id="pHi">How we'd show up for your players</h2>
+    <p class="k">For DeNard Bros · start here</p>
+    <h2 id="pHi">Here's what to do.</h2>
+    <ol class="go">
+      <li><b>Look it over (3 minutes).</b> This panel is just for you. Below it is the page your people would see.</li>
+      <li><b>Reply to our DM</b> with a yes, a no, or what you'd change: prices, box names, the $3, anything.</li>
+      <li><b>Pick one event to try it.</b> A workout, camp or showcase. Fill in the quote form at the bottom with your code.</li>
+      <li><b>Share your link</b> with players' families, fans and sponsors once you're happy with it:<br><span class="lnk">postedupproduce.org/denard/?promo=RNRTABLE</span></li>
+    </ol>
+    <div class="code"><span>Your code</span><b>RNRTABLE</b><span>10% off your first drop, and 10% off a first order from anyone you send to our regular Saturday boxes.</span></div>
+    <h3>What to expect</h3>
+    <ul>
+      <li>We text you a quote within a day of your request.</li>
+      <li>Nothing is charged until you confirm. Prepay by Friday 9 PM.</li>
+      <li>We shop, pack and drop at one spot. You hand out the boxes.</li>
+    </ul>
+    <h3>How we'd show up for your players</h3>
     <ol>
       <li><b>Sponsor-a-player boxes.</b> Parents, fans and local businesses buy boxes that go to young players at your camps and runs. You decide who gets them; we pack and drop them.</li>
       <li><b>$3 from every box goes back to you,</b> for your youth programs, paid after each handoff. It comes out of our side, not on top of the price.</li>
@@ -77,6 +98,8 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
     <p class="small">Prices aren't final until we price the stands. Your name stays on this page only with your OK, and nothing here is shared until you've seen it.</p>
     <p class="sig">Posted Up team</p>
   </section>
+
+  <p class="pbar" id="pbar" hidden></p>
 
   <section class="hero">
     <p class="k">DeNard Bros · runs, camps, tournaments</p>
@@ -114,6 +137,55 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
       <p class="use">For the all-day, back-to-back-games crowd.</p>
     </div>
     <p class="small">Draft prices. Fruit for quick energy, bread for the long haul, cheese and meat to refuel after. We pick at market, so items change with the week, and we swap anything missing for something equal or better.</p>
+  </section>
+
+  <style>
+  .fuel h2{font-family:var(--slab);font-size:26px;line-height:1.05;margin:0}
+  .ntw{overflow-x:auto;margin:0 -4px}
+  .nt{width:100%;border-collapse:collapse;font-size:13px}
+  .nt th,.nt td{padding:6px 3px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  .nt th:first-child,.nt td:first-child{text-align:left;white-space:normal}
+  .nt thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .roles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .roles li{font-size:15px}
+  .roles b{color:var(--sage)}
+  .calc{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .calc label{font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .calc input{width:96px;font:inherit;font-size:18px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+  .calc .out{margin:0;font-size:16px}
+  .bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--hoop)}
+  .barrow{display:grid;grid-template-columns:118px 1fr 46px;gap:8px;align-items:center;font-size:14px}
+  </style>
+  <section class="grp fuel" aria-labelledby="fu">
+    <p class="k">Why it works on the court</p>
+    <h2 id="fu">Eat like a hooper.</h2>
+    <p>Games are won in the fourth quarter. That's when tired legs miss free throws, close-outs get late and cramps show up. Each part of the box is there to keep you sharp late and get you back on the court sooner.</p>
+    <ul class="roles">
+      <li><b>Carbs = legs in the fourth quarter.</b> Apples, bagel, bread and cookie fill the muscle fuel tank. When it runs low, your jump shot comes up short and your first step slows down.</li>
+      <li><b>Protein = bounce back by next run.</b> Cheese, snack sticks and salami rebuild what a hard run breaks down, so you're not still sore on Thursday.</li>
+      <li><b>Potassium and sodium = no cramps.</b> You sweat both out. Apples, bread and meat put potassium back; cheese and cured meat put the salt back. Drink water with it.</li>
+      <li><b>Calcium = legs that hold up.</b> Cheese builds the bones that take every rebound and landing.</li>
+      <li><b>Iron, zinc and B12 = a motor that keeps running.</b> Meat and cheese help carry oxygen to your muscles, so you can still get back on defense.</li>
+      <li><b>Fiber = steady, not a sugar crash.</b> Apples keep the energy even through warm-ups and the whole game.</li>
+    </ul>
+    <div class="ntw"><table class="nt">
+      <thead><tr><th>About, per box</th><th>Carbs</th><th>Protein</th><th>Potas&shy;sium</th><th>Calcium</th></tr></thead>
+      <tbody>
+        <tr><td><b>Player Fuel</b></td><td>80 g</td><td>18 g</td><td>320 mg</td><td>250 mg</td></tr>
+        <tr><td><b>Run Night</b></td><td>160 g</td><td>55 g</td><td>700 mg</td><td>850 mg</td></tr>
+        <tr><td><b>Tourney Weekend</b> <span class="small">(per day)</span></td><td>210 g</td><td>70 g</td><td>875 mg</td><td>825 mg</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Estimates from USDA nutrition data for typical portions: medium apple, 4-inch bagel, 1 oz cheese in Player Fuel, a 4 oz wedge and 2 oz of snack sticks in Run Night, 3 oz salami and a 12 oz loaf added for the weekend. Calories: about 480, 1,500 and 1,850 a day. Real items change with the week. Run Night is a full dinner for one adult or a snack for two.</p>
+
+    <div class="calc">
+      <label for="wt">Player's weight <input type="number" id="wt" inputmode="numeric" min="60" max="350" value="150"> lb</label>
+      <p class="out" id="calcOut"></p>
+      <div class="barrow"><span>Protein</span><div class="bar"><i id="bP"></i></div><span id="pP"></span></div>
+      <div class="barrow"><span>Carbs</span><div class="bar"><i id="bC"></i></div><span id="pC"></span></div>
+      <p class="small">How much one Player Fuel box covers of the first-hour targets after a game. Targets: about 0.3 g of protein and 1 g of carbs per kg of body weight (sports nutrition research). A guide, not medical advice; every player's needs are different.</p>
+    </div>
   </section>
 
   <style>
@@ -192,6 +264,9 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
     <label class="q" for="wh">Event date and where to drop it</label>
     <input type="text" id="wh" maxlength="120" placeholder="Sat Jan 17 camp at…">
 
+    <label class="q" for="pc">Promo code <span class="small">(optional)</span></label>
+    <input type="text" id="pc" maxlength="20" autocapitalize="characters" placeholder="RNRTABLE">
+
     <label class="q" for="nm">Your first name</label>
     <input type="text" id="nm" autocomplete="given-name" maxlength="40">
     <label class="q" for="ct">Mobile or email</label>
@@ -212,6 +287,19 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
 var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"denard";
 document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(src));
 if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;}
+/* RNRTABLE: DeNard Bros code. 10% off the first drop (applied by hand in the quote); on / and /core-four/ it's a first-order code in PROMOS. */
+var CODES={RNRTABLE:"10% off your first drop"};
+var promo=(new URLSearchParams(location.search).get("promo")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+try{if(!promo)promo=sessionStorage.getItem("pu-promo")||""}catch(e){}
+if(CODES[promo]){document.getElementById("pc").value=promo;var pb=document.getElementById("pbar");pb.textContent="\uD83C\uDFC0 "+promo+": "+CODES[promo]+". It's already in your quote form.";pb.hidden=false;try{sessionStorage.setItem("pu-promo",promo)}catch(e){}}
+(function(){var w=document.getElementById("wt"),o=document.getElementById("calcOut");if(!w)return;
+  var PF={c:80,p:18};
+  function run(){var lb=parseFloat(w.value);if(!(lb>=60&&lb<=350)){o.textContent="Enter a weight from 60 to 350 lb.";return}
+    var kg=lb/2.2046,tp=Math.round(kg*0.3),tc=Math.round(kg*1.0),cp=Math.min(100,Math.round(PF.p/tp*100)),cc=Math.min(100,Math.round(PF.c/tc*100));
+    o.textContent="A "+Math.round(lb)+"-lb player needs about "+tp+" g of protein and "+tc+" g of carbs in the hour after a game.";
+    document.getElementById("bP").style.width=cp+"%";document.getElementById("bC").style.width=cc+"%";
+    document.getElementById("pP").textContent=cp+"%";document.getElementById("pC").textContent=cc+"%";}
+  w.addEventListener("input",run);run();})();
 var f=document.getElementById("sv"),err=document.getElementById("err");
 function one(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:""}
 var ENDPOINT="https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTkIhhopX4wNvm7paZhqg4fpmlYm4zsMj11yKGvInZTD/exec";
@@ -219,7 +307,7 @@ var ENDPOINT="https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTk
 f.addEventListener("submit",function(e){
   e.preventDefault();err.textContent="";
   var fr=one("f"),g=document.getElementById("grpn").value.trim(),t=one("t"),n=one("n"),wh=document.getElementById("wh").value.trim(),
-      name=document.getElementById("nm").value.trim(),ct=document.getElementById("ct").value.trim(),nt=document.getElementById("nt").value.trim().replace(/\s+/g," ");
+      name=document.getElementById("nm").value.trim(),ct=document.getElementById("ct").value.trim(),nt=document.getElementById("nt").value.trim().replace(/\s+/g," "),pcv=document.getElementById("pc").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
   if(!fr){err.textContent="Pick who it's for.";document.getElementById("lF").scrollIntoView({behavior:"smooth",block:"center"});return}
   if(!g){err.textContent="Add your team, group or business.";document.getElementById("grpn").focus();return}
   if(!t){err.textContent="Pick a box.";document.getElementById("lT").scrollIntoView({behavior:"smooth",block:"center"});return}
@@ -227,7 +315,7 @@ f.addEventListener("submit",function(e){
   if(!wh){err.textContent="Add the event date and where to drop it.";document.getElementById("wh").focus();return}
   if(!name){err.textContent="Add your first name.";document.getElementById("nm").focus();return}
   if(!ct){err.textContent="Add a mobile or email so we can text your quote.";document.getElementById("ct").focus();return}
-  var message=["DENARD BOX REQUEST","For: "+fr,"Group: "+g,"Box: "+t,"Boxes: "+n,"When/where: "+wh,"Reach: "+ct,nt&&"Notes: "+nt,"Source: "+src].filter(Boolean).join(" · ");
+  var message=["DENARD BOX REQUEST","For: "+fr,"Group: "+g,"Box: "+t,"Boxes: "+n,"When/where: "+wh,"Reach: "+ct,pcv&&("Code: "+pcv+(CODES[pcv]?" ("+CODES[pcv]+")":" (not recognized)")),nt&&"Notes: "+nt,"Source: "+src].filter(Boolean).join(" · ");
   var body={type:"feedback",name:name,contact:"",message:message,times:"",hp:f.querySelector('input[name="website"]').value};
   var btn=f.querySelector(".cta");btn.disabled=true;btn.textContent="Sending…";
   fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).then(function(){

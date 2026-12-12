@@ -547,7 +547,7 @@ function giftUsed(){try{return JSON.parse(localStorage.getItem('pu-giftused')||'
 function giftBal(){return GIFT?Math.max(0,GIFT.amt-giftUsed()):0;}
 function giftCredit(){return o.box?Math.min(net(),giftBal()):0;}
 /* Promo codes (Dec 9): same list and first-order rule as index.html (pu-promo, pu-promoused, no earlier pu-cart). 10% off the whole box order, delivery included. */
-var PROMOS={COMMUNITYDINING:{pct:10,nm:'Community Dining'}};
+var PROMOS={COMMUNITYDINING:{pct:10,nm:'Community Dining'},RNRTABLE:{pct:10,nm:'DeNard Bros'}};
 var PROMO=(Q.get('promo')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');try{if(!PROMO)PROMO=sessionStorage.getItem('pu-promo')||'';}catch(e){}
 if(!PROMOS[PROMO])PROMO='';else try{sessionStorage.setItem('pu-promo',PROMO);}catch(e){}
 var PROMO_PRIOR=(function(){try{return !!localStorage.getItem('pu-cart');}catch(e){return false;}})();
