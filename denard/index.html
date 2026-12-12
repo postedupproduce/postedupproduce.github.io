@@ -135,9 +135,10 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
     <div class="story">
       <p class="lab">From our table at Rest + Recreation</p>
       <h2 id="dsH">We pick, <span class="nw">you roll 🏀</span></h2>
-      <a class="stk" id="dsMenu" href="/?promo=RNRTABLE&s=denard#shop"><span>🛒</span><b>Order · 20% off</b><small>code RNRTABLE, already in</small></a>
-      <button class="stk" type="button" data-runit><span>🤝</span><b>Run the box-and-one</b><small>sponsored boxes for your players</small></button><span class="runok" hidden>Got it. We'll DM you.</span>
-      <div class="links"><button class="more" type="button" id="gOpen">🏀 Take a shot</button><button class="more" type="button" id="dsPlan">How it works</button></div>
+      <a class="stk" id="dsMenu" href="/?promo=RNRTABLE&s=denard#shop"><span>🛒</span><b>Full menu</b><small>20% off · code RNRTABLE, already in</small></a>
+      <button class="stk" type="button" id="dsBox"><span>🏀</span><b>The DeNard Box</b><small>snack boxes for your runs and camps</small></button>
+      <button class="stk" type="button" id="dsBuild"><span>🤝</span><b>Partnership opportunities</b><small>build it with us · about 1 minute</small></button>
+      <div class="links"><button class="more" type="button" id="gOpen">🏀 Take a shot</button></div>
       <div class="gamebox" id="gb" hidden>
         <canvas id="gc" width="340" height="200" aria-label="Mini game: shoot market food into the basket"></canvas>
         <div class="meter" aria-hidden="true"><div class="zone"></div><div class="pin" id="gPin"></div></div>
@@ -193,6 +194,69 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   </section>
 
   <p class="pbar" id="pbar" hidden></p>
+
+  <style>
+  .build{background:#24392C;color:#EEF1E6;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .build[hidden]{display:none}
+  .build .k{color:#F3D58A}
+  .build h2{font-family:var(--slab);font-size:clamp(28px,9vw,36px);line-height:1.05;margin:0;color:#EEF1E6}
+  .build .q{font-weight:800;font-size:16px;margin:4px 0 0}
+  .build .chips span{background:#1B2B21;border-color:#4C6656;color:#EEF1E6}
+  .build .chips input:checked+span{background:#F3D58A;border-color:#F3D58A;color:#1B2B21}
+  .build .chips small{display:block;font-size:12px;opacity:.75}
+  .build textarea,.build input[type=text]{background:#1B2B21;color:#EEF1E6;border-color:#4C6656}
+  .plan{background:#F3D58A;color:#1B2B21;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.45}
+  .plan b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+  .build .cta{background:#C8641E;color:#fff!important}
+  .build .err{color:#FFB4A8}
+  .build .small{color:#C9D3C0}
+  </style>
+  <section class="build" id="build" hidden aria-labelledby="bH">
+    <p class="k">Partnership opportunities</p>
+    <h2 id="bH" tabindex="-1">Let's build it together.</h2>
+    <p class="small">Tap what fits. Your plan writes itself below. Nothing's final until we both say yes.</p>
+
+    <p class="q" id="bq1">Where do we start?</p>
+    <div class="chips" role="radiogroup" aria-labelledby="bq1">
+      <label><input type="radio" name="bw" value="a Thursday Pro Run"><span>Pro Run</span></label>
+      <label><input type="radio" name="bw" value="a youth camp"><span>Camp</span></label>
+      <label><input type="radio" name="bw" value="a showcase or tournament"><span>Showcase</span></label>
+      <label><input type="radio" name="bw" value="a workout"><span>Workout</span></label>
+    </div>
+
+    <p class="q" id="bq2">When?</p>
+    <div class="chips" role="radiogroup" aria-labelledby="bq2">
+      <label><input type="radio" name="bt" value="this winter"><span>This winter</span></label>
+      <label><input type="radio" name="bt" value="this spring"><span>Spring</span></label>
+      <label><input type="radio" name="bt" value="this summer"><span>Summer</span></label>
+    </div>
+
+    <p class="q" id="bq3">How many people?</p>
+    <div class="chips" role="radiogroup" aria-labelledby="bq3">
+      <label><input type="radio" name="bn" value="10–15"><span>10–15</span></label>
+      <label><input type="radio" name="bn" value="16–25"><span>16–25</span></label>
+      <label><input type="radio" name="bn" value="26–50"><span>26–50</span></label>
+      <label><input type="radio" name="bn" value="50+"><span>50+</span></label>
+    </div>
+
+    <p class="q" id="bq4">What's in it? <span class="small">(pick any)</span></p>
+    <div class="chips" role="group" aria-labelledby="bq4">
+      <label><input type="checkbox" name="bx" value="box-and-one sponsor boxes for players"><span>Box-and-one<small>fans sponsor boxes for players</small></span></label>
+      <label><input type="checkbox" name="bx" value="$3 a box back to the program"><span>$3 a box back<small>to your program</small></span></label>
+      <label><input type="checkbox" name="bx" value="a market day for a few players"><span>Market day<small>players shop with us</small></span></label>
+      <label><input type="checkbox" name="bx" value="a co-branded box"><span>Co-branded box<small>your name on it</small></span></label>
+      <label><input type="checkbox" name="bx" value="a table at the event (needs a permit first)"><span>Table at the event<small>needs a permit first</small></span></label>
+    </div>
+
+    <label class="q" for="bAdd">Your idea <span class="small">(optional)</span></label>
+    <textarea id="bAdd" maxlength="300" placeholder="Anything we didn't think of…"></textarea>
+
+    <div class="plan" aria-live="polite"><b>Our plan</b><span id="bPlan">Tap above and it fills in.</span></div>
+
+    <p class="err" id="bErr" role="alert"></p>
+    <button class="cta" type="button" id="bSend">Send our plan</button>
+    <p class="small" id="bOk" hidden>Got it. We'll DM you back with a quote and a date.</p>
+  </section>
 
   <section class="hero">
     <p class="k">DeNard Bros · runs, camps, tournaments</p>
@@ -379,13 +443,15 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
 {
 var src=(new URLSearchParams(location.search).get("s")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"denard";
 document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(src));
-if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;
+if(/^partner(-|$)/.test(src)){
   if(!location.hash){var ds=document.getElementById("ds");ds.hidden=false;document.documentElement.style.overflow="hidden";
     document.getElementById("dsMenu").href="/?promo=RNRTABLE&s="+encodeURIComponent(src)+"#shop";
     var gb=document.getElementById("gb"),gOn=false;
     document.getElementById("gOpen").addEventListener("click",function(){if(gOn)return;gOn=true;gb.hidden=false;this.hidden=true;startGame();document.getElementById("gShoot").focus({preventScroll:true});gb.scrollIntoView({behavior:"smooth",block:"center"})});
-    var shut=function(){ds.hidden=true;document.documentElement.style.overflow="";var h=document.getElementById("pHi");h.setAttribute("tabindex","-1");h.focus({preventScroll:true});window.scrollTo(0,0)};
-    document.getElementById("dsPlan").addEventListener("click",shut);document.getElementById("dsX").addEventListener("click",shut);
+    var shut=function(el){ds.hidden=true;document.documentElement.style.overflow="";if(el&&el.nodeType){el.setAttribute("tabindex","-1");el.scrollIntoView({block:"start"});el.focus({preventScroll:true})}else window.scrollTo(0,0)};
+    document.getElementById("dsX").addEventListener("click",function(){shut()});
+    document.getElementById("dsBox").addEventListener("click",function(){shut(document.getElementById("in").parentNode)});
+    document.getElementById("dsBuild").addEventListener("click",function(){document.getElementById("build").hidden=false;shut(document.getElementById("bH"))});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ds.hidden)shut()});
     
 }}
@@ -402,6 +468,25 @@ if(CODES[promo]){document.getElementById("pc").value=promo;var pb=document.getEl
     document.getElementById("bP").style.width=cp+"%";document.getElementById("bC").style.width=cc+"%";
     document.getElementById("pP").textContent=cp+"%";document.getElementById("pC").textContent=cc+"%";}
   w.addEventListener("input",run);run();})();
+/* Partnership builder: Aubery picks options, a plan sentence updates live, Send posts "DENARD PARTNER PLAN" to the Feedback tab. */
+(function(){var B=document.getElementById("build");if(!B)return;
+  function v(n){var x=B.querySelector('input[name="'+n+'"]:checked');return x?x.value:""}
+  function vs(n){return [].map.call(B.querySelectorAll('input[name="'+n+'"]:checked'),function(i){return i.value})}
+  function plan(){var w=v("bw"),t=v("bt"),n=v("bn"),x=vs("bx"),a=document.getElementById("bAdd").value.trim();
+    if(!w&&!t&&!n&&!x.length&&!a)return "";
+    var p="Posted Up brings farmers market snack boxes to "+(w||"one of your events")+(t?" "+t:"")+(n?", for about "+n+" people":"")+".";
+    if(x.length)p+=" Plus "+(x.length>1?x.slice(0,-1).join(", ")+" and "+x[x.length-1]:x[0])+".";
+    if(a)p+=" Your idea: "+a;return p}
+  function paint(){document.getElementById("bPlan").textContent=plan()||"Tap above and it fills in."}
+  B.addEventListener("change",paint);document.getElementById("bAdd").addEventListener("input",paint);
+  document.getElementById("bSend").addEventListener("click",function(){var e=document.getElementById("bErr"),btn=this;e.textContent="";
+    if(!v("bw")){e.textContent="Pick where we start.";return}
+    btn.disabled=true;btn.textContent="Sending…";
+    fetch("https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTkIhhopX4wNvm7paZhqg4fpmlYm4zsMj11yKGvInZTD/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({type:"feedback",name:"DeNard Bros",contact:"",message:"DENARD PARTNER PLAN · "+plan()+" · Source: "+src,times:"",hp:""})})
+    .then(function(){btn.hidden=true;document.getElementById("bOk").hidden=false;document.getElementById("bOk").focus&&0})
+    .catch(function(){btn.disabled=false;btn.textContent="Try again";e.textContent="That didn't go through. Try again, or DM us."})});
+})();
 /* "Run it": one tap from the partner = yes to one test event. Lands in the Feedback tab as "DENARD RUN IT". */
 [].forEach.call(document.querySelectorAll("[data-runit]"),function(b){b.addEventListener("click",function(){
   if(b.disabled)return;b.disabled=true;
@@ -435,7 +520,7 @@ if(CODES[promo]){document.getElementById("pc").value=promo;var pb=document.getEl
           if(!fly.in&&!fly.miss&&fly.vy>0&&py<BY&&fly.y>=BY){if(Math.abs(fly.x-BX)<BW/2-8){fly.in=true;fly.vx*=.2}else if(Math.abs(fly.x-BX)<BW/2+6){fly.vx=-fly.vx*.5;fly.vy=-fly.vy*.4;fly.miss=true}}
           if(fly.in&&fly.y>BY+30){fly=null;made++;document.getElementById("g"+(made-1)).classList.add("on");
             st.textContent=made<3?["Bucket.","Cash.","Swish."][shots%3]:"Box filled 🏀 That's a Player Fuel box.";
-            if(made>=3){stopped=true;document.getElementById("gShoot").hidden=true;document.querySelector("#ds .meter").style.visibility="hidden";document.getElementById("dsPlan").focus({preventScroll:true})}}
+            if(made>=3){stopped=true;document.getElementById("gShoot").hidden=true;document.querySelector("#ds .meter").style.visibility="hidden";document.getElementById("dsBuild").focus({preventScroll:true})}}
           else if(fly&&!fly.in&&(fly.y>182||fly.x>W+30||fly.x<-30)){fly=null;st.textContent=pw<.38?"Short.":"Long."}}
         draw();if(!ds.hidden&&!gb.hidden)requestAnimationFrame(tick)}
       function shoot(){if(fly||made>=3)return;shots++;var v=V0*(.8+.4*pw);
