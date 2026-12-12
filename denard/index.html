@@ -90,12 +90,29 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   #ds .o1{background:#F3D58A;color:#1B2B21}
   #ds .o2{background:transparent;color:#EEF1E6}
   #ds .story{width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px;align-items:stretch;text-align:left}
-  #ds .story h2{font-size:clamp(40px,12vw,52px);line-height:1;margin:0 0 10px}
+  #ds .story h2 .nw{white-space:nowrap}
+  #ds .story h2{font-size:clamp(38px,11vw,50px);line-height:1;margin:0 0 10px}
   #ds .stk{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;font:inherit;background:#F3D58A;color:#1B2B21;border:0;border-radius:18px;padding:16px 18px;text-decoration:none;cursor:pointer}
   #ds .stk span{grid-row:span 2;font-size:26px}
   #ds .stk b{font-size:20px}
   #ds .stk small{font-size:14px;opacity:.75}
   #ds .more{font:inherit;font-size:15px;background:none;border:0;color:#EEF1E6;opacity:.8;text-decoration:underline;cursor:pointer;align-self:center;padding:6px}
+  #ds .links{display:flex;justify-content:center;gap:18px}
+  #ds .gamebox{display:flex;flex-direction:column;gap:8px;align-items:center}
+  #ds .gamebox[hidden]{display:none}
+  #ds canvas{width:100%;height:auto;aspect-ratio:340/200;border-radius:16px;background:#22362A;touch-action:manipulation;cursor:pointer}
+  #ds .meter{position:relative;width:100%;height:14px;border-radius:999px;background:#2E4637;overflow:hidden}
+  #ds .meter .zone{position:absolute;top:0;bottom:0;left:38%;width:24%;background:#3F7A55}
+  #ds .meter .pin{position:absolute;top:-2px;bottom:-2px;width:4px;border-radius:2px;background:#F3D58A;left:0}
+  #ds .stat{font-size:15px;min-height:22px;font-weight:700;margin:0;text-align:center}
+  #ds .got{display:none}
+  #ds .shoot{font:inherit;font-weight:800;font-size:16px;background:#C8641E;color:#fff;border:0;border-radius:999px;padding:10px 26px;cursor:pointer}
+  #ds{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  #ds .tick{position:fixed;left:0;right:0;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:#14211A;border-top:1px solid #2E4637;overflow:hidden;white-space:nowrap;font-size:14px;color:#F3D58A}
+  #ds[hidden] .tick{display:none}
+  #ds .tk{display:inline-flex;animation:tk 28s linear infinite}
+  #ds .tk span{padding-right:0}
+  @keyframes tk{to{transform:translateX(-50%)}}
   #ds .car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;width:100%;max-width:380px;padding:4px 2px;scrollbar-width:none;outline:none}
   #ds .car::-webkit-scrollbar{display:none}
   #ds .sl{flex:0 0 86%;min-width:0;scroll-snap-align:center;border:1.5px solid #4C6656;border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:14px;text-align:left;min-height:300px;justify-content:center}
@@ -117,11 +134,19 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
     <button class="x" type="button" id="dsX" aria-label="Close">×</button>
     <div class="story">
       <p class="lab">From our table at Rest + Recreation</p>
-      <h2 id="dsH">From the market to the matchup 🏀</h2>
+      <h2 id="dsH">We pick, <span class="nw">you roll 🏀</span></h2>
       <a class="stk" id="dsMenu" href="/?promo=RNRTABLE&s=denard#shop"><span>🛒</span><b>Order · 20% off</b><small>code RNRTABLE, already in</small></a>
-      <button class="stk" type="button" data-runit><span>🤝</span><b>Partner · Run it</b><small>$3 a box to your program</small></button><span class="runok" hidden>Got it. We'll DM you.</span>
-      <button class="more" type="button" id="dsPlan">How it works</button>
+      <button class="stk" type="button" data-runit><span>🤝</span><b>Run the box-and-one</b><small>sponsored boxes for your players</small></button><span class="runok" hidden>Got it. We'll DM you.</span>
+      <div class="links"><button class="more" type="button" id="gOpen">🏀 Take a shot</button><button class="more" type="button" id="dsPlan">How it works</button></div>
+      <div class="gamebox" id="gb" hidden>
+        <canvas id="gc" width="340" height="200" aria-label="Mini game: shoot market food into the basket"></canvas>
+        <div class="meter" aria-hidden="true"><div class="zone"></div><div class="pin" id="gPin"></div></div>
+        <button class="shoot" type="button" id="gShoot">Shoot</button>
+        <p class="stat" id="gStat" aria-live="polite">Hit the green. Make 3.</p>
+        <div class="got" hidden><span id="g0"></span><span id="g1"></span><span id="g2"></span></div>
+      </div>
     </div>
+    <div class="tick" aria-hidden="true"><div class="tk"><span>🍎 we pick, you roll · 🧀 box-and-one · 🥯 market to the run · 🏀 fresh buckets · 🥕 fresh from the market · 🧺 farm to the free-throw line · </span><span>🍎 we pick, you roll · 🧀 box-and-one · 🥯 market to the run · 🏀 fresh buckets · 🥕 fresh from the market · 🧺 farm to the free-throw line · </span></div></div>
   </div>
 
   <section class="partner" id="partner" hidden aria-labelledby="pHi">
@@ -357,6 +382,8 @@ document.getElementById("home").setAttribute("href","/?s="+encodeURIComponent(sr
 if(/^partner(-|$)/.test(src)){document.getElementById("partner").hidden=false;
   if(!location.hash){var ds=document.getElementById("ds");ds.hidden=false;document.documentElement.style.overflow="hidden";
     document.getElementById("dsMenu").href="/?promo=RNRTABLE&s="+encodeURIComponent(src)+"#shop";
+    var gb=document.getElementById("gb"),gOn=false;
+    document.getElementById("gOpen").addEventListener("click",function(){if(gOn)return;gOn=true;gb.hidden=false;this.hidden=true;startGame();document.getElementById("gShoot").focus({preventScroll:true});gb.scrollIntoView({behavior:"smooth",block:"center"})});
     var shut=function(){ds.hidden=true;document.documentElement.style.overflow="";var h=document.getElementById("pHi");h.setAttribute("tabindex","-1");h.focus({preventScroll:true});window.scrollTo(0,0)};
     document.getElementById("dsPlan").addEventListener("click",shut);document.getElementById("dsX").addEventListener("click",shut);
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!ds.hidden)shut()});
@@ -382,6 +409,39 @@ if(CODES[promo]){document.getElementById("pc").value=promo;var pb=document.getEl
     body:JSON.stringify({type:"feedback",name:"DeNard Bros",contact:"",message:"DENARD RUN IT · Partner tapped Run it: set up one test event · Source: "+src,times:"",hp:""})})
   .then(function(){[].forEach.call(document.querySelectorAll("[data-runit]"),function(x){x.hidden=true;x.nextElementSibling.hidden=false})})
   .catch(function(){b.disabled=false;b.textContent="Try again"});})});
+    function startGame(){var cv=document.getElementById("gc"),cx=cv.getContext("2d"),W=340,H=200,dpr=Math.min(2,window.devicePixelRatio||1);
+      cv.width=W*dpr;cv.height=H*dpr;cx.scale(dpr,dpr);
+      var ITEMS=["🍎","🥯","🧀"],made=0,shots=0,fly=null,pin=document.getElementById("gPin"),st=document.getElementById("gStat"),t0=performance.now(),pw=0,stopped=false;
+      var BX=262,BY=118,BW=58,SX=44,SY=168,G=600,ANG=55*Math.PI/180,V0=418;
+      function basket(front){cx.save();
+        if(!front){cx.fillStyle="#5B3A1E";cx.beginPath();cx.ellipse(BX,BY,BW/2,6,0,0,Math.PI*2);cx.fill();cx.restore();return}
+        cx.fillStyle="#9A6531";cx.beginPath();cx.moveTo(BX-BW/2,BY);cx.lineTo(BX+BW/2,BY);cx.lineTo(BX+BW/2-8,BY+46);cx.lineTo(BX-BW/2+8,BY+46);cx.closePath();cx.fill();
+        cx.strokeStyle="#C88A4A";cx.lineWidth=1.5;for(var i=1;i<4;i++){var y=BY+i*11.5;cx.beginPath();cx.moveTo(BX-BW/2+i*2,y);cx.lineTo(BX+BW/2-i*2,y);cx.stroke()}
+        for(var j=-2;j<=2;j++){cx.beginPath();cx.moveTo(BX+j*11,BY);cx.lineTo(BX+j*9,BY+46);cx.stroke()}
+        cx.strokeStyle="#E0A867";cx.lineWidth=3;cx.beginPath();cx.ellipse(BX,BY,BW/2,6,0,0,Math.PI);cx.stroke();
+        cx.strokeStyle="#9A6531";cx.lineWidth=3;cx.beginPath();cx.arc(BX,BY-2,BW/2-4,Math.PI,0);cx.stroke();cx.restore()}
+      function item(x,y,ch,r){cx.save();cx.translate(x,y);cx.rotate(r||0);cx.font="30px serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(ch,0,0);cx.restore()}
+      function draw(){cx.clearRect(0,0,W,H);
+        cx.fillStyle="#2E4637";cx.fillRect(0,186,W,14);cx.strokeStyle="#F3D58A";cx.globalAlpha=.35;cx.lineWidth=2;cx.beginPath();cx.arc(SX,186,40,Math.PI,0);cx.stroke();cx.globalAlpha=1;
+        basket(false);
+        if(fly&&fly.in)item(fly.x,fly.y,fly.ch,fly.r);
+        basket(true);
+        if(fly&&!fly.in)item(fly.x,fly.y,fly.ch,fly.r);
+        if(!fly&&made<3)item(SX,SY,ITEMS[made],0);}
+      function tick(now){
+        if(!fly&&!stopped){pw=(Math.sin((now-t0)/520)+1)/2;pin.style.left="calc("+(pw*100)+"% - 2px)"}
+        if(fly){var dt=Math.min(.033,(now-fly.last)/1000);fly.last=now;
+          var py=fly.y;fly.vy+=G*dt;fly.x+=fly.vx*dt;fly.y+=fly.vy*dt;fly.r+=fly.spin*dt;
+          if(!fly.in&&!fly.miss&&fly.vy>0&&py<BY&&fly.y>=BY){if(Math.abs(fly.x-BX)<BW/2-8){fly.in=true;fly.vx*=.2}else if(Math.abs(fly.x-BX)<BW/2+6){fly.vx=-fly.vx*.5;fly.vy=-fly.vy*.4;fly.miss=true}}
+          if(fly.in&&fly.y>BY+30){fly=null;made++;document.getElementById("g"+(made-1)).classList.add("on");
+            st.textContent=made<3?["Bucket.","Cash.","Swish."][shots%3]:"Box filled 🏀 That's a Player Fuel box.";
+            if(made>=3){stopped=true;document.getElementById("gShoot").hidden=true;document.querySelector("#ds .meter").style.visibility="hidden";document.getElementById("dsPlan").focus({preventScroll:true})}}
+          else if(fly&&!fly.in&&(fly.y>182||fly.x>W+30||fly.x<-30)){fly=null;st.textContent=pw<.38?"Short.":"Long."}}
+        draw();if(!ds.hidden&&!gb.hidden)requestAnimationFrame(tick)}
+      function shoot(){if(fly||made>=3)return;shots++;var v=V0*(.8+.4*pw);
+        fly={x:SX,y:SY,vx:v*Math.cos(ANG),vy:-v*Math.sin(ANG),ch:ITEMS[made],r:0,spin:6,last:performance.now(),in:false,miss:false};st.textContent="…"}
+      document.getElementById("gShoot").addEventListener("click",shoot);cv.addEventListener("click",shoot);
+      requestAnimationFrame(tick);}
 var f=document.getElementById("sv"),err=document.getElementById("err");
 function one(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:""}
 var ENDPOINT="https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTkIhhopX4wNvm7paZhqg4fpmlYm4zsMj11yKGvInZTD/exec";
