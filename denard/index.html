@@ -134,6 +134,13 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   #ds .meter .pin{background:#F5C518}
   main #build{background:#0B0B0B}
   main #build .k{color:#8CC79F}
+  main #build .pwe{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  main #build .pwe li{border-left:3px solid #F5C518;padding:2px 0 2px 12px;font-size:16px;line-height:1.4}
+  main #build .pwe li:nth-child(2){border-color:#8CC79F}
+  main #build .pwe li:nth-child(3){border-color:#EEF1E6}
+  main #build .pwe b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#F5C518;margin-bottom:2px}
+  main #build .pwe li:nth-child(2) b{color:#8CC79F}
+  main #build .pwe li:nth-child(3) b{color:#EEF1E6}
   main #build h2{font-family:"Anton","Impact","AvenirNextCondensed-Heavy","Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;color:#F5C518;font-size:clamp(36px,11vw,46px)}
   main #build .chips span{background:#161616;border-color:#3A3A3A}
   main #build .chips input:checked+span{background:#F5C518;border-color:#F5C518;color:#0B0B0B}
@@ -242,7 +249,12 @@ h1{font-family:var(--slab);font-weight:800;font-size:clamp(44px,13vw,60px);line-
   <section class="build" id="build" hidden aria-labelledby="bH">
     <p class="k">Partnership opportunities</p>
     <h2 id="bH" tabindex="-1">Build it with us.</h2>
-    <p class="small">Tap what fits. Your plan writes itself below. Nothing's final until we both say yes.</p>
+    <ol class="pwe">
+      <li><b>The problem</b>Players run on chips and sports drinks. Real food rarely makes it to the gym.</li>
+      <li><b>Where we come in</b>We shop the farmers market, pack the boxes and drop them at your event. Fans can sponsor boxes for your players.</li>
+      <li><b>Easy for you</b>Share one link. We take the orders, the money and the drop off.</li>
+    </ol>
+    <p class="small">Tap what fits below. Your plan writes itself. Nothing's final until we both say yes.</p>
 
     <p class="q" id="bq1">Where do we start?</p>
     <div class="chips" role="radiogroup" aria-labelledby="bq1">
