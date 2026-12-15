@@ -340,6 +340,10 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .bin .sub{font-size:15px}
 .items{display:grid;border-top:1px solid var(--line)}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item.pic{grid-template-columns:56px minmax(0,1fr) auto}
+.ith{width:56px;height:56px;border-radius:10px;object-fit:cover;display:block;background:var(--line)}
+.box .bimg{width:100%;height:120px;object-fit:cover;border-radius:10px;display:block}
+.stocknote{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .item .nm{font-weight:700}
 .item .ds{font-size:14px;color:var(--muted)}
 .item .isv{font-size:14px;font-weight:700;color:var(--ink);margin-top:3px;line-height:1.35}
@@ -843,7 +847,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       <div class="stops">
         <div class="stop"><b>Saturdays</b><span id="satList">Winter from Dec 5</span></div>
         <div class="stop"><b>Order by</b>Fri 9 PM</div>
-        <div class="stop" style="grid-column:1/-1"><b>Pick up</b>Goose Island, latest 1<br>Hyde Park, latest 3<br>Rogers Park, latest 5<br>or delivered by 5 PM, from $8</div>
+        <div class="stop" style="grid-column:1/-1"><b>Pick up</b>Goose Island, latest 1 PM<br>Hyde Park, latest 3 PM<br>Rogers Park, latest 5 PM<br>or delivered by 5 PM, from $8</div>
       </div>
     </div>
   </section>
@@ -1012,6 +1016,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       <button type="button" data-jump="fish" aria-current="false">Fish</button>
     </nav>
     <p class="seg-note" id="produceNote">We pick the best of the week. Boxes cost less than itemizing.</p>
+    <p class="stocknote">Some photos are stock. They show the kind of thing we shop for, not this week's exact haul.</p>
     <div class="bin" id="produce">
       <section class="bsec" id="sec-produce" aria-labelledby="hProduce"><h2 class="bsec-h" id="hProduce">Produce</h2>
         <div class="blist" id="boxes"></div>
@@ -1027,6 +1032,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
   <section class="post" data-view="inventory" id="inventory" aria-labelledby="addH">
     <h1 id="addH" class="vh1">À la carte</h1>
     <p class="sub" id="alcNote">No box needed. Order any of these on their own, or add them to a box.</p>
+    <p class="stocknote">Some photos are stock. They show the kind of thing we shop for, not this week's exact haul.</p>
     <div class="bin" id="specialBin" hidden>
       <h3>Specials this week</h3>
       <p class="sub">Kits built for an occasion, picked from a close radius. Add one to any order, or order it on its own. Orders close Friday at 9 PM.</p>
@@ -1196,7 +1202,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
           <li><b>What you get.</b> You get the box or item groups you ordered, chosen by us at market that day. Examples on the menu are typical, not promised. Weights are approximate.</li>
           <li><b>Items we can't get.</b> If something you paid for isn't available, its full price becomes a credit on your next order. Credits are used once, on your next order. Want cash back instead? Just ask and we refund it within 2 days, the same way you paid. Any credit not used by the end of the season (March 20, 2027) is refunded automatically. If you opted in to swaps, we may substitute an item of equal or greater value instead, at no extra charge. We tell you what changed before or at handoff.</li>
           <li><b>Cancellations.</b> Cancel by 9 PM the night before pickup for a full refund. After that, we've committed to shop for you, so we can't refund a cancellation.</li>
-          <li><b>Pickup days.</b> Pickups are on the day we shop: Saturdays at Goose Island (latest 1 PM), Hyde Park (latest 3 PM) or Rogers Park (latest 5 PM) through November 21, the last outdoor Saturday. No pickup November 28. Winter Saturdays start December 5. Delivery is same-day, 76¢ a mile from the farmers market, there and back, with an $8 minimum; checkout shows the exact fee. Other days or times may be arranged by text. Missed pickups: reply to our order text and we'll meet you at a later stop the same day or hold your order until the last one; another day costs the delivery fee.</li>
+          <li><b>Pickup days.</b> Pickups are on the day we shop: Saturdays at Goose Island (latest 1 PM), Hyde Park (latest 3 PM) or Rogers Park (latest 5 PM), every Saturday through March 20. No pickup December 26 or January 2. Delivery is same-day, by 5 PM at the latest, 76¢ a mile from the farmers market, there and back, with an $8 minimum; checkout shows the exact fee. Other days or times may be arranged by text. Missed pickups: reply to our order text and we'll meet you at a later stop the same day or hold your order until the last one; another day costs the delivery fee.</li>
           <li><b>Beta founder rate.</b> Boxes (produce, bread, Meat Lovers Box and Lake Haul) picked up at a meet-up during the pilot are 10% off; delivery orders and add-ons aren't included. Customers who complete at least one paid meet-up order during the pilot become Founding Members and keep 10% off boxes through the 2027 season, if Posted Up continues operating. It can't be combined with other box promotions we offer later, and it doesn't stack with free Standing Order delivery: meet up and save 10%, or take free delivery, each week.</li>
           <li><b>Seasoned Rate.</b> Customers 60 and older get 10% off their whole order, delivery included, on the honor system: just check the box at checkout. It stacks with the beta founder rate, taken after the founder 10%.
           <li><b>Free early drop-off.</b> On pickup orders you can opt in to a free early drop-off at your door. It's never guaranteed: we text you first when our route allows it. If we don't text, pick up at your meet-up window as usual. Questions: email info@postedupproduce.org.</li>
@@ -1394,6 +1400,10 @@ const ITEMS={
   ]
 };
 const ALL=Object.values(ITEMS).flat();
+/* Menu photos (Dec 15): a photo on every item row and box card. Our own shots where we have them; the rest are free stock photos (Unsplash License), cropped small in /img/menu/. A note under each menu heading says some photos are stock. */
+const ITEM_IMG={apples4:"apples",dryfruit:"blueberries",peppers:"fennel",grits2:"grits",oats2:"oats","gameday-s":"apples",gameday:"apples","gameday-xl":"apples",diwali:"carrots"};
+function itemImg(id){return "/img/menu/"+(ITEM_IMG[id]||id)+".jpg"}
+const BOX_IMG={quarter:"/img/haul-byo.jpg",halfpeck:"/img/haul-byo.jpg",crate:"/img/haul-byo.jpg",forever:"/img/haul-vegan.jpg",fruitsm:"/img/apples.jpg",fruit:"/img/apples.jpg",asana:"/img/menu/box-asana.jpg",asanapair:"/img/menu/box-asana.jpg",grounding:"/img/sosiego-grounding.jpg",strength:"/img/sosiego-strength.jpg",rest:"/img/sosiego-rest.jpg",practice:"/img/sosiego-haul-poster.jpg",mystery:"/img/pumpkins.jpg",coldsnap:"/img/sweetpotato.jpg",breakfast:"/img/menu/box-breakfast.jpg",grits:"/img/menu/box-grits.jpg",thanks:"/img/squash.jpg",bites:"/img/carrots.jpg",easy1:"/img/menu/box-easy.jpg",easy2:"/img/menu/box-easy.jpg",easy3:"/img/menu/box-easy.jpg",nocook:"/img/menu/box-nocook.jpg",bread1:"/img/menu/box-bread1.jpg",bread2:"/img/menu/box-bread2.jpg",meatbox:"/img/menu/box-meatbox.jpg",lakehaul:"/img/menu/box-lakehaul.jpg",board:"/img/menu/box-nocook.jpg"};
 /* Paste the Google Apps Script web app URL here to send orders straight to the sheet. Leave blank to use text-in tickets. */
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTkIhhopX4wNvm7paZhqg4fpmlYm4zsMj11yKGvInZTD/exec";
 /* Zelle removed Nov 12: card / Apple Pay through Square only. Kept blank so nothing renders. */
@@ -1665,7 +1675,7 @@ function boxList(){
     /* Listed tiers (Nov 13, The Easy Two): one card per tier with a size picker; the card shows the size in the cart, else the last size tapped, else the tier default. */
     const lt=tierOf(b0.id);let b=b0,sz=[];
     if(lt&&lt.list){if(seenL.has(lt.key))continue;seenL.add(lt.key);sz=lt.ids.map(id=>BOXES.find(x=>x.id===id)).filter(x=>x&&boxShown(x));b=sz.find(boxOn)||sz.find(x=>x.id===DIET_TIER[lt.key])||sz.find(x=>x.id===lt.def)||b0}
-    const card=bCard({diet:b.id,swap:vegAble(b),...(b.id==="forever"?{img:"/img/haul-vegan.jpg",imgAlt:"A real Vegan Box from this pilot: mushrooms, local tofu, squash, sweet potatoes, apples, greens and a pastry"}:{}),id:b.id==="fruitsm"?"fruit":b.id==="nocook"?"nocook":b.id==="asana"?"asana":b.id==="asanapair"?"asanapair":b.id==="mystery"?"mystery":b.id==="breakfast"?"breakfast":b.id==="grits"?"grits":b.id==="thanks"?"thanks":["grounding","strength","rest","practice"].includes(b.id)?b.id:"",name:b.name,price:b.price,what:b.wt+(b.makes&&b.id!=="forever"?"":" · "+b.desc),makes:b.makes,tag:b.pick+(vegOn(b)?" · Vegan":""),has:vegOn(b)?(b.veg||b.has.concat(["Vegan: anything with egg, dairy, honey or meat is swapped for a local plant-based pick"])):b.has,veg:vegAble(b)?b:null,recipe:b.recipe,on:boxOn(b),
+    const card=bCard({diet:b.id,swap:vegAble(b),img:BOX_IMG[b.id],imgAlt:b.id==="forever"?"A real Vegan Box from this pilot: mushrooms, local tofu, squash, sweet potatoes, apples, greens and a pastry":"",id:b.id==="fruitsm"?"fruit":b.id==="nocook"?"nocook":b.id==="asana"?"asana":b.id==="asanapair"?"asanapair":b.id==="mystery"?"mystery":b.id==="breakfast"?"breakfast":b.id==="grits"?"grits":b.id==="thanks"?"thanks":["grounding","strength","rest","practice"].includes(b.id)?b.id:"",name:b.name,price:b.price,what:b.wt+(b.makes&&b.id!=="forever"?"":" · "+b.desc),makes:b.makes,tag:b.pick+(vegOn(b)?" · Vegan":""),has:vegOn(b)?(b.veg||b.has.concat(["Vegan: anything with egg, dairy, honey or meat is swapped for a local plant-based pick"])):b.has,veg:vegAble(b)?b:null,recipe:b.recipe,on:boxOn(b),
     toggle:()=>{boxSet(b,!boxOn(b));if(boxOn(b)){state.mode="box";if(window.puCart)puCart()}renderBoxes();renderItems();renderTicket()}});
     if(sz.length>1){card.id=lt.key;card.querySelector("h3").textContent=lt.name;
       const pk=el("div",{class:"dsize",role:"radiogroup","aria-label":"Size"},...sz.map(x=>el("button",{type:"button",role:"radio","aria-checked":String(x.id===b.id),onclick:()=>{DIET_TIER[lt.key]=x.id;if(sz.some(boxOn)){sz.forEach(y=>boxSet(y,false));boxSet(x,true);if(window.puCart)puCart()}renderBoxes();renderItems();renderTicket()}},el("b",{},x.name.replace(lt.name,"").replace(/^\s*·\s*/,"").replace(/^./,c=>c.toUpperCase()),...(x.id===lt.def?[el("i",{class:"dstart"},"Start here")]:[])),el("span",{},"$"+x.price+" · "+x.wt))));
@@ -1673,7 +1683,7 @@ function boxList(){
     const kk=lt&&lt.list?lt.key:b.id;card.dataset.kind=BOX_KIND[kk]||"";cards.push({k:kk,card,only:!!b0.only});}
   {const gz=ITEMS.special.filter(i=>/^gameday/.test(i.id)&&itemLive(i));
     if(gz.length){const onI=gz.find(i=>state.qty[i.id]),cur=onI||gz.find(i=>i.id===GD_SZ)||gz[0];
-      const card=bCard({id:"board",name:"No-cook sides board",price:cur.p,what:"Bring-a-side, Friendsgiving or no oven · rinse, slice, set it out",makes:cur.sv,tag:"Thanksgiving week · Saturdays through 11/21 · shows as Game Day Kit in your cart",
+      const card=bCard({id:"board",img:BOX_IMG.board,name:"No-cook sides board",price:cur.p,what:"Bring-a-side, Friendsgiving or no oven · rinse, slice, set it out",makes:cur.sv,tag:"Thanksgiving week · Saturdays through 11/21 · shows as Game Day Kit in your cart",
         has:[cur.ds.split(" · ")[0],"Rinse, slice, set it out: no stove, no oven","Rides along with any box, or on its own"],on:!!onI,
         toggle:()=>{if(onI)gz.forEach(i=>delete state.qty[i.id]);else{state.qty[cur.id]=1;if(window.puCart)puCart()}renderBoxes();renderItems();renderTicket()}});
       const pk=el("div",{class:"dsize",role:"radiogroup","aria-label":"Size"},...gz.map(x=>el("button",{type:"button",role:"radio","aria-checked":String(x.id===cur.id),onclick:()=>{GD_SZ=x.id;if(onI){gz.forEach(i=>delete state.qty[i.id]);state.qty[x.id]=1;if(window.puCart)puCart()}renderBoxes();renderItems();renderTicket()}},el("b",{},x.nm.replace("Game Day Kit · ",""),...(x.id==="gameday"?[el("i",{class:"dstart"},"Start here")]:[])),el("span",{},"$"+x.p))));
@@ -1687,7 +1697,7 @@ function boxList(){
     d.addEventListener("toggle",()=>{MORE_BX=d.open});w.append(d)}
   for(const [wid,id] of [["meatList","meatbox"],["fishList","lakehaul"]]){
     const it=ITEMS.meat.find(x=>x.id===id),box=document.getElementById(wid);if(!it||!box)continue;if(!itemLive(it)){const sc=box.closest(".bsec");if(sc)sc.style.display="none";const jb=document.querySelector('[data-jump="'+(id==="lakehaul"?"fish":"meat")+'"]');if(jb)jb.style.display="none";continue}box.textContent="";
-    box.append(bCard({diet:id,name:it.nm,price:it.p,what:PROTEIN_INFO[id].what,makes:PROTEIN_INFO[id].makes,tag:PROTEIN_INFO[id].tag,has:PROTEIN_HAS[id],on:!!state.qty[id],
+    box.append(bCard({diet:id,img:BOX_IMG[id],name:it.nm,price:it.p,what:PROTEIN_INFO[id].what,makes:PROTEIN_INFO[id].makes,tag:PROTEIN_INFO[id].tag,has:PROTEIN_HAS[id],on:!!state.qty[id],
       toggle:()=>{if(state.qty[id])delete state.qty[id];else{state.qty[id]=1;if(window.puCart)puCart()}renderBoxes();renderItems();renderTicket()}}));
   }
 }
@@ -1703,7 +1713,7 @@ function boxRow(wid,list,key){
     const btn=el("button",{class:"box",type:"button","aria-pressed":String(state[key]===b.id),onclick:()=>{state[key]=state[key]===b.id?null:b.id;if(state[key]&&window.puCart)puCart();renderBoxes();renderTicket()}});
     if(b.pick)btn.append(el("span",{class:"pick"},b.pick));
     const ul=el("ul",{class:"has"});for(const h of b.has)ul.append(el("li",{},h));
-    btn.append(el("h3",{},b.name),dietChips(b.id),el("span",{class:"wt"},b.wt),el("p",{},b.desc),ul,el("span",{class:"price"},"$"+b.price),el("span",{class:"add"},state[key]===b.id?"In your order":"Add to order"));
+    btn.append(...(BOX_IMG[b.id]?[el("img",{class:"bimg",src:BOX_IMG[b.id],alt:"",loading:"lazy",decoding:"async",width:"640",height:"336"})]:[]),el("h3",{},b.name),dietChips(b.id),el("span",{class:"wt"},b.wt),el("p",{},b.desc),ul,el("span",{class:"price"},"$"+b.price),el("span",{class:"add"},state[key]===b.id?"In your order":"Add to order"));
     w.append(btn);
   }
 }
@@ -1727,7 +1737,8 @@ function renderItems(){
       const q=state.qty[it.id]||0;
       if(!state.dietAll&&!q&&itemBlocked(it.id)){hid++;continue}
       const set=n=>{if(n>q&&window.puCart)puCart();state.qty[it.id]=Math.max(0,Math.min(9,n));if(!state.qty[it.id])delete state.qty[it.id];renderItems();renderTicket()};
-      w.append(el("div",{class:"item"},
+      w.append(el("div",{class:"item pic"},
+        el("img",{class:"ith",src:itemImg(it.id),alt:"",loading:"lazy",decoding:"async",width:"56",height:"56"}),
         el("div",{style:"min-width:0"},el("div",{class:"nm"},it.nm,dietMini(it.id)),el("div",{class:"ds"},it.ds,el("b",{class:"iprice"},"$"+it.p)),...(it.sv?[el("div",{class:"isv"},el("span",{"aria-hidden":"true"},"🍽 "),it.sv)]:[])),
         el("div",{class:"qty"},
           el("button",{type:"button","aria-label":"Remove one "+it.nm,onclick:()=>set(q-1)},"−"),
