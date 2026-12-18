@@ -132,12 +132,17 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
 #pu-gate .g-go.g-cf{background:transparent;border:2px solid #F8F2E6;color:#F8F2E6;margin-top:0}
 #pu-gate .g-more{background:none;border:0;color:#F8F2E6;font:700 16px system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer;padding:6px 10px}
 #pu-gate .g-s{font-size:13px;color:#B9C2B5}
+#pu-gate .g-clock{margin:0;background:#A3262A;color:#fff;border-radius:999px;padding:7px 14px;font:800 15px/1.2 system-ui,sans-serif}
+#pu-gate .g-xm{background:#A3262A}
+#pu-gate .g-tap{font:800 15px/1 system-ui,sans-serif;color:#F3D58A;animation:xmbob 1s ease-in-out infinite}
+#pu-gate .g-in{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){#pu-gate{transition:none}}
 </style>
 <div id="pu-gate" role="dialog" aria-modal="true" aria-labelledby="puGateH" hidden>
   <div class="g-in">
     <img src="/logos/harvest-stamp.png" width="132" height="132" alt="Posted Up Produce: picked for you">
     <span class="g-k" id="puGateK">SAT DEC 5 · CORE FOUR ONLY</span>
+    <p class="g-clock" id="puGateClock" hidden></p>
     <h2 id="puGateH">We shop the farmers market for you.</h2>
     <div class="g-4" aria-label="Protein, fat, fiber and color in every Core Four Box"><span>Protein</span><span>Fat</span><span>Fiber</span><span>Color</span></div>
     <p id="puGateP">This Saturday, Dec 5, it's the Core Four Box only. From Sat Dec 12, our full menu is back, with Core Four right next to it.</p>
@@ -168,7 +173,23 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
   function mark(){try{sessionStorage.setItem("pu-gate","1")}catch(e){}}cf.addEventListener("click",mark);gf.addEventListener("click",mark);
   var first=cf;if(g.getAttribute("data-full")){b.className="g-go";b.innerHTML='See the full menu <span aria-hidden="true">&rarr;</span>';cf.parentNode.insertBefore(b,cf);cf.className="g-go g-cf";first=b;b.addEventListener("click",function(){setTimeout(function(){location.hash="shop"},0)})}
   cf.style.display="none"; /* Dec 9 (Malik): Core Four off the front page; it stays inside the full menu (#cfShop, #ncShop). */
-  var foc=first===b?[b,gf]:[gf,b];if(first===cf)first=b;setTimeout(function(){try{first.focus({preventScroll:true})}catch(e){first.focus()}},60);
+  var foc=first===b?[b,gf]:[gf,b];if(first===cf)first=b;
+  /* Dec 18: Christmas Box leads the welcome screen until the midnight cutoff: snow, countdown, and a bouncing tap hint on the button. */
+  var XEND=Date.parse("2026-12-19T00:00:00-06:00");
+  if(Date.now()<XEND){
+    document.getElementById("puGateK").textContent="🎄 LAST CALL · CHRISTMAS BOX";
+    document.getElementById("puGateH").textContent="The Christmas Box";
+    document.getElementById("puGateP").textContent="Christmas morning breakfast and every side for dinner, from certified local farms, hand-picked Sat 12/19. For 2 $68 · For 4 $95 · For 6–8 $169. Add a main if you want one.";
+    var c4=g.querySelector(".g-4");if(c4){c4.setAttribute("aria-label","Breakfast, dinner sides, add a main, from $68");c4.innerHTML="<span>Breakfast</span><span>Dinner sides</span><span>Add a main</span><span>From $68</span>"}
+    var xa=document.createElement("button");xa.type="button";xa.className="g-go g-xm";xa.innerHTML='🎄 Get the Christmas Box <span aria-hidden="true">&rarr;</span>';
+    var tap=document.createElement("span");tap.className="g-tap";tap.setAttribute("aria-hidden","true");tap.textContent="👇 Tap here";
+    b.parentNode.insertBefore(tap,b);b.parentNode.insertBefore(xa,b);b.className="g-go g-cf";b.innerHTML='See the full menu <span aria-hidden="true">&rarr;</span>';
+    xa.addEventListener("click",function(){enter();setTimeout(function(){location.hash="christmas"},0)});
+    var sn=document.createElement("div");sn.className="snow";sn.setAttribute("aria-hidden","true");
+    [[5,9,0],[18,12,-4],[33,10,-7],[50,13,-2],[66,11,-9],[79,9.5,-5],[92,12,-3]].forEach(function(s){var i=document.createElement("i");i.textContent="❄";i.style.left=s[0]+"%";i.style.animationDuration=s[1]+"s";i.style.animationDelay=s[2]+"s";sn.appendChild(i)});g.insertBefore(sn,g.firstChild);
+    var ck=document.getElementById("puGateClock");var tk=function(){var ms=XEND-Date.now();if(ms<=0){ck.hidden=true;return}var m=Math.floor(ms/6e4),h=Math.floor(m/60);ck.textContent="⏳ Christmas Box orders close in "+(h?h+"h "+(m%60)+"m":m+"m")+" · midnight";ck.hidden=false};tk();setInterval(tk,30000);
+    foc=[xa,b,gf];first=xa;
+  }setTimeout(function(){try{first.focus({preventScroll:true})}catch(e){first.focus()}},60);
   function enter(){try{sessionStorage.setItem("pu-gate","1")}catch(e){}
     g.classList.add("out");setTimeout(function(){g.hidden=true;de.style.overflow=de.classList.contains("cf-only")?"":prev;},matchMedia("(prefers-reduced-motion: reduce)").matches?0:350);}
   b.addEventListener("click",enter);
@@ -597,6 +618,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
 #pu-dsplash .ds-stop small{font:600 12px var(--body);opacity:.8}
 #pu-dsplash .ds-again{flex-basis:100%;max-width:320px;min-height:56px;border-radius:16px;border:0;background:#24392C;color:#F8F2E6;padding:10px 16px;font:700 17px var(--body);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 #pu-dsplash .ds-again small{font:600 13px var(--body);opacity:.85}
+#pu-dsplash .ds-xm{background:#A3262A;color:#fff;min-height:64px;font-size:18px}
 #pu-dsplash .ds-go{margin-top:8px;width:100%;min-height:54px;border:0;border-radius:12px;background:#A9361F;color:#fff;font:800 18px var(--body);cursor:pointer}
 #pu-dsplash .ds-skip{min-height:44px;border:0;background:none;color:#24392C;font:700 15px var(--body);text-decoration:underline;cursor:pointer}
 #pu-dsplash .ds-cut{margin:0;background:#F3D58A;border-radius:999px;padding:7px 14px;font:800 14px/1.3 var(--body)}
@@ -681,6 +703,30 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
 .spot.xm .go,.act.xmact{background:#1F5135;color:#fff!important}
 .act.xmact small{color:#E8F0E9}
 .tgclock.xmclock{background:#A3262A}
+.spot.xm{position:relative;overflow:hidden}.spot.xm>*:not(.snow){position:relative;z-index:1}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-30px;font-style:normal;font-size:22px;color:#8FB3C7;opacity:.75;animation:xmsnow 10s linear infinite}
+@keyframes xmsnow{from{transform:translateY(0) rotate(0)}to{transform:translateY(1900px) rotate(220deg)}}
+#pu-gate .snow i{color:#fff;opacity:.55}
+@keyframes xmbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes xmpulse{0%,100%{box-shadow:0 0 0 0 rgba(163,38,42,.55)}70%{box-shadow:0 0 0 12px rgba(163,38,42,0)}}
+.xm .tier.on .go,.ds-xm,#pu-gate .g-xm{animation:xmpulse 1.6s ease-out infinite}
+.xm .tier .xmtap{grid-column:2;grid-row:3;justify-self:center;color:#A3262A;font:800 13px/1 var(--body);color:#A3262A;animation:xmbob 1s ease-in-out infinite;white-space:nowrap}
+.xmmain{margin-top:14px;display:grid;gap:8px}.xmmain b{font-size:15px}
+.xmm{display:flex;flex-wrap:wrap;gap:8px}
+.xmm button{flex:1 1 150px;min-height:54px;border:2px solid #1F5135;border-radius:12px;background:var(--panel);color:var(--ink);font:700 14px/1.2 var(--body);padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.xmm button small{font:600 12px var(--body);color:var(--muted)}
+.xmm button[aria-pressed="true"]{background:#1F5135;color:#fff}.xmm button[aria-pressed="true"] small{color:#E8F0E9}
+.xmnote{margin:0;font-size:13px;font-weight:700;color:#1F5135}.xmnote a{color:inherit}
+:root[data-theme="dark"] .xmtap{color:#F08A8A}
+@media (prefers-reduced-motion: reduce){.snow{display:none}.xm .tier.on .go,.ds-xm,#pu-gate .g-xm,.xmtap{animation:none}}
+html.calm .snow{display:none}
+.xmq{display:grid;gap:6px;margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.xmq b{font-size:15px}
+.xmq span{font-size:14px;line-height:1.35;padding-left:22px;position:relative}
+.xmq span::before{content:"✓";position:absolute;left:2px;font-weight:800;color:#1F5135}
+:root[data-theme="dark"] .xmq span::before{color:#8FD1A6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .xmq span::before{color:#8FD1A6}}
 .spot.xm .tgkeep i{color:#A3262A}
 :root[data-theme="dark"] .spot.xm .k,:root[data-theme="dark"] .spot.xm .tgkeep i{color:#F08A8A}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.spot.xm .k,.spot.xm .tgkeep i){color:#F08A8A}}
@@ -850,7 +896,7 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
       <p class="now" id="now" aria-live="polite" hidden>Chicago time</p>
       <div class="acts">
         <a class="act a1" href="#shop"><span>See the full menu<small id="actSmall">From $20 · Half Peck $50 · ≈ $5.50 a plate</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
-        <a class="act a3 xmact" id="heroXmas" href="#christmas" hidden><span>🎄 The Christmas Box · last call<small>From $68 · order by tonight 9 PM for Sat 12/19</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
+        <a class="act a3 xmact" id="heroXmas" href="#christmas" hidden><span>🎄 The Christmas Box · last call<small>From $68 · open till midnight tonight for Sat 12/19</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
         <a class="act a3" id="heroGF" href="/gift/?s=site"><span>🎁 Gift card<small>Any amount · add a note for them at checkout</small></span><span class="ar" aria-hidden="true">&rarr;</span></a>
         <a class="actq" href="#diet">Not sure which? Match a box to how you eat &rarr;</a>
       </div>
@@ -895,16 +941,19 @@ html:not(.calm) :is(#asanaFeature,#asShop){display:none!important}
     </div>
   </section>
   <section class="post spot xm" data-view="home" id="christmas" aria-labelledby="xmH" hidden>
+    <div class="snow" aria-hidden="true"><i style="left:6%;animation-duration:9s">❄</i><i style="left:22%;animation-duration:12s;animation-delay:-4s">❄</i><i style="left:41%;animation-duration:10s;animation-delay:-7s">❄</i><i style="left:63%;animation-duration:13s;animation-delay:-2s">❄</i><i style="left:80%;animation-duration:11s;animation-delay:-9s">❄</i><i style="left:93%;animation-duration:9.5s;animation-delay:-5s">❄</i></div>
     <span class="k">🎄 Christmas · our last shop of 2026, Sat 12/19</span>
     <p class="tgclock xmclock" id="xmClock" hidden></p>
     <h2 id="xmH">The Christmas Box · from $68</h2>
-    <p class="meta">Christmas morning breakfast and every side for Christmas dinner, in one box. Everything but the main. Shopped fresh at the farmers market Sat 12/19, all from small local farms, many growing with regenerative, soil-first practices.</p>
-    <p class="bmakes"><span aria-hidden="true">🍽 </span>Top-quality food, picked by hand · about $11–17 a plate</p>
+    <p class="meta">Christmas morning breakfast and every side for Christmas dinner, in one box. Add a main if you want one. Shopped fresh at the farmers market Sat 12/19, all from small local farms.</p>
+    <p class="bmakes"><span aria-hidden="true">🍽 </span>Bang for your buck: about $11–17 a plate</p>
+    <div class="xmq"><b>Top quality, no question</b><span>Every farm we shop is third-party certified for sustainable, soil-first growing. No conventional farms.</span><span>Picked by hand Saturday morning: the best from each stand, never warehoused.</span><span>Not right? Text us a photo within 24 hours and we refund or replace it.</span></div>
     <div class="tiers">
       <div class="tier"><b>For 2 · $68</b><span>Eggs, sourdough and sweet potato hash for Christmas morning. Collards, candied sweet potatoes, roasted squash and baked apples for dinner · <b class="tsv">≈ $17 a plate</b></span><button type="button" class="go" data-xm="xmas2">Add</button></div>
-      <div class="tier on"><b>For 4 · $95</b><span>Both meals for four, plus potatoes for the mash · <b class="tsv">≈ $12 a plate</b></span><button type="button" class="go" data-xm="xmas4">Add</button></div>
+      <div class="tier on"><b>For 4 · $95</b><span>Both meals for four, plus potatoes for the mash · <b class="tsv">≈ $12 a plate</b></span><button type="button" class="go" data-xm="xmas4">Add</button><span class="xmtap" aria-hidden="true">👆 Tap Add</span></div>
       <div class="tier"><b>For 6–8 · $169</b><span>The host box. A full Christmas breakfast with sausage and 2 dozen eggs, and every side for the table · <b class="tsv">≈ $11 a plate</b></span><button type="button" class="go" data-xm="xmas8">Add</button></div>
     </div>
+    <div class="xmmain"><b>Want a main too? Add one from local farms:</b><div class="xmm"><button type="button" data-xmm="steak">Steak night<small>10–12 oz · $38</small></button><button type="button" data-xmm="everyday">Pork chops or an everyday cut<small>about 1 lb · $24</small></button><button type="button" data-xmm="meatbox">Meat Lovers Box<small>4 cuts · $89</small></button></div><p class="xmnote" aria-live="polite"></p></div>
     <div class="tgkeep"><b>Pick up Saturday, cook Christmas. It keeps.</b><span><i>Counter</i>Squash, sweet potatoes, potatoes, onions</span><span><i>Fridge</i>Apples, eggs, collards</span><span><i>Freezer</i>Sausage and bread. Warm the loaf Christmas morning</span></div>
     <p class="meta" style="margin-top:12px">Last call: no farmers market Dec 26 or Jan 2. We're back Sat Jan 9.</p>
     <button type="button" class="pu-share tgshare" id="xmShare">Send this to whoever's hosting</button>
@@ -1330,13 +1379,13 @@ const BOXES=[
    has:["3 lb potatoes for mash","3 lb sweet potatoes","A butternut squash","A pie pumpkin (or more squash)","1½ lb Brussels sprouts","Collards or kale, 2 bunches","3 lb apples for pie or crisp","Onions, shallots and garlic","Celery or celery root for stuffing","A bunch of sage, thyme and rosemary","Local cranberries, when a stand has them"],
    recipe:"Recipe card in the bag: brown-butter sage squash, and a cider apple crisp"},
   /* The Christmas Box (Dec 18): 3 sizes, Christmas morning + dinner sides, Sat 12/19 only (last shop before the Dec 26 / Jan 2 break). No recipe card. Costs ~$44 / $62 / $108 at list prices (claude/posted-up-christmas-box-2026-12-18.md). */
-  {id:"xmas2",name:"The Christmas Box · for 2",price:68,until:"2026-12-18T21:00:00",wt:"Christmas morning + dinner sides for 2",desc:"Breakfast and every side for Christmas dinner, from small local farms. Everything but the main.",pick:"🎄 Christmas · Sat 12/19 only · last call",
+  {id:"xmas2",name:"The Christmas Box · for 2",price:68,until:"2026-12-19T00:00:00",wt:"Christmas morning + dinner sides for 2",desc:"Breakfast and every side for Christmas dinner, from small local farms. Everything but the main.",pick:"🎄 Christmas · Sat 12/19 only · last call",
    makes:"Breakfast and dinner sides for 2, with leftovers · ≈ $17 a plate",
    has:["A dozen farm eggs","A sourdough loaf","2 lb sweet potatoes: hash in the morning, candied at dinner","A bunch of collards","A small winter squash for roasting","Onions","2 lb apples for baking (or a winter swap if the stands sell out)"]},
-  {id:"xmas4",name:"The Christmas Box · for 4",price:95,until:"2026-12-18T21:00:00",wt:"Christmas morning + dinner sides for 4",desc:"Breakfast and every side for Christmas dinner, from small local farms. Everything but the main.",pick:"🎄 Christmas · Sat 12/19 only · last call",
+  {id:"xmas4",name:"The Christmas Box · for 4",price:95,until:"2026-12-19T00:00:00",wt:"Christmas morning + dinner sides for 4",desc:"Breakfast and every side for Christmas dinner, from small local farms. Everything but the main.",pick:"🎄 Christmas · Sat 12/19 only · last call",
    makes:"Breakfast and dinner sides for 4, with leftovers · ≈ $12 a plate",
    has:["A dozen farm eggs","A sourdough loaf","4 lb sweet potatoes: hash in the morning, candied at dinner","2 bunches of collards","A butternut squash for roasting","Potatoes for the mash","Onions","2 lb apples for baking (or a winter swap if the stands sell out)"]},
-  {id:"xmas8",name:"The Christmas Box · for 6–8",price:169,until:"2026-12-18T21:00:00",wt:"The host box · Christmas morning + dinner sides for 6–8",desc:"A full Christmas breakfast with sausage, and every side for the table. From small local farms. Everything but the main.",pick:"🎄 Christmas · Sat 12/19 only · last call",
+  {id:"xmas8",name:"The Christmas Box · for 6–8",price:169,until:"2026-12-19T00:00:00",wt:"The host box · Christmas morning + dinner sides for 6–8",desc:"A full Christmas breakfast with sausage, and every side for the table. From small local farms. Everything but the main.",pick:"🎄 Christmas · Sat 12/19 only · last call",
    makes:"Breakfast and dinner sides for 6–8, with leftovers · ≈ $11 a plate",
    has:["2 dozen farm eggs","1 lb breakfast sausage, frozen","A sourdough loaf","6 lb sweet potatoes: hash in the morning, candied at dinner","3 bunches of collards","A butternut and an acorn squash for roasting","Potatoes for the mash","Onions","4 lb apples for baking (or a winter swap if the stands sell out)"]},
   /* Better Bites (Nov 3): snack-swap box for friends trying to eat less junk. Link-only: shown to ?s=bites... visitors or via ?box=bites from /bites/. No health claims. */
@@ -1893,7 +1942,7 @@ function giftSpend(code,n){if(!code||!n)return;try{const u=JSON.parse(localStora
 function total(){return preGift()-giftOff()}
 function curStop(){return isDel()?delStop():STOPS.find(x=>x.id===state.fulfill)}
 const THANKS_DATE="2026-11-21",DIWALI_DATE="2026-11-07",XMAS_DATE="2026-12-19";
-function datesFor(){const st=curStop();const ds=st?(st.days||[st.day]):null;const L=ds?DATES.filter(d=>ds.includes(new Date(d.v+"T12:00").getDay())):DATES;let R=L;if(state.box==="thanks")R=R.filter(d=>d.v<=THANKS_DATE);if(/^xmas/.test(state.box||""))R=R.filter(d=>d.v===XMAS_DATE);if(state.qty.diwali)R=R.filter(d=>d.v===DIWALI_DATE);return R}
+function datesFor(){const st=curStop();const ds=st?(st.days||[st.day]):null;const L=ds?DATES.filter(d=>ds.includes(new Date(d.v+"T12:00").getDay())):DATES;let R=L;if(state.box==="thanks")R=R.filter(d=>d.v<=THANKS_DATE);if(/^xmas/.test(state.box||"")){R=R.filter(d=>d.v===XMAS_DATE);if(!R.length&&chiNow()<new Date(2026,11,19,0,0))R=[{v:XMAS_DATE,label:"Sat, Dec 19"}]} /* Dec 18: Christmas Box orders run to midnight; other items still close Fri 9 PM. */if(state.qty.diwali)R=R.filter(d=>d.v===DIWALI_DATE);return R}
 function setMode(m){
   if(m===state.mode)return;
   state.mode=m;
@@ -1904,7 +1953,7 @@ function setMode(m){
 
 function renderTicket(){
   normKit();
-  if((state.box==="thanks"||state.qty.diwali)&&!datesFor().some(d=>d.v===state.date)){const ds=datesFor();if(ds.length)state.date=ds[0].v}
+  if((state.box==="thanks"||state.qty.diwali||/^xmas/.test(state.box||""))&&!datesFor().some(d=>d.v===state.date)){const ds=datesFor();if(ds.length)state.date=ds[0].v}
   if(state.reward==="5off"&&subtotal()<VOTE_MIN)state.reward="pastry";
   const t=document.getElementById("ticketBody");t.textContent="";
   const n=count(),b=BOXES.find(x=>x.id===state.box);
@@ -2323,18 +2372,19 @@ function nextVoteBlock(txt){
 })();
 /* The Christmas Box (Dec 18): home card + hero button until the Fri 12/18 9 PM cutoff; Add puts that size in the cart and goes to checkout (dates limited to Sat 12/19). Countdown pill + host share (tag xmas-share). */
 (function(){
-  const end=new Date(2026,11,18,21,0);if(chiNow()>=end)return;
+  const end=new Date(2026,11,19,0,0);if(chiNow()>=end)return;
   for(const id of ["christmas","heroXmas"]){const e=document.getElementById(id);if(e)e.hidden=false}
+  document.querySelectorAll("[data-xmm]").forEach(b=>{const id=b.dataset.xmm;b.setAttribute("aria-pressed",String(!!state.qty[id]));b.addEventListener("click",()=>{const on=!state.qty[id];if(on)state.qty[id]=1;else delete state.qty[id];b.setAttribute("aria-pressed",String(on));if(window.puCart)puCart();renderItems();renderTicket();const n=document.querySelector("#christmas .xmnote");if(n){n.textContent="";if(on){n.append("Added to your cart · ");const a=document.createElement("a");a.href="#checkout";a.textContent="View cart";n.append(a)}}})});
   document.querySelectorAll("[data-xm]").forEach(b=>b.addEventListener("click",()=>{const x=BOXES.find(y=>y.id===b.dataset.xm);if(!x)return;boxSet(x,true);DIET_TIER.xmas=x.id;state.mode="box";if(window.puCart)puCart();renderBoxes();renderItems();renderTicket();location.hash="#checkout"}));
   const c=document.getElementById("xmClock");
   const tick=()=>{if(!c)return;const ms=end-chiNow();if(ms<=0){c.hidden=true;return}
     const m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60,today=chiNow().getDate()===18;
-    c.textContent="⏳ Last call · orders close in "+(d?d+"d "+h+"h":h?h+"h "+mm+"m":mm+"m")+" · "+(today?"tonight at 9 PM":"Fri 9 PM");c.hidden=false};
+    c.textContent="⏳ Last call · Christmas Box orders close in "+(d?d+"d "+h+"h":h?h+"h "+mm+"m":mm+"m")+" · tonight at midnight";c.hidden=false};
   tick();setInterval(tick,30000);
   const s=document.getElementById("xmShare");
   if(s)s.addEventListener("click",async()=>{
     const url=location.origin+"/?box=xmas4&s=xmas-share";
-    const msg="Hosting Christmas? The Christmas Box: breakfast and every dinner side, from small local farms, shopped fresh Sat 12/19. For 2 $68, for 4 $95, for 6–8 $169 (about $11–17 a plate). Pickup or delivery. Order by Fri 12/18, 9 PM: "+url;
+    const msg="Hosting Christmas? The Christmas Box: breakfast and every dinner side, from certified sustainable local farms, hand-picked Sat 12/19. For 2 $68, for 4 $95, for 6–8 $169 (about $11–17 a plate). Pickup or delivery. Order by midnight tonight (Fri 12/18): "+url;
     if(navigator.share){try{await navigator.share({title:"The Christmas Box · Posted Up Produce",text:msg});return}catch(e){if(e&&e.name==="AbortError")return}}
     try{await navigator.clipboard.writeText(msg);s.textContent="Copied. Paste it in the group chat!"}catch(e){location.href="sms:?&body="+encodeURIComponent(msg)}});
 })();
@@ -2506,6 +2556,10 @@ if(again)again.addEventListener("click",()=>{close();window.puLast.go()});
 for(const x of DIETS){const b=el("button",{type:"button",class:"ds-chip","aria-pressed":String(pick.has(x.id))},x.t);b.addEventListener("click",()=>{pick.has(x.id)?pick.delete(x.id):pick.add(x.id);b.setAttribute("aria-pressed",String(pick.has(x.id)));if(pick.size){omni=false;om.setAttribute("aria-pressed","false")}label()});chips.append(b)}
 om.addEventListener("click",()=>{omni=!omni;om.setAttribute("aria-pressed",String(omni));if(omni){pick.clear();chips.querySelectorAll(".ds-chip:not(.ds-omni)").forEach(c=>c.setAttribute("aria-pressed","false"))}label()});chips.prepend(om);if(again)chips.prepend(again);
   label();
+  /* Dec 18: Christmas Box first on the welcome popup until the midnight cutoff. */
+  const xmB=chiNow()<new Date(2026,11,19,0,0)?el("button",{type:"button",class:"ds-again ds-xm"},"🎄 The Christmas Box · last call",el("small",{},"From $68 · breakfast + every dinner side · open till midnight")):null;
+  if(xmB)xmB.addEventListener("click",()=>{close();location.hash="#christmas"});
+  const xmA=xmB?[xmB]:[];
   const stopRow=el("div",{class:"ds-chips ds-stops",role:"group","aria-label":"Where will you grab it?"});
   const delOpt=DELIVERIES.find(x=>forThem(x)&&x.days.includes(6));
   const sOpts=[...STOPS.filter(forThem).map(s=>[s.id,s.name,s.time.replace(/:00/g,"").replace(/ ?(AM|PM)/g,"")]),...(delOpt?[["del-"+delOpt.id,"🚪 Delivery",delOpt.freeMiles?"free nearby":"from $"+DELIVERY_FEE]]:[])];
@@ -2522,7 +2576,7 @@ om.addEventListener("click",()=>{omni=!omni;om.setAttribute("aria-pressed",Strin
   const where=[el("p",{class:"ds-q2"},"Where will you grab it?"),stopRow];
   const eat=[el("h2",{id:"dsQ",class:"ds-q"},"How do you eat?"),chips,easyRow,go];
   if(again){again.classList.add("top");
-    d.append(el("div",{class:"ds-in"},...hi,el("img",{class:"ds-logo",src:"/logos/harvest-stamp.png",alt:"Posted Up: picked for you",width:"560",height:"560",style:"width:min(26vw,96px)"}),again,el("p",{class:"ds-cut"},cut),...where,...eat,tourB,skip));
+    d.append(el("div",{class:"ds-in"},...hi,...xmA,el("img",{class:"ds-logo",src:"/logos/harvest-stamp.png",alt:"Posted Up: picked for you",width:"560",height:"560",style:"width:min(26vw,96px)"}),again,el("p",{class:"ds-cut"},cut),...where,...eat,tourB,skip));
   }else{
     const PH=["haul-vegan","squash","haul-byo","apples","carrots","sweetpotato"];
     const loop=el("button",{type:"button",class:"ds-loop","data-tour":"","aria-label":"Watch how it works, 45 seconds, with sound"},
@@ -2530,7 +2584,7 @@ om.addEventListener("click",()=>{omni=!omni;om.setAttribute("aria-pressed",Strin
       el("img",{class:"st",src:"/logos/harvest-stamp.png",alt:""}),
       el("span",{class:"pb"},el("span",{class:"pl","aria-hidden":"true"}),"See it in 45 sec · sound on"));
     loop.addEventListener("click",()=>close());
-    d.append(el("div",{class:"ds-in"},...hi,loop,el("p",{class:"ds-one"},"Your shopper at the farmers market."),el("p",{class:"ds-cut"},cut),...where,...eat,skip));
+    d.append(el("div",{class:"ds-in"},...hi,...xmA,loop,el("p",{class:"ds-one"},"Your shopper at the farmers market."),el("p",{class:"ds-cut"},cut),...where,...eat,skip));
   }
   document.body.append(d);setTimeout(()=>go.focus({preventScroll:true}),50);
 })();
