@@ -205,7 +205,8 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
       foc=[gf,b];first=gf;
     }else{
       bk.textContent="BACK SAT JAN 9 · ORDER NOW";
-      bp.textContent="No farmers market Dec 26 or Jan 2. We're back Sat Jan 9: boxes from $32, plus eggs, meat, bread and cheese. Orders close Fri Jan 8 at 9 PM.";
+      bp.textContent="No farmers market Dec 26 or Jan 2. We're back Sat Jan 9. New: The Reset Box, protein, fat, fiber and color for a fresh start, from $58. Orders close Fri Jan 8 at 9 PM.";
+      if(b4){b4.setAttribute("aria-label","The Reset Box: protein, fat, fiber and color");b4.innerHTML="<span>Protein</span><span>Fat</span><span>Fiber</span><span>Color</span>"}
     }
   }setTimeout(function(){try{first.focus({preventScroll:true})}catch(e){first.focus()}},60);
   function enter(){try{sessionStorage.setItem("pu-gate","1")}catch(e){}
@@ -1406,6 +1407,13 @@ const BOXES=[
   {id:"xmas8",name:"The Christmas Box · for 6–8",price:169,until:"2026-12-19T00:00:00",wt:"The host box · Christmas morning + dinner sides for 6–8",desc:"A full Christmas breakfast with sausage, and every side for the table. From small local farms. Everything but the main.",pick:"🎄 Christmas · Sat 12/19 only · last call",
    makes:"Breakfast and dinner sides for 6–8, with leftovers · ≈ $11 a plate",
    has:["2 dozen farm eggs","1 lb breakfast sausage, frozen","A sourdough loaf","6 lb sweet potatoes: hash in the morning, candied at dinner","3 bunches of collards","A butternut and an acorn squash for roasting","Potatoes for the mash","Onions","4 lb apples for baking (or a winter swap if the stands sell out)"]},
+  /* The Reset Box (Dec 18, Malik): January reset built on Core Four (protein, fat, fiber, color) plus a jar of kimchi or kraut. On sale Sat Dec 26 for Sat Jan 9 to Jan 30 (datesFor). Costs ~$37 / ~$57 at list prices; Menu & Costs S:T, All Orders AG:AH, Shopping List rows 24-25. Founder rate applies. No vegan toggle (eggs + cheese). */
+  {id:"reset1",name:"The Reset Box · for 1",price:58,from:"2026-12-26T00:00:00",until:"2027-01-29T21:00:00",wt:"A real-food January for one",desc:"Protein, fat, fiber and color for a fresh start, plus a jar of kimchi or kraut. From small local farms.",pick:"New · January reset · Jan 9 to 30",
+   makes:"Breakfasts and simple lunches for most of a week, for one",
+   has:["A dozen farm eggs (protein)","Fresh goat cheese (healthy fat)","A winter squash (fiber)","A bunch of kale, spinach or cabbage (color)","A jar of local kimchi or kraut, fermented and vegetarian"]},
+  {id:"reset2",name:"The Reset Box · for 2",price:88,from:"2026-12-26T00:00:00",until:"2027-01-29T21:00:00",wt:"A real-food January for two",desc:"Protein, fat, fiber and color for two, plus mushrooms and a jar of kimchi or kraut. From small local farms.",pick:"New · January reset · Jan 9 to 30",
+   makes:"Breakfasts and simple lunches for most of a week, for two",
+   has:["A dozen farm eggs (protein)","Fresh goat cheese (healthy fat)","A winter squash and 2 lb sweet potatoes (fiber)","A bunch of kale or spinach and a head of cabbage (color)","Local mushrooms, about ½ lb","A jar of local kimchi or kraut, fermented and vegetarian"]},
   /* Better Bites (Nov 3): snack-swap box for friends trying to eat less junk. Link-only: shown to ?s=bites... visitors or via ?box=bites from /bites/. No health claims. */
   {id:"bites",name:"Better Bites",price:35,only:"bites",wt:"Grab-and-go snack swaps · about a week for one",desc:"Your crunchy, sweet and salty cravings, swapped for the market version. Nothing to cook.",pick:"New · Snack swaps",
    makes:"About 12–14 snacks: a week for one, or a few days for two · ≈ $2.60 a snack",
@@ -1505,7 +1513,7 @@ const ALL=Object.values(ITEMS).flat();
 /* Menu photos (Dec 15): a photo on every item row and box card. Our own shots where we have them; the rest are free stock photos (Unsplash License), cropped small in /img/menu/. A note under each menu heading says some photos are stock. */
 const ITEM_IMG={apples4:"apples",dryfruit:"blueberries",peppers:"fennel",grits2:"grits",oats2:"oats","gameday-s":"apples",gameday:"apples","gameday-xl":"apples",diwali:"carrots"};
 function itemImg(id){return "/img/menu/"+(ITEM_IMG[id]||id)+".jpg"}
-const BOX_IMG={quarter:"/img/haul-byo.jpg",halfpeck:"/img/haul-byo.jpg",crate:"/img/haul-byo.jpg",forever:"/img/haul-vegan.jpg",fruitsm:"/img/apples.jpg",fruit:"/img/apples.jpg",asana:"/img/menu/box-asana.jpg",asanapair:"/img/menu/box-asana.jpg",grounding:"/img/sosiego-grounding.jpg",strength:"/img/sosiego-strength.jpg",rest:"/img/sosiego-rest.jpg",practice:"/img/sosiego-haul-poster.jpg",mystery:"/img/pumpkins.jpg",coldsnap:"/img/sweetpotato.jpg",breakfast:"/img/menu/box-breakfast.jpg",grits:"/img/menu/box-grits.jpg",thanks:"/img/squash.jpg",xmas2:"/img/xmas/xmas-breakfast.jpg",xmas4:"/img/xmas/xmas-sweetpotatoes.jpg",xmas8:"/img/xmas/xmas-table.jpg",bites:"/img/carrots.jpg",easy1:"/img/menu/box-easy.jpg",easy2:"/img/menu/box-easy.jpg",easy3:"/img/menu/box-easy.jpg",nocook:"/img/menu/box-nocook.jpg",bread1:"/img/menu/box-bread1.jpg",bread2:"/img/menu/box-bread2.jpg",meatbox:"/img/menu/box-meatbox.jpg",lakehaul:"/img/menu/box-lakehaul.jpg",board:"/img/menu/box-nocook.jpg"};
+const BOX_IMG={quarter:"/img/haul-byo.jpg",halfpeck:"/img/haul-byo.jpg",crate:"/img/haul-byo.jpg",forever:"/img/haul-vegan.jpg",fruitsm:"/img/apples.jpg",fruit:"/img/apples.jpg",asana:"/img/menu/box-asana.jpg",asanapair:"/img/menu/box-asana.jpg",grounding:"/img/sosiego-grounding.jpg",strength:"/img/sosiego-strength.jpg",rest:"/img/sosiego-rest.jpg",practice:"/img/sosiego-haul-poster.jpg",mystery:"/img/pumpkins.jpg",coldsnap:"/img/sweetpotato.jpg",breakfast:"/img/menu/box-breakfast.jpg",grits:"/img/menu/box-grits.jpg",thanks:"/img/squash.jpg",xmas2:"/img/xmas/xmas-breakfast.jpg",xmas4:"/img/xmas/xmas-sweetpotatoes.jpg",xmas8:"/img/xmas/xmas-table.jpg",reset1:"/img/menu/greens.jpg",reset2:"/img/haul-eggs.jpg",bites:"/img/carrots.jpg",easy1:"/img/menu/box-easy.jpg",easy2:"/img/menu/box-easy.jpg",easy3:"/img/menu/box-easy.jpg",nocook:"/img/menu/box-nocook.jpg",bread1:"/img/menu/box-bread1.jpg",bread2:"/img/menu/box-bread2.jpg",meatbox:"/img/menu/box-meatbox.jpg",lakehaul:"/img/menu/box-lakehaul.jpg",board:"/img/menu/box-nocook.jpg"};
 /* Paste the Google Apps Script web app URL here to send orders straight to the sheet. Leave blank to use text-in tickets. */
 const ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycby0nYPxOuRsZ8wH_JyVVZU5TTkIhhopX4wNvm7paZhqg4fpmlYm4zsMj11yKGvInZTD/exec";
 /* Zelle removed Nov 12: card / Apple Pay through Square only. Kept blank so nothing renders. */
@@ -1627,7 +1635,7 @@ const WHO=[{id:"1",t:"Just me"},{id:"2",t:"Two of us"},{id:"3",t:"Family (3+)"}]
 /* What's in each box: meat, fish, egg, dairy, gluten, pork. cook / nocook / protein and who it suits (1, 2, 3 = family). */
 const DIET_BOX={
   quarter:{cook:1,who:[1]},halfpeck:{cook:1,who:[1,2]},crate:{cook:1,who:[2,3]},forever:{cook:1,protein:1,who:[1,2]},
-  thanks:{cook:1,who:[3]},xmas2:{egg:1,gluten:1,cook:1,protein:1,who:[2]},xmas4:{egg:1,gluten:1,cook:1,protein:1,who:[3]},xmas8:{meat:1,egg:1,gluten:1,cook:1,protein:1,who:[3]},fruitsm:{nocook:1,who:[1]},fruit:{nocook:1,who:[1,2]},coldsnap:{cook:1,who:[1,2]},
+  thanks:{cook:1,who:[3]},xmas2:{egg:1,gluten:1,cook:1,protein:1,who:[2]},xmas4:{egg:1,gluten:1,cook:1,protein:1,who:[3]},xmas8:{meat:1,egg:1,gluten:1,cook:1,protein:1,who:[3]},reset1:{egg:1,dairy:1,cook:1,protein:1,who:[1]},reset2:{egg:1,dairy:1,cook:1,protein:1,who:[2]},fruitsm:{nocook:1,who:[1]},fruit:{nocook:1,who:[1,2]},coldsnap:{cook:1,who:[1,2]},
   breakfast:{egg:1,gluten:1,cook:1,protein:1,who:[2,3]},grits:{gluten:1,cook:1,who:[2,3]},
   nocook:{dairy:1,meat:1,pork:1,gluten:1,nocook:1,who:[1,2]},
   asana:{egg:1,protein:1,who:[1]},asanapair:{egg:1,protein:1,who:[1]},
@@ -1655,7 +1663,8 @@ function dietChips(id,swap){const w=el("p",{class:"dchipsline"});for(const [k,la
 function dietMini(id){const c=dietCodes(id),lab=c.map(x=>x[2]).join(", ");return el("span",{class:"dmini",title:lab,"aria-label":lab},c.map(x=>x[0]).join(" "))}
 function itemBlocked(id){const tags=DIET_ITEM[id]||[];return state.diet.some(d=>(DIET_BLOCK[d]||[]).some(t=>tags.includes(t)))}
 /* Nov 19: until may carry a time ("2026-11-20T21:00:00", read as Chicago wall time like chiNow()). */
-function boxLive(b){return !b.until||chiNow()<new Date(b.until.length>10?b.until:b.until+"T00:00:00-06:00")}
+/* Dec 18: optional b.from (Chicago time) keeps a box hidden until then (The Reset Box goes on sale Dec 26). */
+function boxLive(b){if(b.from&&chiNow()<new Date(b.from))return false;return !b.until||chiNow()<new Date(b.until.length>10?b.until:b.until+"T00:00:00-06:00")}
 function boxShown(b){if(!boxLive(b))return false;if(b.only&&!([].concat(b.only).some(o=>SRC_TAG.indexOf(o)===0)||state.box===b.id))return false;if(b.hideList&&state.box!==b.id)return false;return true}
 /* Returns null if the box can't fit, else {score, swap (needs the vegan swap), why[]} */
 function dietFit(b){
@@ -1733,7 +1742,7 @@ function renderDiet(){
   if(ad.length){o.append(el("h3",{},"Add protein"));for(const it of ad){const q=state.qty[it.id]||0;o.append(el("div",{class:"dadd"},el("span",{},it.nm+" · $"+it.p),el("button",{type:"button","aria-pressed":String(!!q),onclick:()=>{if(q)delete state.qty[it.id];else{state.qty[it.id]=1;if(window.puCart)puCart()}renderBoxes();renderItems();renderTicket()}},q?"Added ✓":"Add")))}}
   if(state.diet.some(d=>DIET_BLOCK[d]))o.append(el("button",{type:"button",class:"dbuild",onclick:()=>{state.dietAll=false;setMode("pick");renderDiet();const s=document.getElementById("sec-produce");if(s)s.scrollIntoView({block:"start"})}},state.mode==="pick"?"Building your own: showing only what fits ✓":"Build my own box instead →"));
 }
-const TIERS=[{key:"fruit",name:"Fruit Box",ids:["fruitsm","fruit"],list:true,def:"fruitsm"},{key:"market",name:"Market Box",ids:["quarter","halfpeck","crate"],list:true,def:"halfpeck"},{key:"easy",name:"The Easy Two",ids:["easy1","easy2","easy3"],list:true,def:"easy2"},{key:"xmas",name:"The Christmas Box",ids:["xmas2","xmas4","xmas8"],list:true,def:"xmas4"}];
+const TIERS=[{key:"fruit",name:"Fruit Box",ids:["fruitsm","fruit"],list:true,def:"fruitsm"},{key:"market",name:"Market Box",ids:["quarter","halfpeck","crate"],list:true,def:"halfpeck"},{key:"easy",name:"The Easy Two",ids:["easy1","easy2","easy3"],list:true,def:"easy2"},{key:"xmas",name:"The Christmas Box",ids:["xmas2","xmas4","xmas8"],list:true,def:"xmas4"},{key:"reset",name:"The Reset Box",ids:["reset1","reset2"],list:true,def:"reset2"}];
 const DIET_TIER={};
 function tierOf(id){return TIERS.find(t=>t.ids.includes(id))||null}
 function renderBoxes(){
@@ -1753,9 +1762,9 @@ const PROTEIN_INFO={meatbox:{what:"Grass-fed and pasture-raised, frozen packs",t
 const OPEN_IN=new Set();
 /* Short list (Nov 19; choice-overload research: Chernev et al. 2015, Scheibehenne et al. 2010, Baymard): the seasonal box + three standing boxes show; the rest fold under "More boxes". Partner-only boxes always show. */
 /* Box colors by kind (Nov 19): seasonal brown, produce green, vegan plum, fruit orange, breakfast gold, no-cook teal. */
-const BOX_KIND={xmas:"season",thanks:"season",market:"produce",coldsnap:"produce",forever:"vegan",fruit:"fruit",breakfast:"morning",grits:"morning",easy:"nocook",nocook:"nocook",board:"nocook"};
+const BOX_KIND={xmas:"season",reset:"produce",thanks:"season",market:"produce",coldsnap:"produce",forever:"vegan",fruit:"fruit",breakfast:"morning",grits:"morning",easy:"nocook",nocook:"nocook",board:"nocook"};
 /* Nov 19 PM: Thanksgiving week features both sides options on top: the Sides Box first, the no-cook sides board (Game Day Kit sizes, an add-on, so it can ride with any box) second. The board card leaves with the kit at the Nov 20 9 PM cutoff. */
-const FEAT_BOXES=["xmas","thanks","board","market","forever","fruit"];let MORE_BX=false,GD_SZ="gameday";
+const FEAT_BOXES=["xmas","reset","thanks","board","market","forever","fruit"];let MORE_BX=false,GD_SZ="gameday";
 function bCard(o){
   const card=el("div",{class:"bcard"+(o.on?" on":""),...(o.id?{id:o.id}:{})});
   card.append(el("div",{class:"bcard-top"},el("h3",{},o.name),el("span",{class:"bprice"},"$"+o.price)),...(o.diet?[dietChips(o.diet,o.swap)]:[]),el("p",{class:"bwhat"},o.what));
@@ -1917,7 +1926,7 @@ async function sendOrder(id){
 }
 function count(){return (state.box?1:0)+(state.kit?1:0)+(state.breadBox?1:0)+Object.values(state.qty).reduce((a,b)=>a+b,0)}
 /* Vegan toggle on every box (Oct 29). The Vegan Box and fruit-only boxes are already plant-based, so no toggle there. */
-const VEG_SKIP=["forever","fruitsm","fruit","thanks","xmas2","xmas4","xmas8"];
+const VEG_SKIP=["forever","fruitsm","fruit","thanks","xmas2","xmas4","xmas8","reset1","reset2"];
 function vegAble(b){return !!b&&!VEG_SKIP.includes(b.id)}
 function vegOn(b){return !!state.vegan&&vegAble(b)&&state.box===b.id}
 /* $1 perk (Oct 29): spend over $200 (not counting the perk item) and one add-on up to $25 drops to $1. */
@@ -1960,7 +1969,7 @@ function giftSpend(code,n){if(!code||!n)return;try{const u=JSON.parse(localStora
 function total(){return preGift()-giftOff()}
 function curStop(){return isDel()?delStop():STOPS.find(x=>x.id===state.fulfill)}
 const THANKS_DATE="2026-11-21",DIWALI_DATE="2026-11-07",XMAS_DATE="2026-12-19";
-function datesFor(){const st=curStop();const ds=st?(st.days||[st.day]):null;const L=ds?DATES.filter(d=>ds.includes(new Date(d.v+"T12:00").getDay())):DATES;let R=L;if(state.box==="thanks")R=R.filter(d=>d.v<=THANKS_DATE);if(/^xmas/.test(state.box||"")){R=R.filter(d=>d.v===XMAS_DATE);if(!R.length&&chiNow()<new Date(2026,11,19,0,0))R=[{v:XMAS_DATE,label:"Sat, Dec 19"}]} /* Dec 18: Christmas Box orders run to midnight; other items still close Fri 9 PM. */if(state.qty.diwali)R=R.filter(d=>d.v===DIWALI_DATE);return R}
+function datesFor(){const st=curStop();const ds=st?(st.days||[st.day]):null;const L=ds?DATES.filter(d=>ds.includes(new Date(d.v+"T12:00").getDay())):DATES;let R=L;if(state.box==="thanks")R=R.filter(d=>d.v<=THANKS_DATE);if(/^xmas/.test(state.box||"")){R=R.filter(d=>d.v===XMAS_DATE);if(!R.length&&chiNow()<new Date(2026,11,19,0,0))R=[{v:XMAS_DATE,label:"Sat, Dec 19"}]} /* Dec 18: Christmas Box orders run to midnight; other items still close Fri 9 PM. */if(/^reset/.test(state.box||""))R=R.filter(d=>d.v>="2027-01-09"&&d.v<="2027-01-30"); /* Dec 18: The Reset Box runs Jan 9 to 30. */if(state.qty.diwali)R=R.filter(d=>d.v===DIWALI_DATE);return R}
 function setMode(m){
   if(m===state.mode)return;
   state.mode=m;
@@ -1971,7 +1980,7 @@ function setMode(m){
 
 function renderTicket(){
   normKit();
-  if((state.box==="thanks"||state.qty.diwali||/^xmas/.test(state.box||""))&&!datesFor().some(d=>d.v===state.date)){const ds=datesFor();if(ds.length)state.date=ds[0].v}
+  if((state.box==="thanks"||state.qty.diwali||/^(xmas|reset)/.test(state.box||""))&&!datesFor().some(d=>d.v===state.date)){const ds=datesFor();if(ds.length)state.date=ds[0].v}
   if(state.reward==="5off"&&subtotal()<VOTE_MIN)state.reward="pastry";
   const t=document.getElementById("ticketBody");t.textContent="";
   const n=count(),b=BOXES.find(x=>x.id===state.box);
