@@ -105,7 +105,7 @@ html,body{background:var(--cream)}
   var g=document.getElementById("pu-gate");if(!g)return;
   if(Date.now()>=Date.parse("2026-12-06T00:00:00-06:00")){
     document.getElementById("puGateK").textContent="EVERY SATURDAY THIS WINTER";
-    document.getElementById("puGateP").textContent="The Core Four Box and our full menu, every Saturday through Mar 20. Order by Friday 9 PM.";
+    document.getElementById("puGateP").textContent=Date.now()<Date.parse("2027-01-08T21:00:00-06:00")?"No farmers market Dec 26 or Jan 2. We're back Sat Jan 9 with the Core Four Box and our full menu. Orders close Fri Jan 8 at 9 PM.":"The Core Four Box and our full menu, every Saturday through Mar 20. Order by Friday 9 PM.";
   }
   var de=document.documentElement,prev=de.style.overflow;
   g.hidden=false;de.style.overflow="hidden";

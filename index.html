@@ -189,6 +189,24 @@ html.spooky body::after{content:"";position:fixed;left:-60px;top:22%;width:46px;
     [[5,9,0],[18,12,-4],[33,10,-7],[50,13,-2],[66,11,-9],[79,9.5,-5],[92,12,-3]].forEach(function(s){var i=document.createElement("i");i.textContent="❄";i.style.left=s[0]+"%";i.style.animationDuration=s[1]+"s";i.style.animationDelay=s[2]+"s";sn.appendChild(i)});g.insertBefore(sn,g.firstChild);
     var ck=document.getElementById("puGateClock");var tk=function(){var ms=XEND-Date.now();if(ms<=0){ck.hidden=true;return}var m=Math.floor(ms/6e4),h=Math.floor(m/60);ck.textContent="⏳ Christmas Box orders close in "+(h?h+"h "+(m%60)+"m":m+"m")+" · midnight";ck.hidden=false};tk();setInterval(tk,30000);
     foc=[xa,b,gf];first=xa;
+  }
+  /* Dec 18: holiday break (no farmers market Dec 26 or Jan 2). Sat Dec 19 to Fri Dec 25: the gift card leads (last-minute gifts). Dec 26 to the Fri Jan 8 9 PM cutoff: ordering for Sat Jan 9 leads, gift card second. After that the normal winter screen. */
+  var GEND=Date.parse("2026-12-26T00:00:00-06:00"),BEND=Date.parse("2027-01-08T21:00:00-06:00"),bn=Date.now();
+  if(bn>=XEND&&bn<BEND){
+    var bk=document.getElementById("puGateK"),bp=document.getElementById("puGateP"),b4=g.querySelector(".g-4");
+    b.innerHTML='Order for Sat Jan 9 <span aria-hidden="true">&rarr;</span>';
+    if(bn<GEND){
+      bk.textContent="🎁 LAST-MINUTE GIFT · BACK SAT JAN 9";
+      document.getElementById("puGateH").textContent="Give them the farmers market.";
+      bp.textContent="A gift card in any amount. Pay and get the link right away: text it, email it or print it. It never expires. We're off Dec 26 and Jan 2, back every Saturday from Jan 9.";
+      if(b4){b4.setAttribute("aria-label","Any amount, never expires, text it or print it");b4.innerHTML="<span>Any amount</span><span>Never expires</span><span>Text it</span><span>Print it</span>"}
+      gf.innerHTML='🎁 Get a gift card <span aria-hidden="true">&rarr;</span>';
+      b.parentNode.insertBefore(gf,b);b.className="g-go g-cf";
+      foc=[gf,b];first=gf;
+    }else{
+      bk.textContent="BACK SAT JAN 9 · ORDER NOW";
+      bp.textContent="No farmers market Dec 26 or Jan 2. We're back Sat Jan 9: boxes from $32, plus eggs, meat, bread and cheese. Orders close Fri Jan 8 at 9 PM.";
+    }
   }setTimeout(function(){try{first.focus({preventScroll:true})}catch(e){first.focus()}},60);
   function enter(){try{sessionStorage.setItem("pu-gate","1")}catch(e){}
     g.classList.add("out");setTimeout(function(){g.hidden=true;de.style.overflow=de.classList.contains("cf-only")?"":prev;},matchMedia("(prefers-reduced-motion: reduce)").matches?0:350);}
@@ -2559,7 +2577,10 @@ om.addEventListener("click",()=>{omni=!omni;om.setAttribute("aria-pressed",Strin
   /* Dec 18: Christmas Box first on the welcome popup until the midnight cutoff. */
   const xmB=chiNow()<new Date(2026,11,19,0,0)?el("button",{type:"button",class:"ds-again ds-xm"},"🎄 The Christmas Box · last call",el("small",{},"From $68 · breakfast + every dinner side · open till midnight")):null;
   if(xmB)xmB.addEventListener("click",()=>{close();location.hash="#christmas"});
-  const xmA=xmB?[xmB]:[];
+  /* Dec 18: holiday break. Sat Dec 19 to Fri Dec 25 the gift card takes the top slot of the welcome popup. */
+  const gfB=!xmB&&chiNow()<new Date(2026,11,26,0,0)?el("button",{type:"button",class:"ds-again ds-xm"},"🎁 Last-minute gift card",el("small",{},"Any amount · text it or print it · back Sat Jan 9")):null;
+  if(gfB)gfB.addEventListener("click",()=>{location.href="/gift/?s=popup-gift"});
+  const xmA=xmB?[xmB]:gfB?[gfB]:[];
   const stopRow=el("div",{class:"ds-chips ds-stops",role:"group","aria-label":"Where will you grab it?"});
   const delOpt=DELIVERIES.find(x=>forThem(x)&&x.days.includes(6));
   const sOpts=[...STOPS.filter(forThem).map(s=>[s.id,s.name,s.time.replace(/:00/g,"").replace(/ ?(AM|PM)/g,"")]),...(delOpt?[["del-"+delOpt.id,"🚪 Delivery",delOpt.freeMiles?"free nearby":"from $"+DELIVERY_FEE]]:[])];
